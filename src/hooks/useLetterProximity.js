@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 
-// Literele din apropierea cursorului devin mai subțiri și se ridică (font variabil Syne 400–800)
+// Literele din apropierea cursorului devin mai subțiri și se ridică (font variabil Bricolage Grotesque, 400–800)
 export default function useLetterProximity(containerRef, enabled) {
   const raf = useRef(0)
   useEffect(() => {
