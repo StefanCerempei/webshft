@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'motion/react'
 import { NAV } from '../data.js'
-import Magnetic from './Magnetic.jsx'
 import { scrollTo } from '../utils.js'
 
 export default function Nav() {
@@ -29,13 +28,13 @@ export default function Nav() {
         <nav className="nav-links">
           {NAV.map((n) => (
             <a key={n.href} href={n.href} onClick={(e) => go(e, n.href)}>
-              <span className="roll"><span data-text={n.label}>{n.label}</span></span>
+              {n.label}
             </a>
           ))}
         </nav>
-        <Magnetic href="#contact" className="btn btn-accent nav-cta" onClick={(e) => go(e, '#contact')}>
+        <a href="#contact" className="btn btn-accent nav-cta" onClick={(e) => go(e, '#contact')}>
           Hai să vorbim
-        </Magnetic>
+        </a>
         <button className={`burger ${open ? 'open' : ''}`} aria-label="Meniu" onClick={() => setOpen(!open)}>
           <i /><i />
         </button>
