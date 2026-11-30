@@ -216,6 +216,48 @@ main { overflow-x: clip; }
 .work-cta span { font-family: var(--display); font-weight: 800; font-size: clamp(1.6rem, 3vw, 2.4rem); letter-spacing: -0.02em; }
 .work-cta em { color: var(--accent); font-style: italic; }
 
+/* crm */
+.crm { padding-block: clamp(88px, 11vw, 150px); position: relative; }
+.crm::before {
+  content: ''; position: absolute; inset: 10% -10% auto; height: 60%; pointer-events: none; z-index: -1;
+  background: radial-gradient(ellipse 50% 50% at 50% 30%, rgba(198, 255, 61, 0.08), transparent 70%);
+}
+.crm-head { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 40px; align-items: end; margin-bottom: clamp(40px, 6vw, 72px); }
+.crm-lead { color: #c4c4be; font-size: clamp(1rem, 1.3vw, 1.15rem); max-width: 44ch; }
+.crm-showcase {
+  border-radius: 20px; overflow: hidden; border: 1px solid var(--line); background: var(--bg-2);
+  box-shadow: 0 40px 120px -40px rgba(198, 255, 61, 0.25);
+}
+.crm-showcase img { width: 100%; display: block; }
+.crm-mock { display: grid; grid-template-columns: 200px 1fr; aspect-ratio: 16 / 8; min-height: 320px; }
+.crm-mock-side { display: flex; flex-direction: column; gap: 6px; padding: 24px 16px; border-right: 1px solid var(--line); background: #0e0e0e; }
+.crm-mock-side b { font-family: var(--display); font-size: 1.2rem; color: var(--accent); margin-bottom: 18px; padding-inline: 10px; }
+.crm-mock-side span { font-size: 0.88rem; color: var(--muted); padding: 8px 10px; border-radius: 8px; }
+.crm-mock-side span.on { background: rgba(198, 255, 61, 0.1); color: var(--accent); }
+.crm-mock-main { padding: 24px; display: grid; grid-template-rows: auto 1fr auto; gap: 18px; }
+.crm-mock-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.crm-mock-kpis div { border: 1px solid var(--line); border-radius: 12px; padding: 14px; display: grid; gap: 10px; }
+.crm-mock-kpis small { font-family: var(--mono); font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+.crm-mock-kpis i { display: block; height: 20px; width: 50%; border-radius: 6px; background: var(--text); opacity: 0.85; }
+.crm-mock-kpis div:first-child i { background: var(--accent); }
+.crm-mock-chart { display: flex; align-items: flex-end; gap: 10px; border: 1px solid var(--line); border-radius: 12px; padding: 16px; min-height: 120px; }
+.crm-mock-chart i { flex: 1; border-radius: 6px 6px 0 0; background: linear-gradient(to top, rgba(198, 255, 61, 0.25), var(--accent)); }
+.crm-mock-rows { display: grid; gap: 8px; }
+.crm-mock-rows div { display: grid; grid-template-columns: 1fr 2fr 70px; gap: 14px; align-items: center; padding: 10px 14px; border: 1px solid var(--line); border-radius: 10px; }
+.crm-mock-rows i { height: 8px; border-radius: 4px; background: #2a2a2a; }
+.crm-mock-rows em { height: 18px; border-radius: 999px; background: rgba(198, 255, 61, 0.18); }
+.crm-features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; margin-top: clamp(40px, 6vw, 72px); background: var(--line); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; }
+.crm-feature { background: var(--bg); padding: 32px; display: grid; gap: 10px; align-content: start; transition: background 0.4s; }
+.crm-feature:hover { background: var(--bg-2); }
+.crm-feature .mono { color: var(--accent); }
+.crm-feature h3 { font-family: var(--display); font-weight: 700; font-size: 1.35rem; letter-spacing: -0.01em; line-height: 1.15; }
+.crm-feature p { color: var(--muted); font-size: 0.96rem; }
+.crm-proof { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; margin-top: 40px; }
+.crm-proof .mono { display: block; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 10px; }
+.crm-clients { display: flex; gap: 28px; flex-wrap: wrap; }
+.crm-clients a { display: inline-flex; align-items: center; gap: 8px; font-family: var(--display); font-weight: 700; font-size: 1.6rem; letter-spacing: -0.01em; transition: color 0.3s; }
+.crm-clients a:hover { color: var(--accent); }
+
 /* process */
 .process { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(48px, 8vw, 120px); align-items: start; }
 .process-left { position: sticky; top: 140px; }
@@ -326,6 +368,8 @@ legend { font-family: var(--mono); font-size: 0.75rem; text-transform: uppercase
   .stats { grid-template-columns: repeat(2, 1fr); row-gap: 40px; }
   .process, .faq, .contact-grid { grid-template-columns: 1fr; }
   .process-left, .faq-head { position: static; }
+  .crm-head { grid-template-columns: 1fr; }
+  .crm-features { grid-template-columns: 1fr 1fr; }
   .work-row, .work-row.rev { grid-template-columns: 1fr; gap: 24px; }
   .work-row.rev .work-shot { order: 0; }
   .footer-top { grid-template-columns: 1fr 1fr; }
@@ -339,6 +383,9 @@ legend { font-family: var(--mono); font-size: 0.75rem; text-transform: uppercase
   .service-grid { grid-template-columns: 1fr; }
   .service-card { padding: 24px; }
   .row2 { grid-template-columns: 1fr; }
+  .crm-features { grid-template-columns: 1fr; }
+  .crm-mock { grid-template-columns: 1fr; aspect-ratio: auto; }
+  .crm-mock-side { display: none; }
   .contact { border-radius: 24px 24px 0 0; }
   .footer-top { grid-template-columns: 1fr; }
 }

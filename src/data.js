@@ -9,6 +9,7 @@ export const CONTACT = {
 export const NAV = [
   { href: '#servicii', label: 'Servicii' },
   { href: '#proiecte', label: 'Proiecte' },
+  { href: '#crm', label: 'CRM' },
   { href: '#proces', label: 'Proces' },
   { href: '#preturi', label: 'Prețuri' },
   { href: '#contact', label: 'Contact' },
@@ -61,6 +62,23 @@ export const PROJECTS = [
   { title: 'Acupuncturist', desc: 'Site pentru cabinet de acupunctură: servicii, apariții media, recenzii pacienți și programare online.', url: 'https://acupuncturist.md/', image: '/proiecte/acupuncturist.webp', type: 'Clinică + programări', place: 'Moldova' },
   { title: 'Top Climat', desc: 'Magazin de aparate de aer condiționat, cu filtrare a produselor, instalare și service, plus CRM pentru gestionarea comenzilor și a clienților.', url: 'https://topclimat.md/', image: '/proiecte/topclimat.webp', type: 'Magazin online + CRM', place: 'Moldova' },
 ]
+
+// Secțiunea CRM. Pune o captură reală în `public/crm/` și setează `image: '/crm/dashboard.webp'`
+export const CRM = {
+  image: null,
+  features: [
+    { title: 'Clienți și comenzi într-un loc', desc: 'Istoricul complet al fiecărui client, comenzi, statusuri și note, fără Excel-uri împrăștiate.' },
+    { title: 'Făcut pe procesul tău', desc: 'Etapele, câmpurile și rolurile sunt cele din afacerea ta, nu ale unui program generic.' },
+    { title: 'Conectat la site', desc: 'Cererile și comenzile de pe site intră direct în CRM, fără copiat manual.' },
+    { title: 'Echipă și permisiuni', desc: 'Fiecare om vede ce îi trebuie: vânzări, operațional sau administrare.' },
+    { title: 'Rapoarte clare', desc: 'Vezi dintr-o privire comenzile, încasările și ce trebuie făcut azi.' },
+    { title: 'Al tău, fără abonament per utilizator', desc: 'Codul și datele îți aparțin. Adaugi oameni în echipă fără costuri lunare per cont.' },
+  ],
+  clients: [
+    { name: 'RELOQ', url: 'https://app.reloqmove.com/' },
+    { name: 'Top Climat', url: 'https://topclimat.md/' },
+  ],
+}
 
 export const PROCESS = [
   { title: 'Descoperire', desc: 'Discutăm obiectivele, publicul și concurența. Primești o propunere clară, cu termen și buget.' },
