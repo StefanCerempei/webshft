@@ -10,7 +10,7 @@ export default function Services() {
       </div>
       <div className="service-grid">
         {SERVICES.map((s, i) => (
-          <FadeUp key={s.title} className="service-card" delay={(i % 3) * 0.06}>
+          <FadeUp key={s.title} className="service-card" delay={(i % 3) * 0.06} style={{ '--c': s.color }}>
             <span className="service-num mono">0{i + 1}</span>
             <h3>{s.title}</h3>
             <p>{s.desc}</p>

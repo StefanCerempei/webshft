@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import Lenis from 'lenis'
 import Nav from './components/Nav.jsx'
 import Hero from './components/Hero.jsx'
+import Marquee from './components/Marquee.jsx'
 import Manifesto from './components/Manifesto.jsx'
 import Services from './components/Services.jsx'
 import Work from './components/Work.jsx'
@@ -28,6 +29,7 @@ export default function App() {
       <Nav />
       <main>
         <Hero />
+        <Marquee />
         <Manifesto />
         <Work />
         <Services />
