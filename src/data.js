@@ -63,9 +63,16 @@ export const PROJECTS = [
   { title: 'Top Climat', desc: 'Magazin de aparate de aer condiționat, cu filtrare a produselor, instalare și service, plus CRM pentru gestionarea comenzilor și a clienților.', url: 'https://topclimat.md/', image: '/proiecte/topclimat.webp', type: 'Magazin online + CRM', place: 'Moldova' },
 ]
 
-// Secțiunea CRM. Pune o captură reală în `public/crm/` și setează `image: '/crm/dashboard.webp'`
+// Secțiunea CRM. Capturile stau în `public/crm/` (date personale ascunse)
 export const CRM = {
-  image: null,
+  showcase: {
+    name: 'RELOQ Dispatch',
+    url: 'https://app.reloqmove.com/',
+    shots: [
+      { label: 'Venituri', src: '/crm/venituri.webp', alt: 'CRM RELOQ: raport de venituri pe zile, pe vehicul și pe șofer' },
+      { label: 'Comandă nouă', src: '/crm/comanda-noua.webp', alt: 'CRM RELOQ: formular de comandă nouă preluată telefonic' },
+    ],
+  },
   features: [
     { title: 'Clienți și comenzi într-un loc', desc: 'Istoricul complet al fiecărui client, comenzi, statusuri și note, fără Excel-uri împrăștiate.' },
     { title: 'Făcut pe procesul tău', desc: 'Etapele, câmpurile și rolurile sunt cele din afacerea ta, nu ale unui program generic.' },
