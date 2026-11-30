@@ -59,7 +59,7 @@ export const PROJECTS = [
   { title: 'Boston Movers', desc: 'Site de mutări locale construit ca resursă utilă: ghiduri de permise, sfaturi pe cartiere și cereri de ofertă.', url: 'https://callbostonmovers.com/', image: '/proiecte/boston-movers.webp', type: 'Prezentare + SEO', place: 'SUA' },
   { title: 'AME Renovation', desc: 'Site pentru renovări interioare la cheie, în 4 limbi (FR / EN / RO / RU), cu simulator de buget.', url: 'https://ame-renovation.com/en', image: '/proiecte/ame-renovation.webp', type: 'Prezentare multilingv', place: 'Franța' },
   { title: 'Acupuncturist', desc: 'Site pentru cabinet de acupunctură: servicii, apariții media, recenzii pacienți și programare online.', url: 'https://acupuncturist.md/', image: '/proiecte/acupuncturist.webp', type: 'Clinică + programări', place: 'Moldova' },
-  { title: 'Top Climat', desc: 'Magazin de aparate de aer condiționat, cu filtrare a produselor instalare și service, plus CRM pentru gestionarea comenzilor și a clienților.', url: 'https://topclimat.md/', image: '/proiecte/topclimat.webp', type: 'Magazin online + CRM', place: 'Moldova' },
+  { title: 'Top Climat', desc: 'Magazin de aparate de aer condiționat, cu filtrare a produselor, instalare și service, plus CRM pentru gestionarea comenzilor și a clienților.', url: 'https://topclimat.md/', image: '/proiecte/topclimat.webp', type: 'Magazin online + CRM', place: 'Moldova' },
 ]
 
 export const PROCESS = [
