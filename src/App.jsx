@@ -6,6 +6,7 @@ import Marquee from './components/Marquee.jsx'
 import Manifesto from './components/Manifesto.jsx'
 import Services from './components/Services.jsx'
 import Work from './components/Work.jsx'
+import Crm from './components/Crm.jsx'
 import Process from './components/Process.jsx'
 import Pricing from './components/Pricing.jsx'
 import Faq from './components/Faq.jsx'
@@ -32,6 +33,7 @@ export default function App() {
         <Marquee />
         <Manifesto />
         <Work />
+        <Crm />
         <Services />
         <Process />
         <Pricing />
