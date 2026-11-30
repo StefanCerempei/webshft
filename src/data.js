@@ -28,9 +28,9 @@ export const SERVICES = [
     color: '#7b5cff',
   },
   {
-    title: 'Aplicații web',
-    desc: 'Platforme și dashboard-uri custom care automatizează procese și îți economisesc ore în fiecare săptămână.',
-    tags: ['React', 'Next.js', 'Node.js'],
+    title: 'Aplicații web & CRM',
+    desc: 'Platforme, CRM-uri și dashboard-uri custom care îți gestionează clienții și comenzile și îți economisesc ore în fiecare săptămână.',
+    tags: ['CRM custom', 'React', 'Node.js'],
     color: '#ff5c39',
   },
   {
@@ -55,11 +55,11 @@ export const SERVICES = [
 
 // Proiecte reale. Capturile sunt în `public/proiecte/` (1200×900)
 export const PROJECTS = [
-  { title: 'RELOQ', desc: 'Platformă de rezervare a mutărilor: rută pe hartă, alegerea obiectelor și preț de transport calculat instant.', url: 'https://app.reloqmove.com/', image: '/proiecte/reloq.webp', type: 'Aplicație web · rezervări', place: 'SUA' },
+  { title: 'RELOQ', desc: 'Platformă de rezervare a mutărilor, cu rută pe hartă și preț calculat instant, plus CRM propriu pentru gestionarea comenzilor și a clienților.', url: 'https://app.reloqmove.com/', image: '/proiecte/reloq.webp', type: 'Aplicație web + CRM', place: 'SUA' },
   { title: 'Boston Movers', desc: 'Site de mutări locale construit ca resursă utilă: ghiduri de permise, sfaturi pe cartiere și cereri de ofertă.', url: 'https://callbostonmovers.com/', image: '/proiecte/boston-movers.webp', type: 'Prezentare + SEO', place: 'SUA' },
   { title: 'AME Renovation', desc: 'Site pentru renovări interioare la cheie, în 4 limbi (FR / EN / RO / RU), cu simulator de buget.', url: 'https://ame-renovation.com/en', image: '/proiecte/ame-renovation.webp', type: 'Prezentare multilingv', place: 'Franța' },
   { title: 'Acupuncturist', desc: 'Site pentru cabinet de acupunctură: servicii, apariții media, recenzii pacienți și programare online.', url: 'https://acupuncturist.md/', image: '/proiecte/acupuncturist.webp', type: 'Clinică + programări', place: 'Moldova' },
-  { title: 'Top Climat', desc: 'Magazin de aparate de aer condiționat, cu filtrare a produselor, instalare și service.', url: 'https://topclimat.md/', image: '/proiecte/topclimat.webp', type: 'Magazin online', place: 'Moldova' },
+  { title: 'Top Climat', desc: 'Magazin de aparate de aer condiționat, cu filtrare a produselor instalare și service, plus CRM pentru gestionarea comenzilor și a clienților.', url: 'https://topclimat.md/', image: '/proiecte/topclimat.webp', type: 'Magazin online + CRM', place: 'Moldova' },
 ]
 
 export const PROCESS = [
@@ -87,7 +87,7 @@ export const PLANS = [
     name: 'Pro',
     for: 'E-commerce și aplicații custom',
     price: '2.900',
-    features: ['Magazin online sau aplicație web', 'Plăți, curierat, facturare', 'Integrări API & automatizări', 'Dashboard de administrare', 'Suport prioritar'],
+    features: ['Magazin online sau aplicație web', 'Plăți, curierat, facturare', 'Integrări API & automatizări', 'CRM / dashboard de administrare', 'Suport prioritar'],
   },
 ]
 
@@ -99,4 +99,4 @@ export const FAQ = [
   { q: 'Ce se întâmplă după lansare?', a: 'Rămânem alături de tine: monitorizare, actualizări, backup-uri și îmbunătățiri continue, prin planurile de mentenanță.' },
 ]
 
-export const MARQUEE = ['Site-uri de prezentare', 'Magazine online', 'Aplicații web', 'Landing pages', 'SEO tehnic', 'UI / UX', 'Mentenanță']
+export const MARQUEE = ['Site-uri de prezentare', 'Magazine online', 'Aplicații web', 'CRM', 'Landing pages', 'SEO tehnic', 'UI / UX', 'Mentenanță']
