@@ -66,3 +66,11 @@ src/
 - [ ] Prețuri finale
 - [ ] Formularul trimite acum prin `mailto:`. Trebuie conectat la Formspree, Resend sau un API propriu (`src/components/Contact.jsx`)
 - [ ] Domeniu + deploy (Vercel, Netlify sau Hostinger)
+
+## Pagina /oferta (calculator de preț)
+
+`oferta/index.html` → `src/OfferApp.jsx` → `src/components/Offer.jsx`. Este a doua pagină a build-ului (vezi `vite.config.js`).
+
+- Tipurile de proiect, întrebările și funcțiile extra sunt în `OFFER` din `src/data.js`.
+- Prețul afișat vine din `PLANS` (pachetul recomandat), deci prețurile se schimbă într-un singur loc.
+- Linkuri cu preselecție: `/oferta/?tip=magazin` (`landing`, `prezentare`, `magazin`, `aplicatie`) sau `/oferta/?pachet=business`.
