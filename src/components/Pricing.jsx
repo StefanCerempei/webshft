@@ -3,6 +3,12 @@ import { FadeUp, Label, SplitLines } from './Reveal.jsx'
 import { scrollTo } from '../utils.js'
 
 function Plan({ p, i }) {
+  // glow care urmărește cursorul
+  const move = (e) => {
+    const r = e.currentTarget.getBoundingClientRect()
+    e.currentTarget.style.setProperty('--mx', `${e.clientX - r.left}px`)
+    e.currentTarget.style.setProperty('--my', `${e.clientY - r.top}px`)
+  }
   const choose = (e) => {
     const msg = document.getElementById('f-msg')
     if (msg) msg.value = `Sunt interesat de pachetul ${p.name}. `
@@ -10,7 +16,7 @@ function Plan({ p, i }) {
   }
 
   return (
-    <FadeUp className={`plan ${p.hot ? 'hot' : ''}`} delay={i * 0.08}>
+    <FadeUp className={`plan ${p.hot ? 'hot' : ''}`} delay={i * 0.08} onMouseMove={move}>
       {p.hot && <span className="plan-badge">Cel mai ales</span>}
       <h3>{p.name}</h3>
       <p className="plan-for">{p.for}</p>

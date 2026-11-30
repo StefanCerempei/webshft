@@ -7,11 +7,16 @@ const fade = (delay) => ({ initial: { opacity: 0, y: 24 }, animate: { opacity: 1
 export default function Hero() {
   return (
     <section className="hero" id="top">
-      <div className="hero-glow" aria-hidden="true" />
+      <div className="hero-bg" aria-hidden="true">
+        <div className="blob b1" />
+        <div className="blob b2" />
+        <div className="blob b3" />
+        <div className="hero-grid" />
+      </div>
       <div className="wrap hero-inner">
         <motion.span className="pill" {...fade(0)}><i className="pulse" />Disponibil pentru proiecte noi</motion.span>
         <motion.h1 className="hero-title" {...fade(0.08)}>
-          Facem shift-ul către un web care <span className="accent">vinde.</span>
+          Facem <span className="outline">shift-ul</span> către un web care <span className="accent italic">vinde.</span>
         </motion.h1>
         <motion.div className="hero-bottom" {...fade(0.18)}>
           <p className="hero-lead">
