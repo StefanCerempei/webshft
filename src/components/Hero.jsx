@@ -24,8 +24,8 @@ export default function Hero() {
             să transforme vizitatorii în clienți.
           </p>
           <div className="hero-cta">
-            <a href="#contact" className="btn btn-accent btn-lg" onClick={(e) => scrollTo(e, '#contact')}>
-              Cere o ofertă gratuită <Arrow />
+            <a href="/oferta/" className="btn btn-accent btn-lg">
+              Calculează prețul <Arrow />
             </a>
             <a href="#proiecte" className="btn btn-ghost btn-lg" onClick={(e) => scrollTo(e, '#proiecte')}>
               Vezi proiectele

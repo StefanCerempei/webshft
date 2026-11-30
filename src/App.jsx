@@ -1,5 +1,3 @@
-import { useEffect } from 'react'
-import Lenis from 'lenis'
 import Nav from './components/Nav.jsx'
 import Hero from './components/Hero.jsx'
 import Marquee from './components/Marquee.jsx'
@@ -12,18 +10,10 @@ import Pricing from './components/Pricing.jsx'
 import Faq from './components/Faq.jsx'
 import Contact from './components/Contact.jsx'
 import Footer from './components/Footer.jsx'
+import { useLenis } from './utils.js'
 
 export default function App() {
-  // smooth scroll
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const lenis = new Lenis({ lerp: 0.1 })
-    window.__lenis = lenis
-    let id
-    const raf = (t) => { lenis.raf(t); id = requestAnimationFrame(raf) }
-    id = requestAnimationFrame(raf)
-    return () => { cancelAnimationFrame(id); lenis.destroy(); window.__lenis = null }
-  }, [])
+  useLenis()
 
   return (
     <>
