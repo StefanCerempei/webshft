@@ -3,7 +3,7 @@ import { CONTACT } from '../data.js'
 import { Label, SplitLines } from './Reveal.jsx'
 import { Arrow } from './Hero.jsx'
 
-const TYPES = ['Site de prezentare', 'Magazin online', 'Aplicație web', 'Redesign', 'SEO / Mentenanță']
+const TYPES = ['Site de prezentare', 'Magazin online', 'Aplicație web', 'CRM', 'Redesign', 'SEO / Mentenanță']
 const BUDGETS = ['< €500', '€500–1.500', '€1.500–3.000', '€3.000+']
 
 export default function Contact() {
