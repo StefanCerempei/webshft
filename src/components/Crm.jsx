@@ -1,32 +1,33 @@
+import { useState } from 'react'
 import { CRM } from '../data.js'
 import { FadeUp, Label, SplitLines } from './Reveal.jsx'
 import { Arrow } from './Hero.jsx'
 import { scrollTo } from '../utils.js'
 
-// Ilustrație provizorie: se înlocuiește cu o captură reală (CRM.image)
-function CrmMock() {
+function CrmShowcase() {
+  const { name, url, shots } = CRM.showcase
+  const [active, setActive] = useState(0)
   return (
-    <div className="crm-mock" aria-hidden="true">
-      <div className="crm-mock-side">
-        <b>CRM</b>
-        {['Dashboard', 'Comenzi', 'Clienți', 'Calendar', 'Rapoarte'].map((t, i) => (
-          <span key={t} className={i === 0 ? 'on' : ''}>{t}</span>
+    <FadeUp>
+      <div className="crm-tabs" role="tablist" aria-label={`Capturi ${name}`}>
+        {shots.map((s, i) => (
+          <button key={s.src} type="button" role="tab" aria-selected={i === active} onClick={() => setActive(i)}>
+            {s.label}
+          </button>
         ))}
+        <span className="crm-live mono">{name}, în folosință</span>
       </div>
-      <div className="crm-mock-main">
-        <div className="crm-mock-kpis">
-          {['Comenzi noi', 'În lucru', 'Finalizate'].map((t) => (
-            <div key={t}><small>{t}</small><i /></div>
+      <div className="crm-showcase">
+        <div className="crm-bar" aria-hidden="true">
+          <i /><i /><i /><span className="mono">{new URL(url).host}</span>
+        </div>
+        <div className="crm-screen">
+          {shots.map((s, i) => (
+            <img key={s.src} src={s.src} alt={s.alt} loading="lazy" className={i === active ? 'on' : ''} aria-hidden={i !== active} />
           ))}
         </div>
-        <div className="crm-mock-chart">
-          {[40, 65, 50, 80, 60, 90, 75].map((h, i) => <i key={i} style={{ height: `${h}%` }} />)}
-        </div>
-        <div className="crm-mock-rows">
-          {[0, 1, 2, 3].map((i) => <div key={i}><i /><i /><em /></div>)}
-        </div>
       </div>
-    </div>
+    </FadeUp>
   )
 }
 
@@ -50,9 +51,7 @@ export default function Crm() {
         </FadeUp>
       </div>
 
-      <FadeUp className="crm-showcase">
-        {CRM.image ? <img src={CRM.image} alt="Captură CRM" loading="lazy" /> : <CrmMock />}
-      </FadeUp>
+      <CrmShowcase />
 
       <div className="crm-features">
         {CRM.features.map((f, i) => (
