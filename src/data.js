@@ -1,7 +1,7 @@
 export const CONTACT = {
-  email: 'contact@webshft.ro',
-  phone: '+40 700 000 000',
-  phoneHref: '+40700000000',
+  email: 'cerempei.pfa@gmail.com',
+  phone: '+40-775-167-663',
+  phoneHref: '++40-775-167-663',
   instagram: 'https://instagram.com/webshft',
   linkedin: '#',
 }
