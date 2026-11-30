@@ -55,11 +55,11 @@ export const SERVICES = [
 
 // Proiecte reale. Capturile sunt în `public/proiecte/` (1200×900)
 export const PROJECTS = [
-  { title: 'RELOQ', url: 'https://app.reloqmove.com/', image: '/proiecte/reloq.webp', type: 'Aplicație web · rezervări', place: 'SUA', from: '#c6ff3d', to: '#3a8f1f' },
-  { title: 'Boston Movers', url: 'https://callbostonmovers.com/', image: '/proiecte/boston-movers.webp', type: 'Prezentare + SEO', place: 'SUA', from: '#7b5cff', to: '#2a1a8f' },
-  { title: 'AME Renovation', url: 'https://ame-renovation.com/en', image: '/proiecte/ame-renovation.webp', type: 'Prezentare multilingv', place: 'Franța', from: '#ff5c39', to: '#a3123a' },
-  { title: 'Acupuncturist', url: 'https://acupuncturist.md/', image: '/proiecte/acupuncturist.webp', type: 'Clinică + programări', place: 'Moldova', from: '#3dd9ff', to: '#1a4fa3' },
-  { title: 'Top Climat', url: 'https://topclimat.md/', image: '/proiecte/topclimat.webp', type: 'Magazin online', place: 'Moldova', from: '#ffd23d', to: '#c26a12' },
+  { title: 'RELOQ', desc: 'Platformă de rezervare a mutărilor: rută pe hartă, alegerea obiectelor și preț de transport calculat instant.', url: 'https://app.reloqmove.com/', image: '/proiecte/reloq.webp', type: 'Aplicație web · rezervări', place: 'SUA' },
+  { title: 'Boston Movers', desc: 'Site de mutări locale construit ca resursă utilă: ghiduri de permise, sfaturi pe cartiere și cereri de ofertă.', url: 'https://callbostonmovers.com/', image: '/proiecte/boston-movers.webp', type: 'Prezentare + SEO', place: 'SUA' },
+  { title: 'AME Renovation', desc: 'Site pentru renovări interioare la cheie, în 4 limbi (FR / EN / RO / RU), cu simulator de buget.', url: 'https://ame-renovation.com/en', image: '/proiecte/ame-renovation.webp', type: 'Prezentare multilingv', place: 'Franța' },
+  { title: 'Acupuncturist', desc: 'Site pentru cabinet de acupunctură: servicii, apariții media, recenzii pacienți și programare online.', url: 'https://acupuncturist.md/', image: '/proiecte/acupuncturist.webp', type: 'Clinică + programări', place: 'Moldova' },
+  { title: 'Top Climat', desc: 'Magazin de aparate de aer condiționat, cu filtrare a produselor, instalare și service.', url: 'https://topclimat.md/', image: '/proiecte/topclimat.webp', type: 'Magazin online', place: 'Moldova' },
 ]
 
 export const PROCESS = [
