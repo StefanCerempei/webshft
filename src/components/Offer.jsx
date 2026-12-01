@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
-import { CONTACT, CRM, MAINTENANCE_FROM, OFFER, PLANS } from '../data.js'
+import { CONTACT, MAINTENANCE_FROM, OFFER, PLANS } from '../data.js'
 import { Label } from './Reveal.jsx'
 import { Arrow } from './Hero.jsx'
 import { scrollTo } from '../utils.js'
@@ -17,6 +17,7 @@ function initialFromUrl() {
   if (pachet === 'start') return { type: 'prezentare', size: 0 }
   if (pachet === 'business') return { type: 'prezentare', size: 1 }
   if (pachet === 'pro') return { type: 'magazin', size: 0 }
+  if (pachet === 'crm') return { type: 'crm', size: 0 }
   return { type: null, size: 0 }
 }
 
@@ -63,9 +64,10 @@ export default function Offer() {
   }
   const toggle = (set) => (v) => set((s) => (s.includes(v) ? s.filter((x) => x !== v) : [...s, v]))
 
-  // pachetul recomandat: urcă la `upgrade` dacă dimensiunea sau o funcție aleasă o cere
-  const needsUp = t && (sizeOpts.options[size]?.up || extraOpts.some((e) => e.up && extras.includes(e.label)))
-  const plan = t ? PLANS.find((p) => p.name === (needsUp ? t.upgrade : t.plan)) : null
+  // estimarea: prețul tipului; la site de prezentare urcă la pachetul `upgrade` dacă dimensiunea sau o funcție o cere
+  const needsUp = t?.upgrade && (sizeOpts.options[size]?.up || extraOpts.some((e) => e.up && extras.includes(e.label)))
+  const upPlan = needsUp ? PLANS.find((p) => p.name === t.upgrade) : null
+  const plan = t ? { name: upPlan ? `${t.title} · pachet ${upPlan.name}` : t.title, price: upPlan ? upPlan.price : t.price } : null
 
   const summary = t ? [
     ['Proiect', t.title],
@@ -77,7 +79,7 @@ export default function Offer() {
   ] : []
 
   const configText = () => [
-    `Pachet recomandat: ${plan.name} (de la ${fmt(plan.price)})`,
+    `Estimare: ${plan.name}, de la ${fmt(plan.price)}`,
     ...summary.map(([k, v]) => `${k}: ${v}`),
   ].join('\n')
 
@@ -122,13 +124,12 @@ export default function Offer() {
           <Step n={1} title="Ce construim?">
             <div className="otypes">
               {OFFER.types.map((x) => {
-                const p = PLANS.find((pl) => pl.name === x.plan)
                 return (
                   <button type="button" key={x.id} className={`otype ${type === x.id ? 'on' : ''}`} aria-pressed={type === x.id} onClick={() => pickType(x.id)}>
                     <span className="otype-title">{x.title}</span>
                     <span className="otype-desc">{x.desc}</span>
-                    {x.crm && <span className="otype-ex mono">Ex.: {CRM.clients.map((c) => c.name).join(', ')}</span>}
-                    <span className="otype-price mono">de la {fmt(p.price)}</span>
+                    {x.example && <span className="otype-ex mono">Ex.: {x.example}</span>}
+                    <span className="otype-price mono">de la {fmt(x.price)}</span>
                   </button>
                 )
               })}
@@ -199,7 +200,7 @@ export default function Offer() {
                     </motion.b>
                   </AnimatePresence>
                 </div>
-                <p className="osum-plan">Pachet <b>{plan.name}</b> · plată unică, fără TVA
+                <p className="osum-plan"><b>{plan.name}</b> · plată unică, fără TVA
                   {maint === 1 && <><br />+ mentenanță de la {fmt(MAINTENANCE_FROM)}/lună</>}
                 </p>
                 <dl className="osum-list">
@@ -229,7 +230,7 @@ export default function Offer() {
         {plan && (
           <motion.a href="#rezumat" className="offer-bar" initial={{ y: '120%' }} animate={{ y: 0 }} exit={{ y: '120%' }} transition={{ duration: 0.5, ease }}
             onClick={(e) => scrollTo(e, '#rezumat')}>
-            <span><small className="mono">Pachet {plan.name} · de la</small><b>{fmt(plan.price)}</b></span>
+            <span><small className="mono">{t.title} · de la</small><b>{fmt(plan.price)}</b></span>
             <span className="btn btn-accent">Cere oferta</span>
           </motion.a>
         )}

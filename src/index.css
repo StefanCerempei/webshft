@@ -394,6 +394,7 @@ legend { font-family: var(--mono); font-size: 0.75rem; text-transform: uppercase
 .ostep-hint { margin-left: auto; color: var(--muted); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; }
 
 .otypes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.otypes .otype:last-child { grid-column: 1 / -1; }
 .otype {
   display: flex; flex-direction: column; align-items: flex-start; gap: 8px; text-align: left;
   padding: 22px; border-radius: 16px; border: 1px solid var(--line); background: var(--bg);
@@ -467,6 +468,29 @@ legend { font-family: var(--mono); font-size: 0.75rem; text-transform: uppercase
 .cta-band-btns { display: flex; gap: 12px; flex-wrap: wrap; }
 .contact-calc { color: var(--muted); font-size: 0.95rem; }
 .contact-calc b { color: var(--accent); font-weight: 600; }
+
+/* prețuri CRM + listă de prețuri pe tip */
+.crm-prices { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: clamp(32px, 4vw, 48px); }
+.crm-prices a {
+  display: grid; gap: 6px; padding: 22px 24px; border-radius: 18px; border: 1px solid var(--line); background: var(--bg-2);
+  transition: border-color 0.3s, translate 0.4s var(--ease);
+}
+.crm-prices a:hover { border-color: var(--accent); translate: 0 -2px; }
+.crm-prices .mono { color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.72rem; }
+.crm-prices b { font-family: var(--display); font-weight: 800; font-size: clamp(1.8rem, 3vw, 2.4rem); letter-spacing: -0.02em; line-height: 1.05; color: var(--accent); }
+.crm-prices small { color: var(--muted); font-size: 0.92rem; }
+.crm-prices a.hot { background: var(--accent); border-color: var(--accent); color: var(--ink); }
+.crm-prices a.hot b { color: var(--ink); }
+.crm-prices a.hot .mono, .crm-prices a.hot small { color: rgba(10, 10, 10, 0.7); }
+.price-list { margin-bottom: 20px; display: grid; gap: 14px; }
+.price-list .mono { text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.74rem; }
+.price-list > div { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+.price-list a { display: grid; gap: 6px; padding: 20px; background: var(--bg); transition: background 0.3s; }
+.price-list a:hover { background: var(--bg-2); }
+.price-list a span { color: var(--muted); font-size: 0.92rem; }
+.price-list a b { font-family: var(--display); font-weight: 700; font-size: 1.35rem; letter-spacing: -0.01em; color: var(--accent); }
+@media (max-width: 900px) { .price-list > div { grid-template-columns: 1fr 1fr; } .crm-prices { grid-template-columns: 1fr; } }
+@media (max-width: 600px) { .otypes .otype:last-child { grid-column: auto; } }
 
 /* footer */
 .footer { background: var(--bg-2); overflow: hidden; padding-top: 80px; border-top: 1px solid var(--line); }
