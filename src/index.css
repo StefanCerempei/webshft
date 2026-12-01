@@ -582,3 +582,15 @@ legend { font-family: var(--mono); font-size: 0.75rem; text-transform: uppercase
   .osum-note { display: none; }
   .osum-list div:nth-child(n + 3) { display: none; }
 }
+
+/* Ascuns vizual, dar citit de cititoare de ecran și roboți (lista statică de linkuri din seo.js) */
+.sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* Pagina Termeni și condiții */
+.terms { max-width: 760px; padding-bottom: clamp(88px, 11vw, 150px); }
+.terms h1 { font-family: var(--display); font-size: clamp(2.2rem, 4.2vw, 4rem); line-height: 1; letter-spacing: -0.02em; margin: 20px 0 12px; }
+.terms h2 { font-family: var(--display); font-size: clamp(1.25rem, 2vw, 1.6rem); margin: 48px 0 12px; }
+.terms p, .terms li { color: var(--muted); max-width: 66ch; }
+.terms p + p { margin-top: 12px; }
+.terms ul { padding-left: 20px; display: grid; gap: 8px; list-style: disc; }
+.terms a { color: var(--accent); }

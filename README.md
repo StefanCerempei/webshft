@@ -61,7 +61,7 @@ src/
 
 ## De făcut
 
-- [ ] Date reale de contact în `src/data.js` (email, telefon, social)
+- [ ] Linkuri sociale reale în `src/data.js` (`instagram`, `linkedin` și lista `sameAs`)
 - [ ] Opțional, capturi pentru proiecte: pune imaginile în `public/proiecte/` și adaugă `image: '/proiecte/x.jpg'` în `PROJECTS`
 - [ ] Prețuri finale
 - [ ] Formularul trimite acum prin `mailto:`. Trebuie conectat la Formspree, Resend sau un API propriu (`src/components/Contact.jsx`)
@@ -81,9 +81,10 @@ Site-ul are mai multe pagini, fiecare cu propriul `index.html` (titlu și descri
 | `/preturi/` | pachetele + FAQ |
 | `/contact/` | formularul de contact + FAQ |
 | `/oferta/` | calculatorul de preț + FAQ |
+| `/termeni/` | termeni și condiții |
 
 Toate folosesc `src/main.jsx`; atributul `data-page` din `index.html` alege conținutul din `src/pages.jsx`.
-O pagină nouă = folder cu `index.html` + intrare în `vite.config.js` + intrare în `PAGES`.
+O pagină nouă = folder cu `index.html` + intrare în `vite.config.js` + intrare în `PAGES` + intrare în `SEO_PAGES` din `seo.js`.
 
 ## Pagina /oferta (calculator de preț)
 
@@ -92,3 +93,11 @@ Componenta este `src/components/Offer.jsx`.
 - Tipurile de proiect, întrebările și funcțiile extra sunt în `OFFER` din `src/data.js`.
 - Prețul afișat vine din `PLANS` (pachetul recomandat), deci prețurile se schimbă într-un singur loc.
 - Linkuri cu preselecție: `/oferta/?tip=magazin` (`landing`, `prezentare`, `magazin`, `aplicatie`) sau `/oferta/?pachet=business`.
+
+## SEO și agenți AI
+
+- `seo.js` (plugin Vite) adaugă la build, pe fiecare pagină: `canonical`, Open Graph, date structurate JSON-LD (ProfessionalService, WebSite, pagina, breadcrumb, servicii, proiecte, pachete, FAQ) și o listă ascunsă de linkuri pentru roboții care nu rulează JavaScript. Tot el generează `sitemap.xml`. Datele vin din `src/data.js`.
+- `public/robots.txt`: permite tot, declară `Content-Signal` (search=yes, ai-input=yes, ai-train=no) și sitemap-ul.
+- `public/llms.txt`: rezumatul site-ului pentru asistenți AI. Actualizează-l când schimbi prețurile sau paginile.
+- `public/.htaccess`: header `Link` către `llms.txt` și `sitemap.xml` (Hostinger). Dacă pe server există deja un `.htaccess`, adaugă blocul în el.
+- Domeniul este în `SITE` din `seo.js` și în `robots.txt` / `llms.txt`.
