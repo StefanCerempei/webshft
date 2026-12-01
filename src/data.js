@@ -210,7 +210,6 @@ export const OFFER = {
     ],
   },
   content: ['Am logo și identitate vizuală', 'Am textele pregătite', 'Am poze cu produsele / echipa'],
-  timeline: ['Cât mai repede', 'În 1–2 luni', 'Sunt flexibil'],
   maintenance: [
     { label: 'Fără', hint: 'Doar lansarea; găzduirea o ai deja sau o plătești separat.' },
     { label: 'Cu mentenanță', hint: 'Găzduire, backup, actualizări și mici modificări lunare.', monthly: true },

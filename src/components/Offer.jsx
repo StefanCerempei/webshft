@@ -50,7 +50,6 @@ export default function Offer() {
   const [size, setSize] = useState(init.size)
   const [extras, setExtras] = useState([])
   const [content, setContent] = useState([])
-  const [timeline, setTimeline] = useState(OFFER.timeline[1])
   const [maint, setMaint] = useState(1)
   const [status, setStatus] = useState('')
 
@@ -74,7 +73,6 @@ export default function Offer() {
     [sizeOpts.q.replace('?', ''), sizeOpts.options[size].label],
     ['Funcții extra', extras.length ? extras.join(', ') : '—'],
     ['Am deja', content.length ? content.join(', ') : '—'],
-    ['Termen', timeline],
     ['Mentenanță', OFFER.maintenance[maint].label],
   ] : []
 
@@ -165,15 +163,7 @@ export default function Offer() {
                   </div>
                 </Step>
 
-                <Step n={5} title="Când vrei să fie gata?">
-                  <div className="chips">
-                    {OFFER.timeline.map((x) => (
-                      <button type="button" key={x} className={timeline === x ? 'on' : ''} aria-pressed={timeline === x} onClick={() => setTimeline(x)}>{x}</button>
-                    ))}
-                  </div>
-                </Step>
-
-                <Step n={6} title="Mentenanță după lansare">
+                <Step n={5} title="Mentenanță după lansare">
                   <div className="osizes two">
                     {OFFER.maintenance.map((o, i) => (
                       <button type="button" key={o.label} className={`osize ${maint === i ? 'on' : ''}`} aria-pressed={maint === i} onClick={() => setMaint(i)}>
@@ -188,7 +178,7 @@ export default function Offer() {
         </div>
 
         <aside className="offer-aside" id="rezumat">
-          <div className="osum">
+          <div className="osum" data-lenis-prevent>
             <span className="mono osum-label">Estimarea ta</span>
             {plan ? (
               <>
@@ -213,10 +203,12 @@ export default function Offer() {
             )}
 
             <form className="osum-form" onSubmit={submit} noValidate>
-              <label className="field"><input name="name" placeholder=" " autoComplete="name" /><span>Nume</span></label>
-              <label className="field"><input name="email" type="email" placeholder=" " autoComplete="email" /><span>Email</span></label>
+              <div className="osum-row">
+                <label className="field"><input name="name" placeholder=" " autoComplete="name" /><span>Nume</span></label>
+                <label className="field"><input name="email" type="email" placeholder=" " autoComplete="email" /><span>Email</span></label>
+              </div>
               <label className="field"><input name="phone" type="tel" placeholder=" " autoComplete="tel" /><span>Telefon (opțional)</span></label>
-              <label className="field"><textarea name="msg" rows="2" placeholder=" " /><span>Detalii (opțional)</span></label>
+              <label className="field"><textarea name="msg" rows="1" placeholder=" " /><span>Detalii (opțional)</span></label>
               <button type="submit" className="btn btn-accent btn-lg" disabled={!t}>Trimite cererea <Arrow /></button>
               <button type="button" className="osum-copy mono" onClick={copy} disabled={!t}>Copiază configurația</button>
               <p className="form-status" role="status">{status}</p>
