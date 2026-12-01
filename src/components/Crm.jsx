@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { CRM } from '../data.js'
+import { CRM, PRICES } from '../data.js'
 import { FadeUp, Label, SeeMore, SplitLines } from './Reveal.jsx'
 import { Arrow } from './Hero.jsx'
 
@@ -44,6 +44,19 @@ export default function Crm({ page = false }) {
         </FadeUp>
       </div>
 
+      <FadeUp className="crm-prices">
+        <a href="/oferta/?tip=crm">
+          <span className="mono">CRM separat</span>
+          <b>de la €{PRICES.crm}</b>
+          <small>Pentru afacerea pe care o ai deja, legat de site-ul tău.</small>
+        </a>
+        <a href="/oferta/?tip=aplicatie" className="hot">
+          <span className="mono">Site / aplicație web + CRM</span>
+          <b>de la €{PRICES.aplicatie}</b>
+          <small>Totul de la zero: ce văd clienții și ce folosește echipa.</small>
+        </a>
+      </FadeUp>
+
       <CrmShowcase />
 
       {!page && <SeeMore href="/crm/">Ce poate face un CRM pentru tine</SeeMore>}
@@ -68,7 +81,7 @@ export default function Crm({ page = false }) {
             ))}
           </div>
         </div>
-        <a href="/oferta/?tip=aplicatie" className="btn btn-accent btn-lg">Vreau un CRM <Arrow /></a>
+        <a href="/oferta/?tip=crm" className="btn btn-accent btn-lg">Vreau un CRM <Arrow /></a>
       </FadeUp>
       </>}
     </section>

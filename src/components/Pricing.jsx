@@ -1,4 +1,4 @@
-import { MAINTENANCE_FROM, PLANS } from '../data.js'
+import { MAINTENANCE_FROM, OFFER, PLANS } from '../data.js'
 import { FadeUp, Label, SplitLines } from './Reveal.jsx'
 import { Arrow } from './Hero.jsx'
 
@@ -30,6 +30,16 @@ export default function Pricing({ page = false }) {
         <SplitLines lines={['Pachete clare,', 'pentru orice etapă.']} className="h2" as={page ? 'h1' : 'h2'} />
       </div>
       <div className="plans">{PLANS.map((p, i) => <Plan key={p.name} p={p} i={i} />)}</div>
+      <FadeUp className="price-list">
+        <span className="mono muted">Prețuri de pornire pe tip de proiect</span>
+        <div>
+          {OFFER.types.map((t) => (
+            <a key={t.id} href={`/oferta/?tip=${t.id}`}>
+              <span>{t.title}</span><b>de la €{t.price}</b>
+            </a>
+          ))}
+        </div>
+      </FadeUp>
       <a href="/oferta/" className="pricing-calc">
         <span><b>Nu știi ce pachet ți se potrivește?</b> Alege ce îți trebuie și vezi prețul în mai puțin de un minut.</span>
         <span className="btn btn-accent">Calculează prețul <Arrow /></span>
