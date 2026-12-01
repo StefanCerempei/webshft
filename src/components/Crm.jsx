@@ -1,8 +1,7 @@
 import { useState } from 'react'
 import { CRM } from '../data.js'
-import { FadeUp, Label, SplitLines } from './Reveal.jsx'
+import { FadeUp, Label, SeeMore, SplitLines } from './Reveal.jsx'
 import { Arrow } from './Hero.jsx'
-import { scrollTo } from '../utils.js'
 
 function CrmShowcase() {
   const { name, url, shots } = CRM.showcase
@@ -31,19 +30,13 @@ function CrmShowcase() {
   )
 }
 
-export default function Crm() {
-  const choose = (e) => {
-    const msg = document.getElementById('f-msg')
-    if (msg && !msg.value) msg.value = 'Vreau un CRM pentru afacerea mea. '
-    scrollTo(e, '#contact')
-  }
-
+export default function Crm({ page = false }) {
   return (
-    <section className="crm wrap" id="crm">
+    <section className={`crm wrap ${page ? 'page-top' : ''}`} id="crm">
       <div className="crm-head">
         <div>
           <Label>CRM la comandă</Label>
-          <SplitLines lines={['Un CRM făcut pe', 'măsura afacerii tale.']} className="h2" />
+          <SplitLines lines={['Un CRM făcut pe', 'măsura afacerii tale.']} className="h2" as={page ? 'h1' : 'h2'} />
         </div>
         <FadeUp as="p" className="crm-lead">
           Nu te adaptezi tu la un program generic. Construim CRM-ul în jurul felului în care lucrezi:
@@ -53,6 +46,9 @@ export default function Crm() {
 
       <CrmShowcase />
 
+      {!page && <SeeMore href="/crm/">Ce poate face un CRM pentru tine</SeeMore>}
+
+      {page && <>
       <div className="crm-features">
         {CRM.features.map((f, i) => (
           <FadeUp key={f.title} className="crm-feature" delay={(i % 3) * 0.06}>
@@ -72,8 +68,9 @@ export default function Crm() {
             ))}
           </div>
         </div>
-        <a href="#contact" className="btn btn-accent btn-lg" onClick={choose}>Vreau un CRM <Arrow /></a>
+        <a href="/oferta/?tip=aplicatie" className="btn btn-accent btn-lg">Vreau un CRM <Arrow /></a>
       </FadeUp>
+      </>}
     </section>
   )
 }

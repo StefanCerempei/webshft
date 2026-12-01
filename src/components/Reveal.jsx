@@ -44,3 +44,12 @@ export function FadeUp({ children, delay = 0, className, as = 'div', ...rest }) 
 export function Label({ children }) {
   return <span className="label"><i />{children}</span>
 }
+
+// link „vezi mai mult” către pagina completă a secțiunii
+export function SeeMore({ href, children }) {
+  return (
+    <FadeUp className="see-more">
+      <a href={href}>{children} <span aria-hidden="true">→</span></a>
+    </FadeUp>
+  )
+}
