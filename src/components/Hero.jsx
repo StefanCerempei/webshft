@@ -1,5 +1,4 @@
 import { motion } from 'motion/react'
-import { scrollTo } from '../utils.js'
 
 const ease = [0.22, 1, 0.36, 1]
 const fade = (delay) => ({ initial: { opacity: 0, y: 24 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.9, ease, delay } })
@@ -27,7 +26,7 @@ export default function Hero() {
             <a href="/oferta/" className="btn btn-accent btn-lg">
               Calculează prețul <Arrow />
             </a>
-            <a href="#proiecte" className="btn btn-ghost btn-lg" onClick={(e) => scrollTo(e, '#proiecte')}>
+            <a href="/proiecte/" className="btn btn-ghost btn-lg">
               Vezi proiectele
             </a>
           </div>

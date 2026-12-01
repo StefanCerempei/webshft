@@ -67,9 +67,27 @@ src/
 - [ ] Formularul trimite acum prin `mailto:`. Trebuie conectat la Formspree, Resend sau un API propriu (`src/components/Contact.jsx`)
 - [ ] Domeniu + deploy (Vercel, Netlify sau Hostinger)
 
+## Pagini
+
+Site-ul are mai multe pagini, fiecare cu propriul `index.html` (titlu și descriere pentru Google):
+
+| Adresă | Conținut |
+| --- | --- |
+| `/` | hero, cifre, 3 proiecte, CRM pe scurt, servicii |
+| `/servicii/` | toate serviciile + procesul |
+| `/proiecte/` | toate proiectele |
+| `/crm/` | CRM-ul complet (capturi, funcții, clienți) |
+| `/proces/` | procesul + FAQ |
+| `/preturi/` | pachetele + FAQ |
+| `/contact/` | formularul de contact + FAQ |
+| `/oferta/` | calculatorul de preț + FAQ |
+
+Toate folosesc `src/main.jsx`; atributul `data-page` din `index.html` alege conținutul din `src/pages.jsx`.
+O pagină nouă = folder cu `index.html` + intrare în `vite.config.js` + intrare în `PAGES`.
+
 ## Pagina /oferta (calculator de preț)
 
-`oferta/index.html` → `src/OfferApp.jsx` → `src/components/Offer.jsx`. Este a doua pagină a build-ului (vezi `vite.config.js`).
+Componenta este `src/components/Offer.jsx`.
 
 - Tipurile de proiect, întrebările și funcțiile extra sunt în `OFFER` din `src/data.js`.
 - Prețul afișat vine din `PLANS` (pachetul recomandat), deci prețurile se schimbă într-un singur loc.

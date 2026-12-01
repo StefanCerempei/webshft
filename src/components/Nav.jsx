@@ -1,9 +1,13 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'motion/react'
-import { NAV } from '../data.js'
-import { homeHref, scrollTo } from '../utils.js'
+import { CONTACT, NAV, OFFER_HREF } from '../data.js'
 
-export default function Nav({ home = true }) {
+const ease = [0.22, 1, 0.36, 1]
+
+// pagina curentă, ca să o marcăm în meniu
+const isActive = (href) => typeof window !== 'undefined' && window.location.pathname.replace(/\/?$/, '/') === href
+
+export default function Nav({ page }) {
   const { scrollY } = useScroll()
   const [hidden, setHidden] = useState(false)
   const [scrolled, setScrolled] = useState(false)
@@ -15,29 +19,41 @@ export default function Nav({ home = true }) {
     setScrolled(v > 40)
   })
 
-  const go = (e, href) => { setOpen(false); scrollTo(e, href) }
+  // cu meniul deschis: fără scroll pe fundal, Escape îl închide
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e) => e.key === 'Escape' && setOpen(false)
+    document.addEventListener('keydown', onKey)
+    document.documentElement.style.overflow = 'hidden'
+    window.__lenis?.stop()
+    return () => {
+      document.removeEventListener('keydown', onKey)
+      document.documentElement.style.overflow = ''
+      window.__lenis?.start()
+    }
+  }, [open])
+
+  const onOffer = page === 'oferta'
 
   return (
     <>
       <motion.header
         className={`nav ${scrolled ? 'scrolled' : ''}`}
         animate={{ y: hidden ? '-110%' : '0%' }}
-        transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+        transition={{ duration: 0.5, ease }}
       >
-        <a href={home ? '#top' : '/'} className="logo" onClick={(e) => go(e, home ? '#top' : '/')}>web<span>shft</span></a>
+        <a href="/" className="logo">web<span>shft</span></a>
         <nav className="nav-links">
           {NAV.map((n) => (
-            <a key={n.href} href={homeHref(n.href, home)} onClick={(e) => go(e, homeHref(n.href, home))}>
+            <a key={n.href} href={n.href} className={isActive(n.href) ? 'active' : ''} aria-current={isActive(n.href) ? 'page' : undefined}>
               {n.label}
             </a>
           ))}
         </nav>
-        {home ? (
-          <a href="/oferta/" className="btn btn-accent nav-cta">Calculează prețul</a>
-        ) : (
-          <a href="#rezumat" className="btn btn-accent nav-cta" onClick={(e) => go(e, '#rezumat')}>Cere oferta</a>
-        )}
-        <button className={`burger ${open ? 'open' : ''}`} aria-label="Meniu" onClick={() => setOpen(!open)}>
+        {onOffer
+          ? <a href="/contact/" className="btn btn-accent nav-cta">Hai să vorbim</a>
+          : <a href={OFFER_HREF} className="btn btn-accent nav-cta">Calculează prețul</a>}
+        <button className="burger" aria-label="Deschide meniul" aria-expanded={open} onClick={() => setOpen(true)}>
           <i /><i />
         </button>
       </motion.header>
@@ -45,28 +61,42 @@ export default function Nav({ home = true }) {
       <AnimatePresence>
         {open && (
           <motion.div
-            className="mobile-menu"
-            initial={{ clipPath: 'circle(0% at 100% 0%)' }}
-            animate={{ clipPath: 'circle(150% at 100% 0%)' }}
-            exit={{ clipPath: 'circle(0% at 100% 0%)' }}
-            transition={{ duration: 0.7, ease: [0.76, 0, 0.24, 1] }}
+            className="mobile-menu" role="dialog" aria-modal="true" aria-label="Meniu"
+            initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+            transition={{ duration: 0.35, ease }}
           >
-            {NAV.map((n, i) => (
-              <motion.a
-                key={n.href} href={homeHref(n.href, home)} onClick={(e) => go(e, homeHref(n.href, home))}
-                initial={{ y: 60, opacity: 0 }} animate={{ y: 0, opacity: 1 }}
-                transition={{ delay: 0.2 + i * 0.06, duration: 0.6 }}
-              >
-                <small>0{i + 1}</small>{n.label}
-              </motion.a>
-            ))}
+            <div className="mm-top">
+              <a href="/" className="logo">web<span>shft</span></a>
+              <button className="mm-close" aria-label="Închide meniul" onClick={() => setOpen(false)}>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+              </button>
+            </div>
+
             <motion.a
-              href="/oferta/" className="mobile-cta"
-              initial={{ y: 60, opacity: 0 }} animate={{ y: 0, opacity: 1 }}
-              transition={{ delay: 0.2 + NAV.length * 0.06, duration: 0.6 }}
+              href={OFFER_HREF} className="mm-offer"
+              initial={{ y: 16, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.05, duration: 0.5, ease }}
             >
-              <small>→</small>Calculează prețul
+              <span><small className="mono">Preț orientativ în 1 minut</small>Calculează prețul</span>
+              <i aria-hidden="true">→</i>
             </motion.a>
+
+            <nav className="mm-links">
+              {[{ href: '/', label: 'Acasă' }, ...NAV].map((n, i) => (
+                <motion.a
+                  key={n.href} href={n.href}
+                  className={isActive(n.href) ? 'active' : ''} aria-current={isActive(n.href) ? 'page' : undefined}
+                  initial={{ y: 16, opacity: 0 }} animate={{ y: 0, opacity: 1 }}
+                  transition={{ delay: 0.1 + i * 0.04, duration: 0.5, ease }}
+                >
+                  {n.label}<span aria-hidden="true">→</span>
+                </motion.a>
+              ))}
+            </nav>
+
+            <div className="mm-foot">
+              <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+              <a href={`tel:${CONTACT.phoneHref}`}>{CONTACT.phone}</a>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>

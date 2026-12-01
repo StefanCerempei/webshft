@@ -1,0 +1,24 @@
+import Hero from './components/Hero.jsx'
+import Marquee from './components/Marquee.jsx'
+import Manifesto from './components/Manifesto.jsx'
+import Services from './components/Services.jsx'
+import Work from './components/Work.jsx'
+import Crm from './components/Crm.jsx'
+import Process from './components/Process.jsx'
+import Pricing from './components/Pricing.jsx'
+import Faq from './components/Faq.jsx'
+import Contact from './components/Contact.jsx'
+import Offer from './components/Offer.jsx'
+
+// Conținutul fiecărei pagini. Cheia = data-page din index.html-ul paginii.
+// `cta: false` ascunde banda de final „Calculează prețul / Hai să vorbim”.
+export const PAGES = {
+  acasa: { body: () => <><Hero /><Marquee /><Manifesto /><Work limit={3} /><Crm /><Services /></> },
+  servicii: { body: () => <><Services page /><Process /></> },
+  proiecte: { body: () => <Work page /> },
+  crm: { body: () => <Crm page /> },
+  proces: { body: () => <><Process page /><Faq /></> },
+  preturi: { body: () => <><Pricing page /><Faq /></> },
+  contact: { body: () => <><Contact page /><Faq /></>, cta: false },
+  oferta: { body: () => <><Offer /><Faq /></>, cta: false },
+}

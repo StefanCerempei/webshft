@@ -9,9 +9,6 @@ export function scrollTo(e, href) {
   else (el ?? document.body).scrollIntoView({ behavior: 'smooth' })
 }
 
-// pe paginile secundare, linkurile #sectiune duc înapoi pe prima pagină
-export const homeHref = (href, home) => (home || !href.startsWith('#') ? href : `/${href}`)
-
 // smooth scroll
 export function useLenis() {
   useEffect(() => {
