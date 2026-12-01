@@ -22,12 +22,12 @@ function Plan({ p, i }) {
   )
 }
 
-export default function Pricing() {
+export default function Pricing({ page = false }) {
   return (
-    <section className="pricing wrap" id="preturi">
+    <section className={`pricing wrap ${page ? 'page-top' : ''}`} id="preturi">
       <div className="sec-head">
         <Label>Prețuri</Label>
-        <SplitLines lines={['Pachete clare,', 'pentru orice etapă.']} className="h2" />
+        <SplitLines lines={['Pachete clare,', 'pentru orice etapă.']} className="h2" as={page ? 'h1' : 'h2'} />
       </div>
       <div className="plans">{PLANS.map((p, i) => <Plan key={p.name} p={p} i={i} />)}</div>
       <a href="/oferta/" className="pricing-calc">

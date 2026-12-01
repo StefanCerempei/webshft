@@ -3,16 +3,16 @@ import { motion, useScroll, useTransform } from 'motion/react'
 import { PROCESS } from '../data.js'
 import { Label, SplitLines } from './Reveal.jsx'
 
-export default function Process() {
+export default function Process({ page = false }) {
   const ref = useRef(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.7', 'end 0.6'] })
   const h = useTransform(scrollYProgress, [0, 1], ['0%', '100%'])
 
   return (
-    <section className="process wrap" id="proces">
+    <section className={`process wrap ${page ? 'page-top' : ''}`} id="proces">
       <div className="process-left">
         <Label>Proces</Label>
-        <SplitLines lines={['Simplu.', 'Transparent.', 'Fără surprize.']} className="h2" />
+        <SplitLines lines={['Simplu.', 'Transparent.', 'Fără surprize.']} className="h2" as={page ? 'h1' : 'h2'} />
         <p className="muted">Știi tot timpul în ce etapă suntem, ce urmează și cât costă.</p>
       </div>
       <div className="process-steps" ref={ref}>

@@ -1,34 +1,18 @@
 import Nav from './components/Nav.jsx'
-import Hero from './components/Hero.jsx'
-import Marquee from './components/Marquee.jsx'
-import Manifesto from './components/Manifesto.jsx'
-import Services from './components/Services.jsx'
-import Work from './components/Work.jsx'
-import Crm from './components/Crm.jsx'
-import Process from './components/Process.jsx'
-import Pricing from './components/Pricing.jsx'
-import Faq from './components/Faq.jsx'
-import Contact from './components/Contact.jsx'
 import Footer from './components/Footer.jsx'
+import CtaBand from './components/CtaBand.jsx'
+import { PAGES } from './pages.jsx'
 import { useLenis } from './utils.js'
 
-export default function App() {
+export default function App({ page }) {
   useLenis()
-
+  const p = PAGES[page] ?? PAGES.acasa
   return (
     <>
-      <Nav />
+      <Nav page={page} />
       <main>
-        <Hero />
-        <Marquee />
-        <Manifesto />
-        <Work />
-        <Crm />
-        <Services />
-        <Process />
-        <Pricing />
-        <Faq />
-        <Contact />
+        <p.body />
+        {p.cta !== false && <CtaBand />}
       </main>
       <Footer />
     </>

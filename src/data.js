@@ -6,14 +6,16 @@ export const CONTACT = {
   linkedin: '#',
 }
 
+// Fiecare element din meniu este o pagină separată (vezi `src/pages.jsx` și folderele cu index.html)
 export const NAV = [
-  { href: '#servicii', label: 'Servicii' },
-  { href: '#proiecte', label: 'Proiecte' },
-  { href: '#crm', label: 'CRM' },
-  { href: '#proces', label: 'Proces' },
-  { href: '#preturi', label: 'Prețuri' },
-  { href: '#contact', label: 'Contact' },
+  { href: '/servicii/', label: 'Servicii' },
+  { href: '/proiecte/', label: 'Proiecte' },
+  { href: '/crm/', label: 'CRM' },
+  { href: '/proces/', label: 'Proces' },
+  { href: '/preturi/', label: 'Prețuri' },
+  { href: '/contact/', label: 'Contact' },
 ]
+export const OFFER_HREF = '/oferta/'
 
 export const SERVICES = [
   {

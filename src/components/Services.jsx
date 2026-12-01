@@ -1,12 +1,12 @@
 import { SERVICES } from '../data.js'
-import { FadeUp, Label, SplitLines } from './Reveal.jsx'
+import { FadeUp, Label, SeeMore, SplitLines } from './Reveal.jsx'
 
-export default function Services() {
+export default function Services({ page = false }) {
   return (
-    <section className="services wrap" id="servicii">
+    <section className={`services wrap ${page ? 'page-top' : ''}`} id="servicii">
       <div className="sec-head">
         <Label>Servicii</Label>
-        <SplitLines lines={['Tot ce-ți trebuie', 'ca să ieși în față.']} className="h2" />
+        <SplitLines lines={['Tot ce-ți trebuie', 'ca să ieși în față.']} className="h2" as={page ? 'h1' : 'h2'} />
       </div>
       <div className="service-grid">
         {SERVICES.map((s, i) => (
@@ -18,6 +18,7 @@ export default function Services() {
           </FadeUp>
         ))}
       </div>
+      {!page && <SeeMore href="/servicii/">Detalii despre servicii și cum lucrăm</SeeMore>}
     </section>
   )
 }

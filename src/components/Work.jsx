@@ -1,19 +1,20 @@
 import { PROJECTS } from '../data.js'
-import { FadeUp, Label, SplitLines } from './Reveal.jsx'
+import { FadeUp, Label, SeeMore, SplitLines } from './Reveal.jsx'
 import { Arrow } from './Hero.jsx'
-import { scrollTo } from '../utils.js'
 
 const host = (u) => new URL(u).hostname.replace(/^www\./, '')
 
-export default function Work() {
+// pe prima pagină arătăm doar primele `limit` proiecte
+export default function Work({ page = false, limit }) {
+  const list = limit ? PROJECTS.slice(0, limit) : PROJECTS
   return (
-    <section className="work wrap" id="proiecte">
+    <section className={`work wrap ${page ? 'page-top' : ''}`} id="proiecte">
       <div className="sec-head">
         <Label>Proiecte selectate</Label>
-        <SplitLines lines={['Lucrări recente']} className="h2" />
+        <SplitLines lines={['Lucrări recente']} className="h2" as={page ? 'h1' : 'h2'} />
       </div>
       <div className="work-list">
-        {PROJECTS.map((p, i) => (
+        {list.map((p, i) => (
           <FadeUp key={p.url} className={`work-row ${i % 2 ? 'rev' : ''}`}>
             <a href={p.url} target="_blank" rel="noreferrer" className="work-shot" aria-label={`Deschide ${p.title}`}>
               <img src={p.image} alt={`Captură ${p.title}`} loading="lazy" />
@@ -28,10 +29,7 @@ export default function Work() {
           </FadeUp>
         ))}
       </div>
-      <FadeUp className="work-cta">
-        <span>Proiectul tău poate fi <em>următorul.</em></span>
-        <a href="#contact" className="btn btn-accent btn-lg" onClick={(e) => scrollTo(e, '#contact')}>Hai să vorbim <Arrow /></a>
-      </FadeUp>
+      {limit && limit < PROJECTS.length && <SeeMore href="/proiecte/">Toate proiectele ({PROJECTS.length})</SeeMore>}
     </section>
   )
 }
