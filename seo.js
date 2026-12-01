@@ -1,7 +1,9 @@
 // SEO și „agent-readiness”: la build, fiecare index.html primește canonical, Open Graph,
 // date structurate JSON-LD și o listă de linkuri statice (pentru roboți care nu rulează JS).
-// Tot aici se generează sitemap.xml. Datele vin din src/data.js, deci rămân sincronizate cu site-ul.
+// Tot aici se generează sitemap.xml și versiunea Markdown a fiecărei pagini (index.md, servită
+// agenților care cer Accept: text/markdown, vezi public/.htaccess). Datele vin din src/data.js.
 import { CONTACT, FAQ, PLANS, PRICES, PROJECTS, SERVICES } from './src/data.js'
+import { pageMarkdown } from './markdown.js'
 
 export const SITE = 'https://webb2go.com'
 const NAME = 'webshft'
@@ -11,15 +13,16 @@ const WEBSITE = `${SITE}/#website`
 // Paginile site-ului: cheia = data-page din index.html.
 // `type` = tipul schema.org al paginii, `crumb` = numele din breadcrumb.
 export const SEO_PAGES = {
-  acasa: { path: '/', type: 'WebPage', crumb: 'Acasă', priority: '1.0' },
-  servicii: { path: '/servicii/', type: 'WebPage', crumb: 'Servicii', priority: '0.9' },
-  proiecte: { path: '/proiecte/', type: 'CollectionPage', crumb: 'Proiecte', priority: '0.8' },
-  crm: { path: '/crm/', type: 'WebPage', crumb: 'CRM', priority: '0.8' },
-  proces: { path: '/proces/', type: 'WebPage', crumb: 'Proces', priority: '0.6' },
-  preturi: { path: '/preturi/', type: 'WebPage', crumb: 'Prețuri', priority: '0.9' },
-  contact: { path: '/contact/', type: 'ContactPage', crumb: 'Contact', priority: '0.8' },
-  oferta: { path: '/oferta/', type: 'WebPage', crumb: 'Calculează prețul', priority: '0.8' },
-  termeni: { path: '/termeni/', type: 'WebPage', crumb: 'Termeni și condiții', priority: '0.3' },
+  acasa: { path: '/', type: 'WebPage', crumb: 'Acasă', priority: '1.0', h1: 'webshft: site-uri de prezentare, magazine online, aplicații web și CRM' },
+  servicii: { path: '/servicii/', type: 'WebPage', crumb: 'Servicii', priority: '0.9', h1: 'Servicii webshft' },
+  proiecte: { path: '/proiecte/', type: 'CollectionPage', crumb: 'Proiecte', priority: '0.8', h1: 'Proiecte realizate de webshft' },
+  crm: { path: '/crm/', type: 'WebPage', crumb: 'CRM', priority: '0.8', h1: 'CRM la comandă' },
+  proces: { path: '/proces/', type: 'WebPage', crumb: 'Proces', priority: '0.6', h1: 'Cum lucrăm' },
+  preturi: { path: '/preturi/', type: 'WebPage', crumb: 'Prețuri', priority: '0.9', h1: 'Prețuri și pachete' },
+  contact: { path: '/contact/', type: 'ContactPage', crumb: 'Contact', priority: '0.8', h1: 'Contact' },
+  oferta: { path: '/oferta/', type: 'WebPage', crumb: 'Calculează prețul', priority: '0.8', h1: 'Calculează prețul site-ului' },
+  despre: { path: '/despre/', type: 'AboutPage', crumb: 'Despre noi', priority: '0.7', h1: 'Despre webshft' },
+  termeni: { path: '/termeni/', type: 'WebPage', crumb: 'Termeni și condiții', priority: '0.3', h1: 'Termeni și condiții' },
 }
 
 // '1.200' -> 1200
@@ -43,7 +46,8 @@ const CATALOG = [
 
 function organization() {
   return {
-    '@type': 'ProfessionalService',
+    // Organization pentru cititorii care caută tipul general, ProfessionalService pentru detalii
+    '@type': ['Organization', 'ProfessionalService'],
     '@id': ORG,
     name: NAME,
     url: `${SITE}/`,
@@ -160,10 +164,14 @@ function graph(key, title, description) {
   return { '@context': 'https://schema.org', '@graph': nodes }
 }
 
-// Linkuri statice în #root: React le înlocuiește la pornire, dar roboții fără JS le văd.
-function staticLinks() {
-  const links = Object.values(SEO_PAGES).map((p) => `<li><a href="${p.path}">${esc(p.crumb)}</a></li>`).join('')
-  return `<nav class="sr-only" aria-label="Pagini"><ul>${links}<li><a href="mailto:${esc(CONTACT.email)}">${esc(CONTACT.email)}</a></li></ul></nav>`
+// Conținut static în #root: titlul paginii (h1), descrierea și linkurile principale.
+// React îl înlocuiește la pornire; roboții care nu rulează JavaScript îl văd.
+const REL = { despre: 'about', termeni: 'terms-of-service', contact: 'contact' }
+function staticContent(key, description) {
+  const links = Object.entries(SEO_PAGES)
+    .map(([k, p]) => `<li><a href="${p.path}"${REL[k] ? ` rel="${REL[k]}"` : ''}>${esc(p.crumb)}</a></li>`).join('')
+  return `<div class="sr-only"><h1>${esc(SEO_PAGES[key].h1)}</h1><p>${description}</p>`
+    + `<nav aria-label="Pagini"><ul>${links}<li><a href="mailto:${esc(CONTACT.email)}">${esc(CONTACT.email)}</a></li></ul></nav></div>`
 }
 
 export function seo() {
@@ -180,6 +188,9 @@ export function seo() {
         `<link rel="canonical" href="${url}" />`,
         `<link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt" />`,
         `<link rel="sitemap" type="application/xml" href="/sitemap.xml" />`,
+        `<link rel="alternate" type="text/markdown" href="${p.path}index.md" />`,
+        `<link rel="about" href="/despre/" />`,
+        `<link rel="terms-of-service" href="/termeni/" />`,
         `<meta property="og:type" content="website" />`,
         `<meta property="og:site_name" content="${NAME}" />`,
         `<meta property="og:locale" content="ro_RO" />`,
@@ -190,13 +201,16 @@ export function seo() {
       ].join('\n    ')
       return html
         .replace(/\s*<\/head>/, `\n    ${head}\n  </head>`)
-        .replace(/(<div id="root"[^>]*>)(<\/div>)/, `$1${staticLinks()}$2`)
+        .replace(/(<div id="root"[^>]*>)(<\/div>)/, `$1${staticContent(key, description)}$2`)
     },
     generateBundle() {
       const today = new Date().toISOString().slice(0, 10)
       const urls = Object.values(SEO_PAGES)
         .map((p) => `  <url>\n    <loc>${SITE}${p.path}</loc>\n    <lastmod>${today}</lastmod>\n    <priority>${p.priority}</priority>\n  </url>`)
         .join('\n')
+      for (const [key, p] of Object.entries(SEO_PAGES)) {
+        this.emitFile({ type: 'asset', fileName: `${p.path.slice(1)}index.md`, source: pageMarkdown(key, SITE) })
+      }
       this.emitFile({
         type: 'asset',
         fileName: 'sitemap.xml',

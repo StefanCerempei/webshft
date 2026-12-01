@@ -1,12 +1,36 @@
 # Hostinger (LiteSpeed / Apache). Dacă ai deja un .htaccess pe server, adaugă blocurile de mai jos în el.
 
-# Header Link (RFC 8288) pe toate paginile: agenții AI găsesc direct llms.txt și sitemap-ul
-<IfModule mod_headers.c>
-  <FilesMatch "\.html$">
-    Header set Link "</llms.txt>; rel=\"alternate\"; type=\"text/plain\"; title=\"llms.txt\", </sitemap.xml>; rel=\"sitemap\"; type=\"application/xml\""
-  </FilesMatch>
+# Markdown pentru agenți AI: cine cere Accept: text/markdown primește index.md (generat la build)
+# în locul paginii HTML. Browserele nu trimit text/markdown, deci nu sunt afectate.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
+  RewriteRule ^$ /index.md [L]
+  RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteCond %{REQUEST_FILENAME}/index.md -f
+  RewriteRule ^(.+?)/?$ /$1/index.md [L]
+
+  # Adrese în engleză pe care agenții le încearcă des
+  RewriteRule ^about/?$ /despre/ [R=301,L]
+  RewriteRule ^terms/?$ /termeni/ [R=301,L]
 </IfModule>
 
-# Tipuri corecte pentru fișierele citite de roboți
-AddType text/plain .txt
-AddCharset utf-8 .txt .xml .html
+AddType "text/markdown; charset=utf-8" .md
+AddType "text/plain; charset=utf-8" .txt
+AddCharset utf-8 .xml .html
+
+<IfModule mod_headers.c>
+  # Header Link (RFC 8288): agenții găsesc direct llms.txt, versiunea Markdown a paginii (index.md,
+  # relativ la pagina cerută) și sitemap-ul.
+  # Ghilimele simple în jurul valorii: LiteSpeed nu interpretează \" ca ghilimele.
+  <FilesMatch "\.html$">
+    Header set Link '</llms.txt>; rel="alternate"; type="text/plain", <index.md>; rel="alternate"; type="text/markdown", </sitemap.xml>; rel="sitemap"; type="application/xml"'
+    Header merge Vary Accept
+  </FilesMatch>
+  # Markdown-ul nu se pune în cache-ul comun, ca să nu ajungă la browsere în locul paginii
+  <FilesMatch "\.md$">
+    Header set Cache-Control "private, no-store"
+    Header merge Vary Accept
+  </FilesMatch>
+</IfModule>

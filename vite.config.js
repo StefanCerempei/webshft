@@ -19,6 +19,7 @@ export default defineConfig({
         contact: resolve(import.meta.dirname, 'contact/index.html'),
         oferta: resolve(import.meta.dirname, 'oferta/index.html'),
         termeni: resolve(import.meta.dirname, 'termeni/index.html'),
+        despre: resolve(import.meta.dirname, 'despre/index.html'),
       },
     },
   },

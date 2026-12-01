@@ -10,6 +10,7 @@ import Faq from './components/Faq.jsx'
 import Contact from './components/Contact.jsx'
 import Offer from './components/Offer.jsx'
 import Terms from './components/Terms.jsx'
+import About from './components/About.jsx'
 
 // Conținutul fiecărei pagini. Cheia = data-page din index.html-ul paginii.
 // `cta: false` ascunde banda de final „Calculează prețul / Hai să vorbim”.
@@ -23,4 +24,5 @@ export const PAGES = {
   contact: { body: () => <><Contact page /><Faq /></>, cta: false },
   oferta: { body: () => <><Offer /><Faq /></>, cta: false },
   termeni: { body: () => <Terms /> },
+  despre: { body: () => <><About /><Manifesto /><Process /></> },
 }

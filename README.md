@@ -82,6 +82,7 @@ Site-ul are mai multe pagini, fiecare cu propriul `index.html` (titlu și descri
 | `/contact/` | formularul de contact + FAQ |
 | `/oferta/` | calculatorul de preț + FAQ |
 | `/termeni/` | termeni și condiții |
+| `/despre/` | despre noi + cifre + proces |
 
 Toate folosesc `src/main.jsx`; atributul `data-page` din `index.html` alege conținutul din `src/pages.jsx`.
 O pagină nouă = folder cu `index.html` + intrare în `vite.config.js` + intrare în `PAGES` + intrare în `SEO_PAGES` din `seo.js`.
@@ -98,6 +99,8 @@ Componenta este `src/components/Offer.jsx`.
 
 - `seo.js` (plugin Vite) adaugă la build, pe fiecare pagină: `canonical`, Open Graph, date structurate JSON-LD (ProfessionalService, WebSite, pagina, breadcrumb, servicii, proiecte, pachete, FAQ) și o listă ascunsă de linkuri pentru roboții care nu rulează JavaScript. Tot el generează `sitemap.xml`. Datele vin din `src/data.js`.
 - `public/robots.txt`: permite tot, declară `Content-Signal` (search=yes, ai-input=yes, ai-train=no) și sitemap-ul.
+- `markdown.js`: versiunea Markdown a fiecărei pagini (`index.md`), servită agenților care cer `Accept: text/markdown`.
+- `src/webmcp.js`: unelte WebMCP (`calculeaza_pret`, `lista_servicii_si_pachete`, `lista_proiecte`, `contact_webshft`) pentru agenții din browser; formularul de contact are `toolname`.
 - `public/llms.txt`: rezumatul site-ului pentru asistenți AI. Actualizează-l când schimbi prețurile sau paginile.
-- `public/.htaccess`: header `Link` către `llms.txt` și `sitemap.xml` (Hostinger). Dacă pe server există deja un `.htaccess`, adaugă blocul în el.
+- `public/.htaccess`: Markdown pe `Accept: text/markdown`, header `Link` către `llms.txt`, `index.md` și `sitemap.xml`, redirect `/about/` și `/terms/` (Hostinger). Dacă pe server există deja un `.htaccess`, adaugă blocul în el.
 - Domeniul este în `SITE` din `seo.js` și în `robots.txt` / `llms.txt`.
