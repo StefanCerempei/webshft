@@ -96,6 +96,16 @@ export const PROCESS = [
   { title: 'Lansare & creștere', desc: 'Punem site-ul online, configurăm analytics și rămânem alături pentru optimizare.' },
 ]
 
+// Prețuri de pornire pe tip de proiect („de la”, în euro, fără TVA). Le schimbi aici și se schimbă
+// peste tot: calculator, secțiunea CRM, pagina Prețuri.
+export const PRICES = {
+  landing: '300',
+  prezentare: '490',
+  magazin: '1.200',
+  crm: '800',
+  aplicatie: '1.800',
+}
+
 export const PLANS = [
   {
     name: 'Start',
@@ -113,7 +123,7 @@ export const PLANS = [
   {
     name: 'Pro',
     for: 'E-commerce și aplicații custom',
-    price: '2.900',
+    price: PRICES.magazin, // = prețul de pornire pentru magazin online
     features: ['Magazin online sau aplicație web', 'Plăți, curierat, facturare', 'Integrări API & automatizări', 'CRM / dashboard de administrare', 'Suport prioritar'],
   },
 ]
@@ -133,21 +143,22 @@ export const FAQ = [
 export const MARQUEE = ['Site-uri de prezentare', 'Magazine online', 'Aplicații web', 'CRM', 'Landing pages', 'SEO tehnic', 'UI / UX', 'Mentenanță']
 
 // Pagina /oferta: configuratorul de proiect.
-// Prețurile afișate NU sunt aici: se iau din PLANS (pachetul recomandat), ca să le schimbi într-un singur loc.
-// `plan` = pachetul de pornire pentru tipul de proiect; `upgrade` = pachetul în care trece dacă alegi
-// o dimensiune sau o funcție marcată cu `up: true`.
+// `price` = prețul de pornire al tipului. La site de prezentare, o dimensiune sau o funcție marcată
+// cu `up: true` trece estimarea la pachetul Business (prețul lui vine din PLANS).
 export const OFFER = {
   types: [
-    { id: 'landing', title: 'Landing page', desc: 'O singură pagină pentru o campanie sau un serviciu, gândită să aducă cereri.', plan: 'Start', upgrade: 'Business' },
-    { id: 'prezentare', title: 'Site de prezentare', desc: 'Site complet pentru firma ta: servicii, proiecte, contact. Rapid și gata de Google.', plan: 'Start', upgrade: 'Business' },
-    { id: 'magazin', title: 'Magazin online', desc: 'Catalog, coș, plăți cu cardul, curierat și facturare.', plan: 'Pro', upgrade: 'Pro' },
-    { id: 'aplicatie', title: 'Aplicație web & CRM', desc: 'CRM, comenzi, programări, rapoarte: făcute pe cum lucrează firma ta.', plan: 'Pro', upgrade: 'Pro', crm: true },
+    { id: 'landing', title: 'Landing page', desc: 'O singură pagină pentru o campanie sau un serviciu, gândită să aducă cereri.', price: PRICES.landing },
+    { id: 'prezentare', title: 'Site de prezentare', desc: 'Site complet pentru firma ta: servicii, proiecte, contact. Rapid și gata de Google.', price: PRICES.prezentare, upgrade: 'Business' },
+    { id: 'magazin', title: 'Magazin online', desc: 'Catalog, coș, plăți cu cardul, curierat și facturare.', price: PRICES.magazin },
+    { id: 'crm', title: 'CRM', desc: 'CRM la comandă pentru clienți, comenzi și echipă. Se poate lega de site-ul pe care îl ai deja.', price: PRICES.crm, example: 'Top Climat' },
+    { id: 'aplicatie', title: 'Aplicație web + CRM', desc: 'Platformă completă: site sau aplicație pentru clienți, plus CRM pentru echipa ta.', price: PRICES.aplicatie, example: 'RELOQ' },
   ],
   // Dimensiunea, diferită pe tip de proiect
   sizes: {
     landing: { q: 'Câte secțiuni?', options: [{ label: 'Pagină scurtă', hint: 'până la 5 secțiuni' }, { label: 'Pagină lungă', hint: '6 secțiuni sau mai mult' }] },
     prezentare: { q: 'Câte pagini?', options: [{ label: 'Până la 4 pagini', hint: 'one-page sau site mic' }, { label: '5–10 pagini', hint: 'firmă cu mai multe servicii', up: true }, { label: 'Peste 10 pagini', hint: 'site mare, cu blog', up: true }] },
     magazin: { q: 'Câte produse?', options: [{ label: 'Sub 50', hint: 'catalog mic' }, { label: '50–500', hint: 'catalog mediu' }, { label: 'Peste 500', hint: 'import din fișier / ERP' }] },
+    crm: { q: 'Câți oameni îl vor folosi?', options: [{ label: 'Doar eu', hint: '1–2 utilizatori' }, { label: 'O echipă mică', hint: '3–10 utilizatori' }, { label: 'Echipă mare', hint: 'peste 10, cu roluri' }] },
     aplicatie: { q: 'Câți oameni o vor folosi?', options: [{ label: 'Doar eu', hint: '1–2 utilizatori' }, { label: 'O echipă mică', hint: '3–10 utilizatori' }, { label: 'Echipă mare', hint: 'peste 10, cu roluri' }] },
   },
   // Funcții extra, pe tip de proiect
@@ -156,8 +167,8 @@ export const OFFER = {
       { label: 'Formular de cerere ofertă' },
       { label: 'Buton WhatsApp / apel rapid' },
       { label: 'Integrare Google Ads / Meta Pixel' },
-      { label: 'Variantă A/B pentru test', up: true },
-      { label: 'Limbă suplimentară', up: true },
+      { label: 'Variantă A/B pentru test' },
+      { label: 'Limbă suplimentară' },
     ],
     prezentare: [
       { label: 'Limbă suplimentară', up: true },
@@ -177,6 +188,15 @@ export const OFFER = {
       { label: 'Filtre avansate de produse' },
       { label: 'CRM pentru comenzi și clienți' },
       { label: 'Import produse din fișier / ERP' },
+    ],
+    crm: [
+      { label: 'Clienți și comenzi' },
+      { label: 'Programări / calendar' },
+      { label: 'Roluri și permisiuni' },
+      { label: 'Rapoarte și încasări' },
+      { label: 'Legat de site-ul existent' },
+      { label: 'Notificări email / SMS' },
+      { label: 'Import din Excel' },
     ],
     aplicatie: [
       { label: 'Clienți și comenzi' },
