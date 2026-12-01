@@ -17,6 +17,12 @@
 - [Prețuri](https://webb2go.com/preturi/): pachetele Start (de la €490), Business (de la €1.290) și Pro (de la €1.200)
 - [Calculează prețul](https://webb2go.com/oferta/): calculator de preț pe tip de proiect; linkuri cu preselecție, de exemplu /oferta/?tip=magazin (landing, prezentare, magazin, crm, aplicatie)
 - [Contact](https://webb2go.com/contact/): formular de contact și email
+- [Despre noi](https://webb2go.com/despre/): cine suntem și cum lucrăm
+
+## Pentru agenți
+
+- Fiecare pagină are o versiune Markdown: adaugă `index.md` la adresă (de exemplu https://webb2go.com/preturi/index.md) sau cere pagina cu `Accept: text/markdown`.
+- În browserele cu WebMCP, paginile expun uneltele `calculeaza_pret`, `lista_servicii_si_pachete`, `lista_proiecte` și `contact_webshft`.
 
 ## Opțional
 

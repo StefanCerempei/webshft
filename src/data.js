@@ -20,6 +20,7 @@ export const NAV = [
 ]
 export const OFFER_HREF = '/oferta/'
 export const TERMS_HREF = '/termeni/'
+export const ABOUT_HREF = '/despre/'
 
 export const SERVICES = [
   {
@@ -217,5 +218,37 @@ export const OFFER = {
   maintenance: [
     { label: 'Fără', hint: 'Doar lansarea; găzduirea o ai deja sau o plătești separat.' },
     { label: 'Cu mentenanță', hint: 'Găzduire, backup, actualizări și mici modificări lunare.', monthly: true },
+  ],
+}
+
+// Pagina /despre/. Doar fapte care apar deja pe site.
+export const ABOUT = {
+  lead: 'webshft este un studio de web development. Facem site-uri de prezentare, magazine online, aplicații web și CRM-uri la comandă, rapide și gândite să aducă clienți.',
+  paragraphs: [
+    'Scriem codul de la zero, fără șabloane, și construim fiecare proiect pe procesul afacerii tale: ce vinzi, cum vin cererile și cine se ocupă de ele.',
+    'Am livrat proiecte pentru clienți din Moldova, Franța și SUA, de la site-uri de prezentare multilingve la platforme de rezervări cu CRM propriu.',
+    'Răspundem la orice cerere în maximum 24 de ore, cu o propunere și o estimare gratuită.',
+  ],
+}
+
+// Pagina /termeni/. Text simplu, fără clauze juridice inventate: descrie cum funcționează site-ul.
+// Condițiile unui proiect anume sunt în oferta și contractul lui.
+export const TERMS = {
+  updated: '1 decembrie 2026',
+  sections: [
+    { title: 'Despre site', text: ['Site-ul webb2go.com prezintă serviciile studioului webshft: site-uri de prezentare, magazine online, aplicații web și CRM la comandă. Folosind site-ul, ești de acord cu termenii de mai jos.'] },
+    { title: 'Prețuri și oferte', list: [
+      'Prețurile afișate sunt prețuri de pornire („de la”), în euro, fără TVA.',
+      'Calculatorul de preț de pe pagina /oferta/ oferă o estimare orientativă, nu o ofertă fermă.',
+      'Prețul final, termenul de livrare și modul de plată se stabilesc în oferta scrisă pe care o primești după o discuție, iar pentru proiectele acceptate, în contract.',
+      `Mentenanța lunară pornește de la €${MAINTENANCE_FROM} și este opțională.`,
+    ] },
+    { title: 'Datele pe care ni le trimiți', text: [
+      'Formularul de contact nu salvează date pe site: deschide aplicația ta de email cu mesajul completat, iar tu decizi dacă îl trimiți. Datele din mesajele primite (nume, email, detaliile proiectului) le folosim doar ca să îți răspundem și să pregătim oferta.',
+      'Site-ul încarcă fonturi de la Google Fonts, deci browserul tău se conectează la serverele Google când deschizi pagina.',
+    ] },
+    { title: 'Proiecte din portofoliu', text: ['Proiectele prezentate sunt realizate de webshft pentru clienții lor. Numele, siglele și capturile aparțin clienților respectivi și sunt afișate ca exemple de lucru. Linkurile duc la site-uri externe, pentru conținutul cărora nu răspundem.'] },
+    { title: 'Conținutul site-ului', text: ['Textele, designul și codul acestui site aparțin webshft. Le poți cita sau trimite mai departe cu link către sursă, dar nu le poți copia integral în alt site.'] },
+    { title: 'Contact', text: [`Pentru orice întrebare despre acești termeni, scrie-ne la ${CONTACT.email} sau folosește pagina /contact/.`] },
   ],
 }

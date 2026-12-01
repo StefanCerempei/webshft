@@ -44,7 +44,10 @@ export default function Contact({ page = false }) {
             </div>
           </div>
 
-          <form className="form" onSubmit={submit} noValidate>
+          {/* toolname / tooldescription: formularul e expus ca unealtă WebMCP pentru agenții AI */}
+          <form className="form" onSubmit={submit} noValidate
+            toolname="trimite_cerere_webshft"
+            tooldescription="Trimite o cerere de ofertă către webshft. Deschide aplicația de email a utilizatorului cu mesajul completat, utilizatorul decide dacă îl trimite.">
             <fieldset>
               <legend>De ce ai nevoie?</legend>
               <div className="chips">
@@ -62,10 +65,10 @@ export default function Contact({ page = false }) {
               </div>
             </fieldset>
             <div className="row2">
-              <label className="field"><input name="name" placeholder=" " /><span>Nume</span></label>
-              <label className="field"><input name="email" type="email" placeholder=" " /><span>Email</span></label>
+              <label className="field"><input name="name" placeholder=" " toolparamdescription="Numele persoanei care cere oferta" /><span>Nume</span></label>
+              <label className="field"><input name="email" type="email" placeholder=" " toolparamdescription="Adresa de email la care webshft răspunde" /><span>Email</span></label>
             </div>
-            <label className="field"><textarea id="f-msg" name="msg" rows="4" placeholder=" " /><span>Despre proiect</span></label>
+            <label className="field"><textarea id="f-msg" name="msg" rows="4" placeholder=" " toolparamdescription="Descrierea proiectului: ce tip de site sau aplicație, funcții, termen, buget" /><span>Despre proiect</span></label>
             <div className="form-foot">
               <button type="submit" className="btn btn-accent btn-lg">Trimite mesajul <Arrow /></button>
               <p className="form-status" role="status">{status}</p>

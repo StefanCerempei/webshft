@@ -1,4 +1,4 @@
-import { CONTACT, NAV, TERMS_HREF } from '../data.js'
+import { ABOUT_HREF, CONTACT, NAV, TERMS_HREF } from '../data.js'
 import { scrollTo } from '../utils.js'
 
 const YEAR = new Date().getFullYear()
@@ -11,6 +11,7 @@ export default function Footer() {
           <span className="mono muted">Navigare</span>
           {NAV.map((n) => <a key={n.href} href={n.href}>{n.label}</a>)}
           <a href="/oferta/">Calculează prețul</a>
+          <a href={ABOUT_HREF} rel="about">Despre noi</a>
         </div>
         <div>
           <span className="mono muted">Contact</span>
@@ -28,7 +29,7 @@ export default function Footer() {
       </div>
       <div className="wrap footer-bottom mono">
         <span>© {YEAR} webshft</span>
-        <a href={TERMS_HREF}>Termeni și condiții</a>
+        <a href={TERMS_HREF} rel="terms-of-service">Termeni și condiții</a>
         <a href="#top" onClick={(e) => scrollTo(e, '#top')}>↑ Înapoi sus</a>
       </div>
     </footer>
