@@ -1,4 +1,4 @@
-# robots.txt pentru webb2go.com (webshft)
+# robots.txt pentru webshft.online (webshft)
 # Content-Signal (https://contentsignals.org): ce permitem cu conținutul site-ului după ce e accesat.
 #   search=yes   indexare și rezultate de căutare
 #   ai-input=yes folosire ca sursă în răspunsurile asistenților AI (cu link către noi)
@@ -8,4 +8,4 @@ User-agent: *
 Content-Signal: search=yes, ai-input=yes, ai-train=no
 Allow: /
 
-Sitemap: https://webb2go.com/sitemap.xml
+Sitemap: https://webshft.online/sitemap.xml

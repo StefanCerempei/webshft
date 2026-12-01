@@ -9,22 +9,22 @@
 
 ## Pagini
 
-- [Acasă](https://webb2go.com/): ce facem, proiecte recente, CRM pe scurt
-- [Servicii](https://webb2go.com/servicii/): site-uri de prezentare, magazine online, aplicații web și CRM, landing pages, SEO și performanță, mentenanță și hosting
-- [Proiecte](https://webb2go.com/proiecte/): RELOQ (aplicație web + CRM), Boston Movers, AME Renovation, Acupuncturist, Top Climat
-- [CRM la comandă](https://webb2go.com/crm/): CRM făcut pe procesul afacerii, cu exemple reale
-- [Proces](https://webb2go.com/proces/): descoperire, design, dezvoltare, lansare, plus întrebări frecvente
-- [Prețuri](https://webb2go.com/preturi/): pachetele Start (de la €490), Business (de la €1.290) și Pro (de la €1.200)
-- [Calculează prețul](https://webb2go.com/oferta/): calculator de preț pe tip de proiect; linkuri cu preselecție, de exemplu /oferta/?tip=magazin (landing, prezentare, magazin, crm, aplicatie)
-- [Contact](https://webb2go.com/contact/): formular de contact și email
-- [Despre noi](https://webb2go.com/despre/): cine suntem și cum lucrăm
+- [Acasă](https://webshft.online/): ce facem, proiecte recente, CRM pe scurt
+- [Servicii](https://webshft.online/servicii/): site-uri de prezentare, magazine online, aplicații web și CRM, landing pages, SEO și performanță, mentenanță și hosting
+- [Proiecte](https://webshft.online/proiecte/): RELOQ (aplicație web + CRM), Boston Movers, AME Renovation, Acupuncturist, Top Climat
+- [CRM la comandă](https://webshft.online/crm/): CRM făcut pe procesul afacerii, cu exemple reale
+- [Proces](https://webshft.online/proces/): descoperire, design, dezvoltare, lansare, plus întrebări frecvente
+- [Prețuri](https://webshft.online/preturi/): pachetele Start (de la €490), Business (de la €1.290) și Pro (de la €1.200)
+- [Calculează prețul](https://webshft.online/oferta/): calculator de preț pe tip de proiect; linkuri cu preselecție, de exemplu /oferta/?tip=magazin (landing, prezentare, magazin, crm, aplicatie)
+- [Contact](https://webshft.online/contact/): formular de contact și email
+- [Despre noi](https://webshft.online/despre/): cine suntem și cum lucrăm
 
 ## Pentru agenți
 
-- Fiecare pagină are o versiune Markdown: adaugă `index.md` la adresă (de exemplu https://webb2go.com/preturi/index.md) sau cere pagina cu `Accept: text/markdown`.
+- Fiecare pagină are o versiune Markdown: adaugă `index.md` la adresă (de exemplu https://webshft.online/preturi/index.md) sau cere pagina cu `Accept: text/markdown`.
 - În browserele cu WebMCP, paginile expun uneltele `calculeaza_pret`, `lista_servicii_si_pachete`, `lista_proiecte` și `contact_webshft`.
 
 ## Opțional
 
-- [Termeni și condiții](https://webb2go.com/termeni/)
-- [Sitemap](https://webb2go.com/sitemap.xml)
+- [Termeni și condiții](https://webshft.online/termeni/)
+- [Sitemap](https://webshft.online/sitemap.xml)

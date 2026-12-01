@@ -5,7 +5,7 @@
 import { CONTACT, FAQ, PLANS, PRICES, PROJECTS, SERVICES } from './src/data.js'
 import { pageMarkdown } from './markdown.js'
 
-export const SITE = 'https://webb2go.com'
+export const SITE = 'https://webshft.online'
 const NAME = 'webshft'
 const ORG = `${SITE}/#organization`
 const WEBSITE = `${SITE}/#website`
