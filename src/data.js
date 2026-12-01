@@ -236,7 +236,7 @@ export const ABOUT = {
 export const TERMS = {
   updated: '1 decembrie 2026',
   sections: [
-    { title: 'Despre site', text: ['Site-ul webb2go.com prezintă serviciile studioului webshft: site-uri de prezentare, magazine online, aplicații web și CRM la comandă. Folosind site-ul, ești de acord cu termenii de mai jos.'] },
+    { title: 'Despre site', text: ['Site-ul webshft.online prezintă serviciile studioului webshft: site-uri de prezentare, magazine online, aplicații web și CRM la comandă. Folosind site-ul, ești de acord cu termenii de mai jos.'] },
     { title: 'Prețuri și oferte', list: [
       'Prețurile afișate sunt prețuri de pornire („de la”), în euro, fără TVA.',
       'Calculatorul de preț de pe pagina /oferta/ oferă o estimare orientativă, nu o ofertă fermă.',
