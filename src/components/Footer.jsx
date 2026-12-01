@@ -1,4 +1,4 @@
-import { CONTACT, NAV } from '../data.js'
+import { CONTACT, NAV, TERMS_HREF } from '../data.js'
 import { scrollTo } from '../utils.js'
 
 const YEAR = new Date().getFullYear()
@@ -28,7 +28,7 @@ export default function Footer() {
       </div>
       <div className="wrap footer-bottom mono">
         <span>© {YEAR} webshft</span>
-        <span>Făcut cu ♥ și mult cod</span>
+        <a href={TERMS_HREF}>Termeni și condiții</a>
         <a href="#top" onClick={(e) => scrollTo(e, '#top')}>↑ Înapoi sus</a>
       </div>
     </footer>

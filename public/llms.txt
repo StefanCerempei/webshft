@@ -1,0 +1,24 @@
+# webshft
+
+> webshft este un studio de web development care face site-uri de prezentare, magazine online, aplicații web și CRM-uri la comandă, pentru clienți din România, Moldova, Franța și SUA. Site-ul este în limba română; prețurile sunt în euro, fără TVA.
+
+- Contact: cerempei.pfa@gmail.com (răspuns în maximum 24 de ore, cu propunere și estimare gratuită)
+- Prețuri de pornire: landing page de la €300, site de prezentare de la €490, magazin online de la €1.200, CRM de la €800, aplicație web + CRM de la €1.800. Mentenanță de la €39/lună.
+- Oferta finală (preț, termen, plată) se trimite în scris după o discuție scurtă. Plata este de regulă 50% avans și 50% la lansare.
+- Durată tipică: site de prezentare 2–4 săptămâni, magazin online sau aplicație 4–10 săptămâni.
+
+## Pagini
+
+- [Acasă](https://webb2go.com/): ce facem, proiecte recente, CRM pe scurt
+- [Servicii](https://webb2go.com/servicii/): site-uri de prezentare, magazine online, aplicații web și CRM, landing pages, SEO și performanță, mentenanță și hosting
+- [Proiecte](https://webb2go.com/proiecte/): RELOQ (aplicație web + CRM), Boston Movers, AME Renovation, Acupuncturist, Top Climat
+- [CRM la comandă](https://webb2go.com/crm/): CRM făcut pe procesul afacerii, cu exemple reale
+- [Proces](https://webb2go.com/proces/): descoperire, design, dezvoltare, lansare, plus întrebări frecvente
+- [Prețuri](https://webb2go.com/preturi/): pachetele Start (de la €490), Business (de la €1.290) și Pro (de la €1.200)
+- [Calculează prețul](https://webb2go.com/oferta/): calculator de preț pe tip de proiect; linkuri cu preselecție, de exemplu /oferta/?tip=magazin (landing, prezentare, magazin, crm, aplicatie)
+- [Contact](https://webb2go.com/contact/): formular de contact și email
+
+## Opțional
+
+- [Termeni și condiții](https://webb2go.com/termeni/)
+- [Sitemap](https://webb2go.com/sitemap.xml)

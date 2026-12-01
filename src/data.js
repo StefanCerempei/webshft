@@ -1,9 +1,12 @@
 export const CONTACT = {
-  email: 'contact@webshft.ro',
-  phone: '+40 700 000 000',
-  phoneHref: '+40700000000',
+  email: 'cerempei.pfa@gmail.com',
+  phone: '+40 775 167 663',
+  phoneHref: '+40775167663',
   instagram: 'https://instagram.com/webshft',
   linkedin: '#',
+  // Profilurile oficiale (Instagram, LinkedIn, Facebook, Google Business, Clutch...). Apar în datele
+  // structurate (sameAs), ca agenții AI și Google să lege site-ul de ele. Pune aici doar linkuri reale.
+  sameAs: [],
 }
 
 // Fiecare element din meniu este o pagină separată (vezi `src/pages.jsx` și folderele cu index.html)
@@ -16,6 +19,7 @@ export const NAV = [
   { href: '/contact/', label: 'Contact' },
 ]
 export const OFFER_HREF = '/oferta/'
+export const TERMS_HREF = '/termeni/'
 
 export const SERVICES = [
   {
