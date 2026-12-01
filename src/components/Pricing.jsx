@@ -1,6 +1,6 @@
-import { PLANS } from '../data.js'
+import { MAINTENANCE_FROM, PLANS } from '../data.js'
 import { FadeUp, Label, SplitLines } from './Reveal.jsx'
-import { scrollTo } from '../utils.js'
+import { Arrow } from './Hero.jsx'
 
 function Plan({ p, i }) {
   // glow care urmărește cursorul
@@ -8,11 +8,6 @@ function Plan({ p, i }) {
     const r = e.currentTarget.getBoundingClientRect()
     e.currentTarget.style.setProperty('--mx', `${e.clientX - r.left}px`)
     e.currentTarget.style.setProperty('--my', `${e.clientY - r.top}px`)
-  }
-  const choose = (e) => {
-    const msg = document.getElementById('f-msg')
-    if (msg) msg.value = `Sunt interesat de pachetul ${p.name}. `
-    scrollTo(e, '#contact')
   }
 
   return (
@@ -22,7 +17,7 @@ function Plan({ p, i }) {
       <p className="plan-for">{p.for}</p>
       <div className="plan-price"><small>de la</small><b>€{p.price}</b></div>
       <ul>{p.features.map((f) => <li key={f}>{f}</li>)}</ul>
-      <a href="#contact" className={`btn ${p.hot ? 'btn-dark' : 'btn-ghost'}`} onClick={choose}>Alege {p.name}</a>
+      <a href={`/oferta/?pachet=${p.name.toLowerCase()}`} className={`btn ${p.hot ? 'btn-dark' : 'btn-ghost'}`}>Alege {p.name}</a>
     </FadeUp>
   )
 }
@@ -35,7 +30,11 @@ export default function Pricing() {
         <SplitLines lines={['Pachete clare,', 'pentru orice etapă.']} className="h2" />
       </div>
       <div className="plans">{PLANS.map((p, i) => <Plan key={p.name} p={p} i={i} />)}</div>
-      <p className="muted center small">Prețuri de pornire, fără TVA. Mentenanță lunară de la €39/lună.</p>
+      <a href="/oferta/" className="pricing-calc">
+        <span><b>Nu știi ce pachet ți se potrivește?</b> Alege ce îți trebuie și vezi prețul în mai puțin de un minut.</span>
+        <span className="btn btn-accent">Calculează prețul <Arrow /></span>
+      </a>
+      <p className="muted center small">Prețuri de pornire, fără TVA. Mentenanță lunară de la €{MAINTENANCE_FROM}/lună.</p>
     </section>
   )
 }

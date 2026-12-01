@@ -1,15 +1,16 @@
 import { CONTACT, NAV } from '../data.js'
-import { scrollTo } from '../utils.js'
+import { homeHref, scrollTo } from '../utils.js'
 
 const YEAR = new Date().getFullYear()
 
-export default function Footer() {
+export default function Footer({ home = true }) {
   return (
     <footer className="footer">
       <div className="wrap footer-top">
         <div>
           <span className="mono muted">Navigare</span>
-          {NAV.map((n) => <a key={n.href} href={n.href} onClick={(e) => scrollTo(e, n.href)}>{n.label}</a>)}
+          {NAV.map((n) => <a key={n.href} href={homeHref(n.href, home)} onClick={(e) => scrollTo(e, homeHref(n.href, home))}>{n.label}</a>)}
+          <a href="/oferta/">Calculează prețul</a>
         </div>
         <div>
           <span className="mono muted">Contact</span>

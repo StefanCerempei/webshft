@@ -116,12 +116,81 @@ export const PLANS = [
   },
 ]
 
+// Mentenanța lunară, „de la”, folosită în Prețuri și în /oferta
+export const MAINTENANCE_FROM = '39'
+
 export const FAQ = [
   { q: 'Cât durează realizarea unui site?', a: 'Un site de prezentare durează de obicei 2–4 săptămâni, iar un magazin online sau o aplicație între 4 și 10 săptămâni, în funcție de complexitate și de cât de repede primim conținutul.' },
   { q: 'Pot să modific singur conținutul?', a: 'Da. Îți livrăm un panou de administrare simplu și o scurtă instruire, ca să poți actualiza texte, imagini și produse fără cunoștințe tehnice.' },
   { q: 'Vă ocupați și de domeniu și hosting?', a: 'Da — domeniu, hosting, email profesional și SSL. Dacă ai deja aceste servicii, lucrăm cu ce ai.' },
   { q: 'Cum se face plata?', a: 'De regulă 50% avans la început și 50% la lansare. Pentru proiectele mari putem împărți plata pe etape.' },
+  { q: 'Prețul din calculator este cel final?', a: 'Este prețul de pornire al pachetului potrivit pentru ce ai ales. După o discuție scurtă îți trimitem oferta finală, cu termen și buget clare, gratuit și fără obligații.' },
   { q: 'Ce se întâmplă după lansare?', a: 'Rămânem alături de tine: monitorizare, actualizări, backup-uri și îmbunătățiri continue, prin planurile de mentenanță.' },
 ]
 
 export const MARQUEE = ['Site-uri de prezentare', 'Magazine online', 'Aplicații web', 'CRM', 'Landing pages', 'SEO tehnic', 'UI / UX', 'Mentenanță']
+
+// Pagina /oferta: configuratorul de proiect.
+// Prețurile afișate NU sunt aici: se iau din PLANS (pachetul recomandat), ca să le schimbi într-un singur loc.
+// `plan` = pachetul de pornire pentru tipul de proiect; `upgrade` = pachetul în care trece dacă alegi
+// o dimensiune sau o funcție marcată cu `up: true`.
+export const OFFER = {
+  types: [
+    { id: 'landing', title: 'Landing page', desc: 'O singură pagină pentru o campanie sau un serviciu, gândită să aducă cereri.', plan: 'Start', upgrade: 'Business' },
+    { id: 'prezentare', title: 'Site de prezentare', desc: 'Site complet pentru firma ta: servicii, proiecte, contact. Rapid și gata de Google.', plan: 'Start', upgrade: 'Business' },
+    { id: 'magazin', title: 'Magazin online', desc: 'Catalog, coș, plăți cu cardul, curierat și facturare.', plan: 'Pro', upgrade: 'Pro' },
+    { id: 'aplicatie', title: 'Aplicație web & CRM', desc: 'CRM, comenzi, programări, rapoarte: făcute pe cum lucrează firma ta.', plan: 'Pro', upgrade: 'Pro', crm: true },
+  ],
+  // Dimensiunea, diferită pe tip de proiect
+  sizes: {
+    landing: { q: 'Câte secțiuni?', options: [{ label: 'Pagină scurtă', hint: 'până la 5 secțiuni' }, { label: 'Pagină lungă', hint: '6 secțiuni sau mai mult' }] },
+    prezentare: { q: 'Câte pagini?', options: [{ label: 'Până la 4 pagini', hint: 'one-page sau site mic' }, { label: '5–10 pagini', hint: 'firmă cu mai multe servicii', up: true }, { label: 'Peste 10 pagini', hint: 'site mare, cu blog', up: true }] },
+    magazin: { q: 'Câte produse?', options: [{ label: 'Sub 50', hint: 'catalog mic' }, { label: '50–500', hint: 'catalog mediu' }, { label: 'Peste 500', hint: 'import din fișier / ERP' }] },
+    aplicatie: { q: 'Câți oameni o vor folosi?', options: [{ label: 'Doar eu', hint: '1–2 utilizatori' }, { label: 'O echipă mică', hint: '3–10 utilizatori' }, { label: 'Echipă mare', hint: 'peste 10, cu roluri' }] },
+  },
+  // Funcții extra, pe tip de proiect
+  extras: {
+    landing: [
+      { label: 'Formular de cerere ofertă' },
+      { label: 'Buton WhatsApp / apel rapid' },
+      { label: 'Integrare Google Ads / Meta Pixel' },
+      { label: 'Variantă A/B pentru test', up: true },
+      { label: 'Limbă suplimentară', up: true },
+    ],
+    prezentare: [
+      { label: 'Limbă suplimentară', up: true },
+      { label: 'Blog / articole', up: true },
+      { label: 'Panou de administrare (CMS)', up: true },
+      { label: 'Programări online' },
+      { label: 'Formular de cerere ofertă' },
+      { label: 'Buton WhatsApp / apel rapid' },
+      { label: 'Profil Google Business' },
+      { label: 'Animații & design premium' },
+    ],
+    magazin: [
+      { label: 'Plăți cu cardul' },
+      { label: 'Integrare curierat' },
+      { label: 'Facturare automată' },
+      { label: 'Limbă / monedă suplimentară' },
+      { label: 'Filtre avansate de produse' },
+      { label: 'CRM pentru comenzi și clienți' },
+      { label: 'Import produse din fișier / ERP' },
+    ],
+    aplicatie: [
+      { label: 'Clienți și comenzi' },
+      { label: 'Programări / calendar' },
+      { label: 'Roluri și permisiuni' },
+      { label: 'Rapoarte și încasări' },
+      { label: 'Conectat la site (cererile intră direct)' },
+      { label: 'Notificări email / SMS' },
+      { label: 'Hartă și rute' },
+      { label: 'Aplicație pe telefon (PWA)' },
+    ],
+  },
+  content: ['Am logo și identitate vizuală', 'Am textele pregătite', 'Am poze cu produsele / echipa'],
+  timeline: ['Cât mai repede', 'În 1–2 luni', 'Sunt flexibil'],
+  maintenance: [
+    { label: 'Fără', hint: 'Doar lansarea; găzduirea o ai deja sau o plătești separat.' },
+    { label: 'Cu mentenanță', hint: 'Găzduire, backup, actualizări și mici modificări lunare.', monthly: true },
+  ],
+}

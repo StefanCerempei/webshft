@@ -1,9 +1,9 @@
 import { useState } from 'react'
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'motion/react'
 import { NAV } from '../data.js'
-import { scrollTo } from '../utils.js'
+import { homeHref, scrollTo } from '../utils.js'
 
-export default function Nav() {
+export default function Nav({ home = true }) {
   const { scrollY } = useScroll()
   const [hidden, setHidden] = useState(false)
   const [scrolled, setScrolled] = useState(false)
@@ -24,17 +24,19 @@ export default function Nav() {
         animate={{ y: hidden ? '-110%' : '0%' }}
         transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
       >
-        <a href="#top" className="logo" onClick={(e) => go(e, '#top')}>web<span>shft</span></a>
+        <a href={home ? '#top' : '/'} className="logo" onClick={(e) => go(e, home ? '#top' : '/')}>web<span>shft</span></a>
         <nav className="nav-links">
           {NAV.map((n) => (
-            <a key={n.href} href={n.href} onClick={(e) => go(e, n.href)}>
+            <a key={n.href} href={homeHref(n.href, home)} onClick={(e) => go(e, homeHref(n.href, home))}>
               {n.label}
             </a>
           ))}
         </nav>
-        <a href="#contact" className="btn btn-accent nav-cta" onClick={(e) => go(e, '#contact')}>
-          Hai să vorbim
-        </a>
+        {home ? (
+          <a href="/oferta/" className="btn btn-accent nav-cta">Calculează prețul</a>
+        ) : (
+          <a href="#rezumat" className="btn btn-accent nav-cta" onClick={(e) => go(e, '#rezumat')}>Cere oferta</a>
+        )}
         <button className={`burger ${open ? 'open' : ''}`} aria-label="Meniu" onClick={() => setOpen(!open)}>
           <i /><i />
         </button>
@@ -51,13 +53,20 @@ export default function Nav() {
           >
             {NAV.map((n, i) => (
               <motion.a
-                key={n.href} href={n.href} onClick={(e) => go(e, n.href)}
+                key={n.href} href={homeHref(n.href, home)} onClick={(e) => go(e, homeHref(n.href, home))}
                 initial={{ y: 60, opacity: 0 }} animate={{ y: 0, opacity: 1 }}
                 transition={{ delay: 0.2 + i * 0.06, duration: 0.6 }}
               >
                 <small>0{i + 1}</small>{n.label}
               </motion.a>
             ))}
+            <motion.a
+              href="/oferta/" className="mobile-cta"
+              initial={{ y: 60, opacity: 0 }} animate={{ y: 0, opacity: 1 }}
+              transition={{ delay: 0.2 + NAV.length * 0.06, duration: 0.6 }}
+            >
+              <small>→</small>Calculează prețul
+            </motion.a>
           </motion.div>
         )}
       </AnimatePresence>
