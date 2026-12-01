@@ -1,0 +1,12 @@
+# Hostinger (LiteSpeed / Apache). Dacă ai deja un .htaccess pe server, adaugă blocurile de mai jos în el.
+
+# Header Link (RFC 8288) pe toate paginile: agenții AI găsesc direct llms.txt și sitemap-ul
+<IfModule mod_headers.c>
+  <FilesMatch "\.html$">
+    Header set Link "</llms.txt>; rel=\"alternate\"; type=\"text/plain\"; title=\"llms.txt\", </sitemap.xml>; rel=\"sitemap\"; type=\"application/xml\""
+  </FilesMatch>
+</IfModule>
+
+# Tipuri corecte pentru fișierele citite de roboți
+AddType text/plain .txt
+AddCharset utf-8 .txt .xml .html
