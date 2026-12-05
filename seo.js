@@ -4,7 +4,7 @@
 // pagini (index.md, servită agenților care cer Accept: text/markdown, vezi public/.htaccess).
 // Textele vin din src/content/ro.js și src/content/en.js, prețurile din src/site.js.
 import { content } from './src/data.js'
-import { CONTACT, PRICE_VALUES } from './src/site.js'
+import { CONTACT, LEGAL, PRICE_VALUES } from './src/site.js'
 import { LANG_REDIRECT_SCRIPT, LANGS, PATHS } from './src/i18n.js'
 import { pageMarkdown } from './markdown.js'
 
@@ -55,6 +55,8 @@ function organization(lang, c) {
     '@type': ['Organization', 'ProfessionalService'],
     '@id': ORG,
     name: NAME,
+    legalName: LEGAL.name,
+    ...(LEGAL.cui ? { taxID: LEGAL.cui } : {}),
     url: `${SITE}/`,
     logo: `${SITE}/favicon.svg`,
     image: `${SITE}/favicon.svg`,

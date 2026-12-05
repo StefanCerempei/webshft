@@ -10,6 +10,13 @@ export const CONTACT = {
   sameAs: [],
 }
 
+// Datele firmei. Completează cui și regCom când primești actele: apar automat în footer și în datele structurate.
+export const LEGAL = {
+  name: 'Cerempei Ștefan PFA',
+  cui: '',
+  regCom: '',
+}
+
 // Prețuri de pornire pe tip de proiect („de la”, în euro, fără TVA). Le schimbi aici și se schimbă
 // peste tot, în ambele limbi: calculator, secțiunea CRM, pagina Prețuri, SEO.
 export const PRICE_VALUES = {

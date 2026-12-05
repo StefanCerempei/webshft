@@ -28,7 +28,32 @@ function CrmShowcase() {
           ))}
         </div>
       </div>
+      <CrmProject />
     </FadeUp>
+  )
+}
+
+// Detalii despre proiectul din captură: ce e, ce am construit, modulele și ce rezolvă
+function CrmProject() {
+  const { name, url, about, facts, modules, results } = CRM.showcase
+  return (
+    <div className="crm-project">
+      <div className="crm-project-main">
+        <span className="mono muted">{C.project}</span>
+        <h3>{name}</h3>
+        <p>{about}</p>
+        <dl className="crm-facts">
+          {facts.map(([k, v]) => <div key={k}><dt className="mono">{k}</dt><dd>{v}</dd></div>)}
+        </dl>
+        <a href={url} target="_blank" rel="noreferrer" className="btn btn-ghost">{C.open} <Arrow /></a>
+      </div>
+      <div className="crm-project-side">
+        <span className="mono muted">{C.modules} · {modules.length}</span>
+        <ul className="crm-modules">{modules.map((m) => <li key={m}>{m}</li>)}</ul>
+        <span className="mono muted">{C.results}</span>
+        <ul className="crm-results">{results.map((r) => <li key={r}>{r}</li>)}</ul>
+      </div>
+    </div>
   )
 }
 

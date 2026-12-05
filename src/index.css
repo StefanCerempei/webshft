@@ -269,6 +269,21 @@ main { overflow-x: clip; }
 .crm-screen { position: relative; aspect-ratio: 1912 / 1035; background: #141c2a; }
 .crm-screen img { position: absolute; inset: 0; height: 100%; object-fit: cover; object-position: top left; opacity: 0; transition: opacity 0.5s; }
 .crm-screen img.on { opacity: 1; }
+.crm-project { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 1px; margin-top: 16px; background: var(--line); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; }
+.crm-project > div { background: var(--bg); padding: clamp(24px, 3vw, 40px); display: grid; gap: 16px; align-content: start; }
+.crm-project .mono { text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.74rem; }
+.crm-project h3 { font-family: var(--display); font-weight: 800; font-size: clamp(1.6rem, 2.6vw, 2.2rem); letter-spacing: -0.02em; line-height: 1.05; }
+.crm-project p { color: #c4c4be; max-width: 60ch; }
+.crm-project .btn { justify-self: start; }
+.crm-facts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; margin: 4px 0; }
+.crm-facts > div { background: var(--bg-2); padding: 14px 16px; }
+.crm-facts dt { color: var(--muted); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px; }
+.crm-facts dd { font-weight: 600; }
+.crm-modules { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.crm-modules li { padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; font-size: 0.88rem; color: #c4c4be; }
+.crm-results { list-style: none; display: grid; gap: 10px; }
+.crm-results li { position: relative; padding-left: 26px; color: #c4c4be; }
+.crm-results li::before { content: '✓'; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
 .crm-features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; margin-top: clamp(40px, 6vw, 72px); background: var(--line); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; }
 .crm-feature { background: var(--bg); padding: 32px; display: grid; gap: 10px; align-content: start; transition: background 0.4s; }
 .crm-feature:hover { background: var(--bg-2); }
@@ -503,11 +518,19 @@ legend { font-family: var(--mono); font-size: 0.75rem; text-transform: uppercase
 
 /* footer */
 .footer { background: var(--bg-2); overflow: hidden; padding-top: 80px; border-top: 1px solid var(--line); }
-.footer-top { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+.footer-top { display: grid; grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr)); gap: 40px; }
+.footer-top .footer-brand { gap: 18px; padding-right: 24px; }
+.footer-mark { font-family: var(--display); font-weight: 800; font-size: 2rem; letter-spacing: -0.03em; }
+.footer-mark span { color: var(--accent); font-style: italic; }
+.footer-brand p { color: var(--muted); max-width: 36ch; }
+.footer-top small { font-size: 0.88rem; }
+.footer-top .footer-sub { margin-top: 18px; }
+.footer-top .footer-social { flex-direction: row; gap: 20px; }
 .footer-top div { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
 .footer-top .mono { margin-bottom: 8px; text-transform: uppercase; }
-.footer-top a { transition: color 0.3s; }
-.footer-top a:hover { color: var(--accent); }
+.footer-top a:not(.btn) { transition: color 0.3s; }
+.footer-top a.btn:hover { color: var(--ink); }
+.footer-top a:not(.btn):hover { color: var(--accent); }
 .footer-logo-wrap { overflow: hidden; }
 .footer-logo { font-family: var(--display); font-weight: 800; font-size: 12vw; line-height: 0.8; opacity: 0.9; letter-spacing: -0.035em; text-align: center; padding-top: 6vw; white-space: nowrap; }
 .footer-logo span { color: var(--accent); font-style: italic; }
@@ -531,6 +554,8 @@ legend { font-family: var(--mono); font-size: 0.75rem; text-transform: uppercase
   .work-row, .work-row.rev { grid-template-columns: 1fr; gap: 24px; }
   .work-row.rev .work-shot { order: 0; }
   .footer-top { grid-template-columns: 1fr 1fr; }
+  .footer-top .footer-brand { grid-column: 1 / -1; }
+  .crm-project { grid-template-columns: 1fr; }
   .offer { grid-template-columns: 1fr; }
   .offer-aside { position: static; scroll-margin-top: 90px; }
   .offer-bar {
