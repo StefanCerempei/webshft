@@ -4,6 +4,14 @@
 # în locul paginii HTML. Browserele nu trimit text/markdown, deci nu sunt afectate.
 <IfModule mod_rewrite.c>
   RewriteEngine On
+
+  # Domeniul principal e webshft.online. Vechiul domeniu (webb2go.com) și www trimit permanent aici,
+  # păstrând pagina cerută. Funcționează doar dacă acele domenii servesc același folder
+  # (de ex. webb2go.com adăugat ca domeniu „parcat”/alias) sau dacă acest .htaccess e pus și acolo.
+  RewriteCond %{HTTP_HOST} ^(www\.)?webb2go\.com$ [NC,OR]
+  RewriteCond %{HTTP_HOST} ^www\.webshft\.online$ [NC]
+  RewriteRule ^(.*)$ https://webshft.online/$1 [R=301,L]
+
   RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
   RewriteRule ^$ /index.md [L]
   RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
