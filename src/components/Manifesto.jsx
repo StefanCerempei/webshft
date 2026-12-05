@@ -1,6 +1,7 @@
 import { FadeUp } from './Reveal.jsx'
+import { T } from '../data.js'
 
-const STATS = [['<1s', 'timp de încărcare țintă'], ['95+', 'scor Lighthouse'], ['100%', 'cod custom, fără șabloane'], ['24h', 'răspuns la orice cerere']]
+const STATS = T.stats
 
 export default function Manifesto() {
   return (

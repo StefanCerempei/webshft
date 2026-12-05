@@ -1,9 +1,10 @@
-import { TERMS } from '../data.js'
+import { TERMS, T, href } from '../data.js'
 import { Label } from './Reveal.jsx'
 
 // Pagina /termeni/. Textul e în TERMS din data.js (folosit și pentru versiunea Markdown).
 // Căile (/oferta/, /contact/) și emailul din text devin linkuri.
-const LINKS = /(\/oferta\/|\/contact\/|[\w.]+@[\w.]+\.[a-z]+)/
+const path = (k) => href(k).replace(/\//g, '\\/')
+const LINKS = new RegExp(`(${path('oferta')}|${path('contact')}|[\\w.]+@[\\w.]+\\.[a-z]+)`)
 
 function Linked({ text }) {
   // split cu grup de captură: pozițiile impare sunt potrivirile
@@ -15,9 +16,9 @@ function Linked({ text }) {
 export default function Terms() {
   return (
     <section className="terms wrap page-top">
-      <Label>Legal</Label>
-      <h1>Termeni și condiții</h1>
-      <p className="mono">Ultima actualizare: {TERMS.updated}</p>
+      <Label>{T.terms.label}</Label>
+      <h1>{T.terms.title}</h1>
+      <p className="mono">{T.terms.updated}: {TERMS.updated}</p>
       {TERMS.sections.map((s) => (
         <div key={s.title}>
           <h2>{s.title}</h2>

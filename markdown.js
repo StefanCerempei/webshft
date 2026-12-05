@@ -1,57 +1,84 @@
-// Versiunea Markdown a fiecărei pagini, generată la build din src/data.js (vezi seo.js).
+// Versiunea Markdown a fiecărei pagini (română și engleză), generată la build din src/content/* (vezi seo.js).
 // Agenții AI o primesc când cer Accept: text/markdown: mult mai puțin text decât HTML-ul.
-import { ABOUT, CONTACT, CRM, FAQ, MAINTENANCE_FROM, OFFER, PLANS, PRICES, PROCESS, PROJECTS, SERVICES, TERMS } from './src/data.js'
+import { content } from './src/data.js'
+import { CONTACT } from './src/site.js'
+import { PATHS } from './src/i18n.js'
 
 const list = (items) => items.map((i) => `- ${i}`).join('\n')
 const section = (title, body) => `## ${title}\n\n${body}`
 
-const services = () => section('Servicii', SERVICES.map((s) => `### ${s.title}\n\n${s.desc}\n\nCuvinte cheie: ${s.tags.join(', ')}.`).join('\n\n'))
-const projects = (limit) => section('Proiecte', PROJECTS.slice(0, limit).map((p) => `### [${p.title}](${p.url})\n\n${p.type} · ${p.place}\n\n${p.desc}`).join('\n\n'))
-const process = () => section('Cum lucrăm', PROCESS.map((p, i) => `${i + 1}. **${p.title}**: ${p.desc}`).join('\n'))
-const faq = () => section('Întrebări frecvente', FAQ.map((f) => `### ${f.q}\n\n${f.a}`).join('\n\n'))
-const prices = () => section('Prețuri de pornire', list([
-  `Landing page: de la €${PRICES.landing}`,
-  `Site de prezentare: de la €${PRICES.prezentare}`,
-  `Magazin online: de la €${PRICES.magazin}`,
-  `CRM la comandă: de la €${PRICES.crm}`,
-  `Aplicație web + CRM: de la €${PRICES.aplicatie}`,
-  `Mentenanță: de la €${MAINTENANCE_FROM}/lună`,
-]) + '\n\nPrețurile sunt în euro, fără TVA. Oferta finală (preț, termen, plată) se trimite în scris după o discuție scurtă.')
-const contact = (site) => section('Contact', list([
-  `Email: ${CONTACT.email}`,
-  `Telefon: ${CONTACT.phone}`,
-  `Formular: ${site}/contact/`,
-  `Calculator de preț: ${site}/oferta/`,
-]) + '\n\nRăspundem în maximum 24 de ore cu o propunere și o estimare gratuită.')
-const crm = () => section('CRM la comandă', CRM.features.map((f) => `- **${f.title}**: ${f.desc}`).join('\n')
-  + `\n\nExemplu: [${CRM.showcase.name}](${CRM.showcase.url}). Clienți cu CRM: ${CRM.clients.map((c) => `[${c.name}](${c.url})`).join(', ')}. Preț de pornire: €${PRICES.crm}.`)
-const plans = () => section('Pachete', PLANS.map((p) => `### ${p.name}: de la €${p.price}\n\n${p.for}.\n\n${list(p.features)}`).join('\n\n'))
-const offer = (site) => section('Calculator de preț', 'Alegi tipul proiectului, dimensiunea și funcțiile extra, iar calculatorul arată pachetul potrivit și prețul de pornire.\n\n'
-  + OFFER.types.map((t) => `- **${t.title}** (de la €${t.price}): ${t.desc} Link: ${site}/oferta/?tip=${t.id}`).join('\n'))
-const about = () => section('Despre webshft', [ABOUT.lead, ...ABOUT.paragraphs].join('\n\n'))
-const terms = () => `_Ultima actualizare: ${TERMS.updated}_\n\n` + TERMS.sections
-  .map((s) => section(s.title, [...(s.text ?? []), ...(s.list ? [list(s.list)] : [])].join('\n\n'))).join('\n\n')
-
-const PAGES = {
-  acasa: { title: 'webshft', intro: 'Studio de web development: site-uri de prezentare, magazine online, aplicații web și CRM la comandă.', body: (s) => [services(), projects(3), prices(), contact(s)] },
-  servicii: { title: 'Servicii', body: () => [services(), process()] },
-  proiecte: { title: 'Proiecte', body: () => [projects()] },
-  crm: { title: 'CRM la comandă', body: () => [crm()] },
-  proces: { title: 'Proces', body: () => [process(), faq()] },
-  preturi: { title: 'Prețuri', body: () => [plans(), prices(), faq()] },
-  contact: { title: 'Contact', body: (s) => [contact(s), faq()] },
-  oferta: { title: 'Calculează prețul', body: (s) => [offer(s), prices(), faq()] },
-  despre: { title: 'Despre noi', body: (s) => [about(), process(), contact(s)] },
-  termeni: { title: 'Termeni și condiții', body: () => [terms()] },
+const L = {
+  ro: {
+    services: 'Servicii', keywords: 'Cuvinte cheie', projects: 'Proiecte', process: 'Cum lucrăm', faq: 'Întrebări frecvente',
+    prices: 'Prețuri de pornire', from: 'de la', month: 'lună', maint: 'Mentenanță',
+    items: { landing: 'Landing page', prezentare: 'Site de prezentare', magazin: 'Magazin online', crm: 'CRM la comandă', aplicatie: 'Aplicație web + CRM' },
+    priceNote: 'Prețurile sunt în euro, fără TVA. Oferta finală (preț, termen, plată) se trimite în scris după o discuție scurtă.',
+    contact: 'Contact', phone: 'Telefon', form: 'Formular', calc: 'Calculator de preț', reply: 'Răspundem în maximum 24 de ore cu o propunere și o estimare gratuită.',
+    crm: 'CRM la comandă', example: 'Exemplu', crmClients: 'Clienți cu CRM', crmFrom: 'Preț de pornire',
+    plans: 'Pachete', offerIntro: 'Alegi tipul proiectului, dimensiunea și funcțiile extra, iar calculatorul arată pachetul potrivit și prețul de pornire.',
+    about: 'Despre webshft', updated: 'Ultima actualizare', pages: 'Pagini', other: 'This page in English',
+    intro: 'Studio de web development: site-uri de prezentare, magazine online, aplicații web și CRM la comandă.',
+    titles: { acasa: 'webshft', servicii: 'Servicii', proiecte: 'Proiecte', crm: 'CRM la comandă', proces: 'Proces', preturi: 'Prețuri', contact: 'Contact', oferta: 'Calculează prețul', despre: 'Despre noi', termeni: 'Termeni și condiții' },
+  },
+  en: {
+    services: 'Services', keywords: 'Keywords', projects: 'Projects', process: 'How we work', faq: 'Frequently asked questions',
+    prices: 'Starting prices', from: 'from', month: 'month', maint: 'Maintenance',
+    items: { landing: 'Landing page', prezentare: 'Business website', magazin: 'Online store', crm: 'Custom CRM', aplicatie: 'Web app + CRM' },
+    priceNote: 'Prices are in euro, excluding VAT. The final offer (price, timeline, payment) is sent in writing after a short call.',
+    contact: 'Contact', phone: 'Phone', form: 'Form', calc: 'Price calculator', reply: 'We reply within 24 hours with a proposal and a free estimate.',
+    crm: 'Custom CRM', example: 'Example', crmClients: 'Clients with a CRM', crmFrom: 'Starting price',
+    plans: 'Packages', offerIntro: 'Pick the project type, size and extra features, and the calculator shows the right package and starting price.',
+    about: 'About webshft', updated: 'Last updated', pages: 'Pages', other: 'Această pagină în română',
+    intro: 'Web development studio: business websites, online stores, web apps and custom CRMs.',
+    titles: { acasa: 'webshft', servicii: 'Services', proiecte: 'Projects', crm: 'Custom CRM', proces: 'Process', preturi: 'Pricing', contact: 'Contact', oferta: 'Get a price', despre: 'About us', termeni: 'Terms and conditions' },
+  },
 }
 
-const NAV = [
-  ['Acasă', '/'], ['Servicii', '/servicii/'], ['Proiecte', '/proiecte/'], ['CRM', '/crm/'], ['Proces', '/proces/'],
-  ['Prețuri', '/preturi/'], ['Calculează prețul', '/oferta/'], ['Contact', '/contact/'], ['Despre noi', '/despre/'], ['Termeni și condiții', '/termeni/'],
-]
+function builders(lang, site) {
+  const c = content(lang)
+  const l = L[lang]
+  const url = (key) => site + PATHS[key][lang]
+  const services = () => section(l.services, c.SERVICES.map((s) => `### ${s.title}\n\n${s.desc}\n\n${l.keywords}: ${s.tags.join(', ')}.`).join('\n\n'))
+  const projects = (limit) => section(l.projects, c.PROJECTS.slice(0, limit).map((p) => `### [${p.title}](${p.url})\n\n${p.type} · ${p.place}\n\n${p.desc}`).join('\n\n'))
+  const process = () => section(l.process, c.PROCESS.map((p, i) => `${i + 1}. **${p.title}**: ${p.desc}`).join('\n'))
+  const faq = () => section(l.faq, c.FAQ.map((f) => `### ${f.q}\n\n${f.a}`).join('\n\n'))
+  const prices = () => section(l.prices, list([
+    ...Object.entries(l.items).map(([id, name]) => `${name}: ${l.from} €${c.PRICES[id]}`),
+    `${l.maint}: ${l.from} €${c.MAINTENANCE_FROM}/${l.month}`,
+  ]) + `\n\n${l.priceNote}`)
+  const contact = () => section(l.contact, list([
+    `Email: ${CONTACT.email}`, `${l.phone}: ${CONTACT.phone}`, `${l.form}: ${url('contact')}`, `${l.calc}: ${url('oferta')}`,
+  ]) + `\n\n${l.reply}`)
+  const crm = () => section(l.crm, c.CRM.features.map((f) => `- **${f.title}**: ${f.desc}`).join('\n')
+    + `\n\n${l.example}: [${c.CRM.showcase.name}](${c.CRM.showcase.url}). ${l.crmClients}: ${c.CRM.clients.map((x) => `[${x.name}](${x.url})`).join(', ')}. ${l.crmFrom}: €${c.PRICES.crm}.`)
+  const plans = () => section(l.plans, c.PLANS.map((p) => `### ${p.name}: ${l.from} €${p.price}\n\n${p.for}.\n\n${list(p.features)}`).join('\n\n'))
+  const offer = () => section(l.calc, `${l.offerIntro}\n\n`
+    + c.OFFER.types.map((t) => `- **${t.title}** (${l.from} €${t.price}): ${t.desc} Link: ${url('oferta')}?tip=${t.id}`).join('\n'))
+  const about = () => section(l.about, [c.ABOUT.lead, ...c.ABOUT.paragraphs].join('\n\n'))
+  const terms = () => `_${l.updated}: ${c.TERMS.updated}_\n\n` + c.TERMS.sections
+    .map((s) => section(s.title, [...(s.text ?? []), ...(s.list ? [list(s.list)] : [])].join('\n\n'))).join('\n\n')
 
-export function pageMarkdown(key, site) {
-  const p = PAGES[key]
-  const nav = section('Pagini', list(NAV.map(([label, path]) => `[${label}](${site}${path})`)))
-  return [`# ${p.title}`, p.intro && `> ${p.intro}`, ...p.body(site), nav].filter(Boolean).join('\n\n') + '\n'
+  return {
+    acasa: () => [services(), projects(3), prices(), contact()],
+    servicii: () => [services(), process()],
+    proiecte: () => [projects()],
+    crm: () => [crm()],
+    proces: () => [process(), faq()],
+    preturi: () => [plans(), prices(), faq()],
+    contact: () => [contact(), faq()],
+    oferta: () => [offer(), prices(), faq()],
+    despre: () => [about(), process(), contact()],
+    termeni: () => [terms()],
+  }
+}
+
+export function pageMarkdown(key, site, lang = 'ro') {
+  const l = L[lang]
+  const other = lang === 'ro' ? 'en' : 'ro'
+  const body = builders(lang, site)[key]()
+  const nav = section(l.pages, list([
+    ...Object.keys(l.titles).map((k) => `[${k === 'acasa' ? (lang === 'ro' ? 'Acasă' : 'Home') : l.titles[k]}](${site}${PATHS[k][lang]})`),
+    `[${l.other}](${site}${PATHS[key][other]})`,
+  ]))
+  return [`# ${l.titles[key]}`, key === 'acasa' && `> ${l.intro}`, ...body, nav].filter(Boolean).join('\n\n') + '\n'
 }

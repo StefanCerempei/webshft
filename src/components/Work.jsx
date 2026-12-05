@@ -1,4 +1,6 @@
-import { PROJECTS } from '../data.js'
+import { PROJECTS, T, href } from '../data.js'
+
+const W = T.work
 import { FadeUp, Label, SeeMore, SplitLines } from './Reveal.jsx'
 import { Arrow } from './Hero.jsx'
 
@@ -10,14 +12,14 @@ export default function Work({ page = false, limit }) {
   return (
     <section className={`work wrap ${page ? 'page-top' : ''}`} id="proiecte">
       <div className="sec-head">
-        <Label>Proiecte selectate</Label>
-        <SplitLines lines={['Lucrări recente']} className="h2" as={page ? 'h1' : 'h2'} />
+        <Label>{W.label}</Label>
+        <SplitLines lines={W.title} className="h2" as={page ? 'h1' : 'h2'} />
       </div>
       <div className="work-list">
         {list.map((p, i) => (
           <FadeUp key={p.url} className={`work-row ${i % 2 ? 'rev' : ''}`}>
-            <a href={p.url} target="_blank" rel="noreferrer" className="work-shot" aria-label={`Deschide ${p.title}`}>
-              <img src={p.image} alt={`Captură ${p.title}`} loading="lazy" />
+            <a href={p.url} target="_blank" rel="noreferrer" className="work-shot" aria-label={`${W.open} ${p.title}`}>
+              <img src={p.image} alt={`${W.shot} ${p.title}`} loading="lazy" />
             </a>
             <div className="work-text">
               <span className="work-num mono">{String(i + 1).padStart(2, '0')}</span>
@@ -29,7 +31,7 @@ export default function Work({ page = false, limit }) {
           </FadeUp>
         ))}
       </div>
-      {limit && limit < PROJECTS.length && <SeeMore href="/proiecte/">Toate proiectele ({PROJECTS.length})</SeeMore>}
+      {limit && limit < PROJECTS.length && <SeeMore href={href('proiecte')}>{W.all(PROJECTS.length)}</SeeMore>}
     </section>
   )
 }

@@ -12,8 +12,8 @@
   RewriteRule ^(.+?)/?$ /$1/index.md [L]
 
   # Adrese în engleză pe care agenții le încearcă des
-  RewriteRule ^about/?$ /despre/ [R=301,L]
-  RewriteRule ^terms/?$ /termeni/ [R=301,L]
+  RewriteRule ^about/?$ /en/about/ [R=301,L]
+  RewriteRule ^terms/?$ /en/terms/ [R=301,L]
 </IfModule>
 
 AddType "text/markdown; charset=utf-8" .md

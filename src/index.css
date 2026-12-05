@@ -101,6 +101,12 @@ img { display: block; max-width: 100%; }
 
 .nav-links a.active { background: rgba(198, 255, 61, 0.12); color: var(--accent); }
 
+.nav-right { display: flex; align-items: center; gap: 12px; }
+.lang-switch { display: inline-flex; gap: 2px; padding: 4px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255, 255, 255, 0.03); }
+.lang-switch a { padding: 6px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.06em; color: var(--muted); transition: background 0.3s, color 0.3s; }
+.lang-switch a:hover { color: var(--text); background: rgba(255, 255, 255, 0.08); }
+.lang-switch a.on { background: rgba(198, 255, 61, 0.12); color: var(--accent); }
+.mm-lang { margin-top: 10px; justify-self: start; }
 .burger { display: none; width: 44px; height: 44px; border-radius: 50%; background: var(--accent); position: relative; }
 .burger i { position: absolute; left: 13px; right: 13px; height: 2px; background: var(--ink); }
 .burger i:first-child { top: 17px; }
@@ -516,6 +522,7 @@ legend { font-family: var(--mono); font-size: 0.75rem; text-transform: uppercase
 @media (max-width: 900px) {
   .nav-links, .nav-cta { display: none !important; }
   .burger { display: block; }
+  .nav-right { margin-left: auto; margin-right: 10px; }
   .stats { grid-template-columns: repeat(2, 1fr); row-gap: 40px; }
   .process, .faq, .contact-grid { grid-template-columns: 1fr; }
   .process-left, .faq-head { position: static; }

@@ -36,7 +36,11 @@ Site-ul pornește la http://localhost:5173.
 
 ```
 src/
-├── data.js            ← TOT conținutul: contact, servicii, proiecte, prețuri, FAQ
+├── content/ro.js      ← textele în română (servicii, proiecte, FAQ, pachete...)
+│   ├── content/en.js      ← aceleași texte în engleză
+│   ├── site.js            ← contact și prețuri (comune ambelor limbi)
+│   ├── i18n.js            ← adresele paginilor în fiecare limbă + alegerea limbii
+│   ├── data.js            ← alege conținutul după limba paginii
 ├── index.css          ← stiluri și culori (variabile în :root)
 ├── App.jsx            ← ordinea secțiunilor + smooth scroll
 ├── utils.js
@@ -61,7 +65,7 @@ src/
 
 ## De făcut
 
-- [ ] Linkuri sociale reale în `src/data.js` (`instagram`, `linkedin` și lista `sameAs`)
+- [ ] Linkuri sociale reale în `src/site.js` (`instagram`, `linkedin` și lista `sameAs`)
 - [ ] Opțional, capturi pentru proiecte: pune imaginile în `public/proiecte/` și adaugă `image: '/proiecte/x.jpg'` în `PROJECTS`
 - [ ] Prețuri finale
 - [ ] Formularul trimite acum prin `mailto:`. Trebuie conectat la Formspree, Resend sau un API propriu (`src/components/Contact.jsx`)
@@ -87,17 +91,25 @@ Site-ul are mai multe pagini, fiecare cu propriul `index.html` (titlu și descri
 Toate folosesc `src/main.jsx`; atributul `data-page` din `index.html` alege conținutul din `src/pages.jsx`.
 O pagină nouă = folder cu `index.html` + intrare în `vite.config.js` + intrare în `PAGES` + intrare în `SEO_PAGES` din `seo.js`.
 
+## Limbi (RO / EN)
+
+- Română la `/`, engleză la `/en/` (`/en/services/`, `/en/pricing/`, `/en/quote/`...).
+- La prima vizită, scriptul din `<head>` alege limba după fusul orar al dispozitivului: România și Moldova → română, restul lumii → engleză.
+- Butonul RO / EN din meniu și din footer schimbă limba și o reține (localStorage `webshft-lang`); alegerea manuală are prioritate.
+- Roboții de căutare nu sunt redirecționați; găsesc ambele versiuni prin `hreflang` și `sitemap.xml`.
+- Pagină nouă: o adaugi în `PATHS` (`src/i18n.js`), în `SEO_PAGES` (`seo.js`), creezi `nume/index.html` și `en/name/index.html` și le pui în `vite.config.js`.
+
 ## Pagina /oferta (calculator de preț)
 
 Componenta este `src/components/Offer.jsx`.
 
-- Tipurile de proiect, întrebările și funcțiile extra sunt în `OFFER` din `src/data.js`.
+- Tipurile de proiect, întrebările și funcțiile extra sunt în `OFFER` din `src/content/ro.js` și `src/content/en.js`.
 - Prețul afișat vine din `PLANS` (pachetul recomandat), deci prețurile se schimbă într-un singur loc.
 - Linkuri cu preselecție: `/oferta/?tip=magazin` (`landing`, `prezentare`, `magazin`, `aplicatie`) sau `/oferta/?pachet=business`.
 
 ## SEO și agenți AI
 
-- `seo.js` (plugin Vite) adaugă la build, pe fiecare pagină: `canonical`, Open Graph, date structurate JSON-LD (ProfessionalService, WebSite, pagina, breadcrumb, servicii, proiecte, pachete, FAQ) și o listă ascunsă de linkuri pentru roboții care nu rulează JavaScript. Tot el generează `sitemap.xml`. Datele vin din `src/data.js`.
+- `seo.js` (plugin Vite) adaugă la build, pe fiecare pagină: `canonical`, Open Graph, date structurate JSON-LD (ProfessionalService, WebSite, pagina, breadcrumb, servicii, proiecte, pachete, FAQ) și o listă ascunsă de linkuri pentru roboții care nu rulează JavaScript. Tot el generează `sitemap.xml`. Paginile primesc și `hreflang` (ro / en / x-default). Textele vin din `src/content/`.
 - `public/robots.txt`: permite tot, declară `Content-Signal` (search=yes, ai-input=yes, ai-train=no) și sitemap-ul.
 - `markdown.js`: versiunea Markdown a fiecărei pagini (`index.md`), servită agenților care cer `Accept: text/markdown`.
 - `src/webmcp.js`: unelte WebMCP (`calculeaza_pret`, `lista_servicii_si_pachete`, `lista_proiecte`, `contact_webshft`) pentru agenții din browser; formularul de contact are `toolname`.

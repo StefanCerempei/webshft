@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
-import { CONTACT, MAINTENANCE_FROM, OFFER, PLANS } from '../data.js'
+import { CONTACT, MAINTENANCE_FROM, OFFER, PLANS, T } from '../data.js'
+
+const O = T.offer
 import { Label } from './Reveal.jsx'
 import { Arrow } from './Hero.jsx'
 import { scrollTo } from '../utils.js'
@@ -66,68 +68,65 @@ export default function Offer() {
   // estimarea: prețul tipului; la site de prezentare urcă la pachetul `upgrade` dacă dimensiunea sau o funcție o cere
   const needsUp = t?.upgrade && (sizeOpts.options[size]?.up || extraOpts.some((e) => e.up && extras.includes(e.label)))
   const upPlan = needsUp ? PLANS.find((p) => p.name === t.upgrade) : null
-  const plan = t ? { name: upPlan ? `${t.title} · pachet ${upPlan.name}` : t.title, price: upPlan ? upPlan.price : t.price } : null
+  const plan = t ? { name: upPlan ? `${t.title} · ${O.package} ${upPlan.name}` : t.title, price: upPlan ? upPlan.price : t.price } : null
 
   const summary = t ? [
-    ['Proiect', t.title],
+    [O.sum.project, t.title],
     [sizeOpts.q.replace('?', ''), sizeOpts.options[size].label],
-    ['Funcții extra', extras.length ? extras.join(', ') : '—'],
-    ['Am deja', content.length ? content.join(', ') : '—'],
-    ['Mentenanță', OFFER.maintenance[maint].label],
+    [O.sum.extras, extras.length ? extras.join(', ') : '—'],
+    [O.sum.have, content.length ? content.join(', ') : '—'],
+    [O.sum.maint, OFFER.maintenance[maint].label],
   ] : []
 
   const configText = () => [
-    `Estimare: ${plan.name}, de la ${fmt(plan.price)}`,
+    O.estimate(plan.name, fmt(plan.price)),
     ...summary.map(([k, v]) => `${k}: ${v}`),
   ].join('\n')
 
   // TODO: conectează la un serviciu de formulare (Formspree, Resend, API propriu)
   const submit = (e) => {
     e.preventDefault()
-    if (!t) { setStatus('Alege mai întâi tipul de proiect.'); return }
+    if (!t) { setStatus(O.errType); return }
     const f = new FormData(e.currentTarget)
     const name = f.get('name')?.trim(), email = f.get('email')?.trim(), phone = f.get('phone')?.trim()
-    if (!name || !/^\S+@\S+\.\S+$/.test(email)) { setStatus('Completează numele și un email valid.'); return }
-    const body = `Nume: ${name}\nEmail: ${email}\nTelefon: ${phone || '—'}\n\n${configText()}\n\n${f.get('msg') || ''}`
-    window.location.assign(`mailto:${CONTACT.email}?subject=${encodeURIComponent(`Cerere ofertă – ${t.title} – ${name}`)}&body=${encodeURIComponent(body)}`)
-    setStatus('Mulțumim! Se deschide aplicația de email.')
+    if (!name || !/^\S+@\S+\.\S+$/.test(email)) { setStatus(O.err); return }
+    const body = `${O.body.name}: ${name}\n${O.body.email}: ${email}\n${O.body.phone}: ${phone || '—'}\n\n${configText()}\n\n${f.get('msg') || ''}`
+    window.location.assign(`mailto:${CONTACT.email}?subject=${encodeURIComponent(O.subject(t.title, name))}&body=${encodeURIComponent(body)}`)
+    setStatus(O.thanks)
   }
 
   const copy = async () => {
     if (!t) return
-    try { await navigator.clipboard.writeText(configText()); setStatus('Configurația a fost copiată.') }
-    catch { setStatus('Nu am putut copia. Trimite cererea prin email.') }
+    try { await navigator.clipboard.writeText(configText()); setStatus(O.copied) }
+    catch { setStatus(O.copyFail) }
   }
 
   return (
     <>
       <section className="offer-hero wrap" id="top">
-        <motion.div {...fade(0)}><Label>Configurator de proiect</Label></motion.div>
+        <motion.div {...fade(0)}><Label>{O.label}</Label></motion.div>
         <motion.h1 className="offer-title" {...fade(0.06)}>
-          Cât costă <span className="accent italic">proiectul tău?</span>
+          {O.t1}<span className="accent italic">{O.t2}</span>
         </motion.h1>
         <motion.p className="offer-lead" {...fade(0.14)}>
-          Alege ce îți trebuie și vezi pe loc pachetul potrivit și prețul de pornire. Trimite-ne configurația
-          și revenim în maximum 24 de ore cu oferta finală, gratuit și fără obligații.
+          {O.lead}
         </motion.p>
         <motion.ol className="offer-how" {...fade(0.22)}>
-          <li><b>1</b>Alegi tipul și funcțiile</li>
-          <li><b>2</b>Vezi pachetul și prețul</li>
-          <li><b>3</b>Primești oferta în 24h</li>
+          {O.how.map((h, i) => <li key={h}><b>{i + 1}</b>{h}</li>)}
         </motion.ol>
       </section>
 
-      <section className="offer wrap" aria-label="Configurator">
+      <section className="offer wrap" aria-label={O.aria}>
         <div className="offer-steps">
-          <Step n={1} title="Ce construim?">
+          <Step n={1} title={O.s1}>
             <div className="otypes">
               {OFFER.types.map((x) => {
                 return (
                   <button type="button" key={x.id} className={`otype ${type === x.id ? 'on' : ''}`} aria-pressed={type === x.id} onClick={() => pickType(x.id)}>
                     <span className="otype-title">{x.title}</span>
                     <span className="otype-desc">{x.desc}</span>
-                    {x.example && <span className="otype-ex mono">Ex.: {x.example}</span>}
-                    <span className="otype-price mono">de la {fmt(x.price)}</span>
+                    {x.example && <span className="otype-ex mono">{O.ex} {x.example}</span>}
+                    <span className="otype-price mono">{T.from} {fmt(x.price)}</span>
                   </button>
                 )
               })}
@@ -147,7 +146,7 @@ export default function Offer() {
                   </div>
                 </Step>
 
-                <Step n={3} title="Funcții extra" hint="alege oricâte">
+                <Step n={3} title={O.s3} hint={O.s3hint}>
                   <div className="ochecks">
                     {extraOpts.map((x) => (
                       <Check key={x.label} on={extras.includes(x.label)} onClick={() => toggle(setExtras)(x.label)}>{x.label}</Check>
@@ -155,7 +154,7 @@ export default function Offer() {
                   </div>
                 </Step>
 
-                <Step n={4} title="Ce ai deja?" hint="opțional">
+                <Step n={4} title={O.s4} hint={O.s4hint}>
                   <div className="ochecks">
                     {OFFER.content.map((x) => (
                       <Check key={x} on={content.includes(x)} onClick={() => toggle(setContent)(x)}>{x}</Check>
@@ -163,11 +162,11 @@ export default function Offer() {
                   </div>
                 </Step>
 
-                <Step n={5} title="Mentenanță după lansare">
+                <Step n={5} title={O.s5}>
                   <div className="osizes two">
                     {OFFER.maintenance.map((o, i) => (
                       <button type="button" key={o.label} className={`osize ${maint === i ? 'on' : ''}`} aria-pressed={maint === i} onClick={() => setMaint(i)}>
-                        <b>{o.label}{o.monthly && <em className="mono"> de la {fmt(MAINTENANCE_FROM)}/lună</em>}</b><span>{o.hint}</span>
+                        <b>{o.label}{o.monthly && <em className="mono"> {T.from} {fmt(MAINTENANCE_FROM)}{O.perMonth}</em>}</b><span>{o.hint}</span>
                       </button>
                     ))}
                   </div>
@@ -179,38 +178,38 @@ export default function Offer() {
 
         <aside className="offer-aside" id="rezumat">
           <div className="osum" data-lenis-prevent>
-            <span className="mono osum-label">Estimarea ta</span>
+            <span className="mono osum-label">{O.yours}</span>
             {plan ? (
               <>
                 <div className="osum-price">
-                  <small className="mono">de la</small>
+                  <small className="mono">{T.from}</small>
                   <AnimatePresence mode="popLayout" initial={false}>
                     <motion.b key={plan.name} initial={{ y: '60%', opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: '-60%', opacity: 0 }} transition={{ duration: 0.5, ease }}>
                       {fmt(plan.price)}
                     </motion.b>
                   </AnimatePresence>
                 </div>
-                <p className="osum-plan"><b>{plan.name}</b> · plată unică, fără TVA
-                  {maint === 1 && <><br />+ mentenanță de la {fmt(MAINTENANCE_FROM)}/lună</>}
+                <p className="osum-plan"><b>{plan.name}</b> · {O.once}
+                  {maint === 1 && <><br />{O.plusMaint} {fmt(MAINTENANCE_FROM)}{O.perMonth}</>}
                 </p>
                 <dl className="osum-list">
                   {summary.slice(0, 3).map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
                 </dl>
-                <p className="osum-note">Este prețul de pornire al pachetului. Funcțiile extra și detaliile le stabilim împreună, iar oferta finală o primești după o discuție scurtă.</p>
+                <p className="osum-note">{O.note}</p>
               </>
             ) : (
-              <p className="osum-empty">Alege un tip de proiect ca să vezi pachetul potrivit și prețul de pornire.</p>
+              <p className="osum-empty">{O.empty}</p>
             )}
 
             <form className="osum-form" onSubmit={submit} noValidate>
               <div className="osum-row">
-                <label className="field"><input name="name" placeholder=" " autoComplete="name" /><span>Nume</span></label>
-                <label className="field"><input name="email" type="email" placeholder=" " autoComplete="email" /><span>Email</span></label>
+                <label className="field"><input name="name" placeholder=" " autoComplete="name" /><span>{O.name}</span></label>
+                <label className="field"><input name="email" type="email" placeholder=" " autoComplete="email" /><span>{O.email}</span></label>
               </div>
-              <label className="field"><input name="phone" type="tel" placeholder=" " autoComplete="tel" /><span>Telefon (opțional)</span></label>
-              <label className="field"><textarea name="msg" rows="1" placeholder=" " /><span>Detalii (opțional)</span></label>
-              <button type="submit" className="btn btn-accent btn-lg" disabled={!t}>Trimite cererea <Arrow /></button>
-              <button type="button" className="osum-copy mono" onClick={copy} disabled={!t}>Copiază configurația</button>
+              <label className="field"><input name="phone" type="tel" placeholder=" " autoComplete="tel" /><span>{O.phone}</span></label>
+              <label className="field"><textarea name="msg" rows="1" placeholder=" " /><span>{O.msg}</span></label>
+              <button type="submit" className="btn btn-accent btn-lg" disabled={!t}>{O.send} <Arrow /></button>
+              <button type="button" className="osum-copy mono" onClick={copy} disabled={!t}>{O.copy}</button>
               <p className="form-status" role="status">{status}</p>
             </form>
           </div>
@@ -222,8 +221,8 @@ export default function Offer() {
         {plan && (
           <motion.a href="#rezumat" className="offer-bar" initial={{ y: '120%' }} animate={{ y: 0 }} exit={{ y: '120%' }} transition={{ duration: 0.5, ease }}
             onClick={(e) => scrollTo(e, '#rezumat')}>
-            <span><small className="mono">{t.title} · de la</small><b>{fmt(plan.price)}</b></span>
-            <span className="btn btn-accent">Cere oferta</span>
+            <span><small className="mono">{t.title} · {T.from}</small><b>{fmt(plan.price)}</b></span>
+            <span className="btn btn-accent">{O.ask}</span>
           </motion.a>
         )}
       </AnimatePresence>

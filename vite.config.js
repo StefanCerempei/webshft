@@ -4,7 +4,8 @@ import { defineConfig } from 'vite'
 import { seo } from './seo.js'
 
 // Site pe mai multe pagini: fiecare folder are propriul index.html (data-page alege conținutul din src/pages.jsx).
-// O pagină nouă = folder nou cu index.html + intrare aici + intrare în PAGES + intrare în SEO_PAGES (seo.js).
+// O pagină nouă = folder nou cu index.html (și unul în en/) + intrări aici + în PAGES + în PATHS (src/i18n.js)
+// + în SEO_PAGES (seo.js). Paginile în engleză stau sub en/, cu același data-page.
 export default defineConfig({
   plugins: [react(), seo()],
   build: {
@@ -20,6 +21,16 @@ export default defineConfig({
         oferta: resolve(import.meta.dirname, 'oferta/index.html'),
         termeni: resolve(import.meta.dirname, 'termeni/index.html'),
         despre: resolve(import.meta.dirname, 'despre/index.html'),
+        en_acasa: resolve(import.meta.dirname, 'en/index.html'),
+        en_servicii: resolve(import.meta.dirname, 'en/services/index.html'),
+        en_proiecte: resolve(import.meta.dirname, 'en/projects/index.html'),
+        en_crm: resolve(import.meta.dirname, 'en/crm/index.html'),
+        en_proces: resolve(import.meta.dirname, 'en/process/index.html'),
+        en_preturi: resolve(import.meta.dirname, 'en/pricing/index.html'),
+        en_contact: resolve(import.meta.dirname, 'en/contact/index.html'),
+        en_oferta: resolve(import.meta.dirname, 'en/quote/index.html'),
+        en_despre: resolve(import.meta.dirname, 'en/about/index.html'),
+        en_termeni: resolve(import.meta.dirname, 'en/terms/index.html'),
       },
     },
   },

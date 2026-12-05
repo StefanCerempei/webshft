@@ -1,6 +1,9 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'motion/react'
-import { CONTACT, NAV, OFFER_HREF } from '../data.js'
+import { CONTACT, NAV, OFFER_HREF, T, href } from '../data.js'
+import LangSwitch from './LangSwitch.jsx'
+
+const N = T.nav
 
 const ease = [0.22, 1, 0.36, 1]
 
@@ -42,7 +45,7 @@ export default function Nav({ page }) {
         animate={{ y: hidden ? '-110%' : '0%' }}
         transition={{ duration: 0.5, ease }}
       >
-        <a href="/" className="logo">web<span>shft</span></a>
+        <a href={href('acasa')} className="logo">web<span>shft</span></a>
         <nav className="nav-links">
           {NAV.map((n) => (
             <a key={n.href} href={n.href} className={isActive(n.href) ? 'active' : ''} aria-current={isActive(n.href) ? 'page' : undefined}>
@@ -50,10 +53,13 @@ export default function Nav({ page }) {
             </a>
           ))}
         </nav>
-        {onOffer
-          ? <a href="/contact/" className="btn btn-accent nav-cta">Hai să vorbim</a>
-          : <a href={OFFER_HREF} className="btn btn-accent nav-cta">Calculează prețul</a>}
-        <button className="burger" aria-label="Deschide meniul" aria-expanded={open} onClick={() => setOpen(true)}>
+        <div className="nav-right">
+          <LangSwitch page={page} className="nav-lang" />
+          {onOffer
+            ? <a href={href('contact')} className="btn btn-accent nav-cta">{N.talk}</a>
+            : <a href={OFFER_HREF} className="btn btn-accent nav-cta">{N.offer}</a>}
+        </div>
+        <button className="burger" aria-label={N.open} aria-expanded={open} onClick={() => setOpen(true)}>
           <i /><i />
         </button>
       </motion.header>
@@ -61,13 +67,13 @@ export default function Nav({ page }) {
       <AnimatePresence>
         {open && (
           <motion.div
-            className="mobile-menu" role="dialog" aria-modal="true" aria-label="Meniu"
+            className="mobile-menu" role="dialog" aria-modal="true" aria-label={N.menu}
             initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
             transition={{ duration: 0.35, ease }}
           >
             <div className="mm-top">
-              <a href="/" className="logo">web<span>shft</span></a>
-              <button className="mm-close" aria-label="Închide meniul" onClick={() => setOpen(false)}>
+              <a href={href('acasa')} className="logo">web<span>shft</span></a>
+              <button className="mm-close" aria-label={N.close} onClick={() => setOpen(false)}>
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
               </button>
             </div>
@@ -76,12 +82,12 @@ export default function Nav({ page }) {
               href={OFFER_HREF} className="mm-offer"
               initial={{ y: 16, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.05, duration: 0.5, ease }}
             >
-              <span><small className="mono">Preț orientativ în 1 minut</small>Calculează prețul</span>
+              <span><small className="mono">{N.offerHint}</small>{N.offer}</span>
               <i aria-hidden="true">→</i>
             </motion.a>
 
             <nav className="mm-links">
-              {[{ href: '/', label: 'Acasă' }, ...NAV].map((n, i) => (
+              {[{ href: href('acasa'), label: N.home }, ...NAV].map((n, i) => (
                 <motion.a
                   key={n.href} href={n.href}
                   className={isActive(n.href) ? 'active' : ''} aria-current={isActive(n.href) ? 'page' : undefined}
@@ -94,6 +100,7 @@ export default function Nav({ page }) {
             </nav>
 
             <div className="mm-foot">
+              <LangSwitch page={page} className="mm-lang" />
               <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
               <a href={`tel:${CONTACT.phoneHref}`}>{CONTACT.phone}</a>
             </div>

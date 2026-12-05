@@ -1,7 +1,7 @@
 // WebMCP: unelte pe care agenții AI din browser le pot apela direct pe pagină
 // (navigator.modelContext, https://webmachinelearning.github.io/webmcp/).
 // În browserele fără WebMCP nu face nimic.
-import { CONTACT, FAQ, MAINTENANCE_FROM, OFFER, PLANS, PROJECTS, SERVICES } from './data.js'
+import { CONTACT, FAQ, MAINTENANCE_FROM, OFFER, PLANS, PROJECTS, SERVICES, href } from './data.js'
 
 const text = (value) => ({ content: [{ type: 'text', text: typeof value === 'string' ? value : JSON.stringify(value, null, 2) }] })
 const url = (path) => new URL(path, window.location.origin).href
@@ -28,7 +28,7 @@ const TOOLS = [
         descriere: t.desc,
         mentenanta_optionala: `de la €${MAINTENANCE_FROM}/lună`,
         nota: 'Este prețul de pornire. Oferta finală, cu preț și termen, se trimite în scris după o discuție scurtă, în maximum 24 de ore.',
-        calculator: url(`/oferta/?tip=${t.id}`),
+        calculator: url(`${href('oferta')}?tip=${t.id}`),
       })
     },
   },
@@ -40,7 +40,7 @@ const TOOLS = [
     execute: async () => text({
       servicii: SERVICES.map((s) => ({ nume: s.title, descriere: s.desc })),
       pachete: PLANS.map((p) => ({ nume: p.name, pentru: p.for, pret_de_la: `€${p.price}`, include: p.features })),
-      pagina: url('/preturi/'),
+      pagina: url(href('preturi')),
     }),
   },
   {
@@ -58,7 +58,7 @@ const TOOLS = [
     execute: async () => text({
       email: CONTACT.email,
       telefon: CONTACT.phone,
-      formular: url('/contact/'),
+      formular: url(href('contact')),
       raspuns: 'în maximum 24 de ore',
       intrebari_frecvente: FAQ.map((f) => ({ intrebare: f.q, raspuns: f.a })),
     }),

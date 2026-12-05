@@ -14,7 +14,7 @@ export default function App({ page }) {
         <p.body />
         {p.cta !== false && <CtaBand />}
       </main>
-      <Footer />
+      <Footer page={page} />
     </>
   )
 }

@@ -1,6 +1,6 @@
 import { useRef } from 'react'
 import { motion, useScroll, useTransform } from 'motion/react'
-import { PROCESS } from '../data.js'
+import { PROCESS, T } from '../data.js'
 import { Label, SplitLines } from './Reveal.jsx'
 
 export default function Process({ page = false }) {
@@ -11,9 +11,9 @@ export default function Process({ page = false }) {
   return (
     <section className={`process wrap ${page ? 'page-top' : ''}`} id="proces">
       <div className="process-left">
-        <Label>Proces</Label>
-        <SplitLines lines={['Simplu.', 'Transparent.', 'Fără surprize.']} className="h2" as={page ? 'h1' : 'h2'} />
-        <p className="muted">Știi tot timpul în ce etapă suntem, ce urmează și cât costă.</p>
+        <Label>{T.process.label}</Label>
+        <SplitLines lines={T.process.title} className="h2" as={page ? 'h1' : 'h2'} />
+        <p className="muted">{T.process.lead}</p>
       </div>
       <div className="process-steps" ref={ref}>
         <div className="process-line"><motion.i style={{ height: h }} /></div>

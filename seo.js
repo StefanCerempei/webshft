@@ -1,50 +1,55 @@
-// SEO și „agent-readiness”: la build, fiecare index.html primește canonical, Open Graph,
-// date structurate JSON-LD și o listă de linkuri statice (pentru roboți care nu rulează JS).
-// Tot aici se generează sitemap.xml și versiunea Markdown a fiecărei pagini (index.md, servită
-// agenților care cer Accept: text/markdown, vezi public/.htaccess). Datele vin din src/data.js.
-import { CONTACT, FAQ, PLANS, PRICES, PROJECTS, SERVICES } from './src/data.js'
+// SEO și „agent-readiness”: la build, fiecare index.html primește canonical, hreflang (RO / EN), Open Graph,
+// date structurate JSON-LD, scriptul care alege limba după locație și o listă de linkuri statice
+// (pentru roboții care nu rulează JS). Tot aici se generează sitemap.xml și versiunea Markdown a fiecărei
+// pagini (index.md, servită agenților care cer Accept: text/markdown, vezi public/.htaccess).
+// Textele vin din src/content/ro.js și src/content/en.js, prețurile din src/site.js.
+import { content } from './src/data.js'
+import { CONTACT, PRICE_VALUES } from './src/site.js'
+import { LANG_REDIRECT_SCRIPT, LANGS, PATHS } from './src/i18n.js'
 import { pageMarkdown } from './markdown.js'
 
 export const SITE = 'https://webb2go.com'
 const NAME = 'webshft'
 const ORG = `${SITE}/#organization`
 const WEBSITE = `${SITE}/#website`
+// Vizitatorii din afara României și Moldovei primesc engleza, deci ea e și varianta implicită
+const DEFAULT_LANG = 'en'
 
-// Paginile site-ului: cheia = data-page din index.html.
-// `type` = tipul schema.org al paginii, `crumb` = numele din breadcrumb.
+// Paginile site-ului: cheia = data-page din index.html. Adresele sunt în src/i18n.js (PATHS).
+// `type` = tipul schema.org al paginii, `crumb` = numele din breadcrumb, `h1` = titlul static.
 export const SEO_PAGES = {
-  acasa: { path: '/', type: 'WebPage', crumb: 'Acasă', priority: '1.0', h1: 'webshft: site-uri de prezentare, magazine online, aplicații web și CRM' },
-  servicii: { path: '/servicii/', type: 'WebPage', crumb: 'Servicii', priority: '0.9', h1: 'Servicii webshft' },
-  proiecte: { path: '/proiecte/', type: 'CollectionPage', crumb: 'Proiecte', priority: '0.8', h1: 'Proiecte realizate de webshft' },
-  crm: { path: '/crm/', type: 'WebPage', crumb: 'CRM', priority: '0.8', h1: 'CRM la comandă' },
-  proces: { path: '/proces/', type: 'WebPage', crumb: 'Proces', priority: '0.6', h1: 'Cum lucrăm' },
-  preturi: { path: '/preturi/', type: 'WebPage', crumb: 'Prețuri', priority: '0.9', h1: 'Prețuri și pachete' },
-  contact: { path: '/contact/', type: 'ContactPage', crumb: 'Contact', priority: '0.8', h1: 'Contact' },
-  oferta: { path: '/oferta/', type: 'WebPage', crumb: 'Calculează prețul', priority: '0.8', h1: 'Calculează prețul site-ului' },
-  despre: { path: '/despre/', type: 'AboutPage', crumb: 'Despre noi', priority: '0.7', h1: 'Despre webshft' },
-  termeni: { path: '/termeni/', type: 'WebPage', crumb: 'Termeni și condiții', priority: '0.3', h1: 'Termeni și condiții' },
+  acasa: { type: 'WebPage', priority: '1.0', ro: { crumb: 'Acasă', h1: 'webshft: site-uri de prezentare, magazine online, aplicații web și CRM' }, en: { crumb: 'Home', h1: 'webshft: business websites, online stores, web apps and CRM' } },
+  servicii: { type: 'WebPage', priority: '0.9', ro: { crumb: 'Servicii', h1: 'Servicii webshft' }, en: { crumb: 'Services', h1: 'webshft services' } },
+  proiecte: { type: 'CollectionPage', priority: '0.8', ro: { crumb: 'Proiecte', h1: 'Proiecte realizate de webshft' }, en: { crumb: 'Work', h1: 'Projects built by webshft' } },
+  crm: { type: 'WebPage', priority: '0.8', ro: { crumb: 'CRM', h1: 'CRM la comandă' }, en: { crumb: 'CRM', h1: 'Custom CRM' } },
+  proces: { type: 'WebPage', priority: '0.6', ro: { crumb: 'Proces', h1: 'Cum lucrăm' }, en: { crumb: 'Process', h1: 'How we work' } },
+  preturi: { type: 'WebPage', priority: '0.9', ro: { crumb: 'Prețuri', h1: 'Prețuri și pachete' }, en: { crumb: 'Pricing', h1: 'Pricing and packages' } },
+  contact: { type: 'ContactPage', priority: '0.8', ro: { crumb: 'Contact', h1: 'Contact' }, en: { crumb: 'Contact', h1: 'Contact' } },
+  oferta: { type: 'WebPage', priority: '0.8', ro: { crumb: 'Calculează prețul', h1: 'Calculează prețul site-ului' }, en: { crumb: 'Get a price', h1: 'Calculate the price of your website' } },
+  despre: { type: 'AboutPage', priority: '0.7', ro: { crumb: 'Despre noi', h1: 'Despre webshft' }, en: { crumb: 'About us', h1: 'About webshft' } },
+  termeni: { type: 'WebPage', priority: '0.3', ro: { crumb: 'Termeni și condiții', h1: 'Termeni și condiții' }, en: { crumb: 'Terms and conditions', h1: 'Terms and conditions' } },
 }
 
-// '1.200' -> 1200
-const eur = (s) => Number(String(s).replace(/\./g, ''))
+const L = {
+  ro: { locale: 'ro_RO', orgDesc: 'Studio de web development: site-uri de prezentare, magazine online, aplicații web și CRM la comandă.', catalog: 'Servicii webshft', plans: 'Pachete webshft', plan: (n) => `Pachetul ${n}`, pages: 'Pagini',
+    items: { landing: 'Landing page', prezentare: 'Site de prezentare', magazin: 'Magazin online', crm: 'CRM la comandă', aplicatie: 'Aplicație web + CRM' } },
+  en: { locale: 'en_US', orgDesc: 'Web development studio: business websites, online stores, web apps and custom CRMs.', catalog: 'webshft services', plans: 'webshft packages', plan: (n) => `${n} package`, pages: 'Pages',
+    items: { landing: 'Landing page', prezentare: 'Business website', magazin: 'Online store', crm: 'Custom CRM', aplicatie: 'Web app + CRM' } },
+}
+
+// '1.200' sau '1,200' -> 1200
+const eur = (s) => Number(String(s).replace(/[.,]/g, ''))
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
 const real = (u) => u && u.startsWith('http')
+const abs = (key, lang) => SITE + PATHS[key][lang]
 
 // Profiluri externe (Instagram, LinkedIn etc.) pentru sameAs: doar cele confirmate, din CONTACT.sameAs
 const sameAs = (CONTACT.sameAs ?? []).filter(real)
 
 const priceFrom = (price) => ({ '@type': 'PriceSpecification', price: eur(price), priceCurrency: 'EUR', valueAddedTaxIncluded: false })
 
-// Ce oferim, cu prețul de pornire („de la”) din PRICES
-const CATALOG = [
-  { name: 'Landing page', price: PRICES.landing },
-  { name: 'Site de prezentare', price: PRICES.prezentare },
-  { name: 'Magazin online', price: PRICES.magazin },
-  { name: 'CRM la comandă', price: PRICES.crm },
-  { name: 'Aplicație web + CRM', price: PRICES.aplicatie },
-]
-
-function organization() {
+function organization(lang, c) {
+  const l = L[lang]
   return {
     // Organization pentru cititorii care caută tipul general, ProfessionalService pentru detalii
     '@type': ['Organization', 'ProfessionalService'],
@@ -53,7 +58,7 @@ function organization() {
     url: `${SITE}/`,
     logo: `${SITE}/favicon.svg`,
     image: `${SITE}/favicon.svg`,
-    description: 'Studio de web development: site-uri de prezentare, magazine online, aplicații web și CRM la comandă.',
+    description: l.orgDesc,
     email: CONTACT.email,
     ...(CONTACT.phoneHref ? { telephone: CONTACT.phoneHref } : {}),
     contactPoint: {
@@ -61,21 +66,21 @@ function organization() {
       contactType: 'customer service',
       email: CONTACT.email,
       ...(CONTACT.phoneHref ? { telephone: CONTACT.phoneHref } : {}),
-      url: `${SITE}/contact/`,
+      url: abs('contact', lang),
       availableLanguage: ['ro', 'en'],
     },
-    priceRange: `€${PRICES.landing}+`,
+    priceRange: `€${PRICE_VALUES.landing}+`,
     currenciesAccepted: 'EUR',
-    knowsAbout: SERVICES.map((s) => s.title),
+    knowsAbout: c.SERVICES.map((s) => s.title),
     ...(sameAs.length ? { sameAs } : {}),
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
-      name: 'Servicii webshft',
-      itemListElement: CATALOG.map((c) => ({
+      name: l.catalog,
+      itemListElement: Object.entries(l.items).map(([id, name]) => ({
         '@type': 'Offer',
-        itemOffered: { '@type': 'Service', name: c.name, provider: { '@id': ORG } },
-        priceSpecification: { ...priceFrom(c.price), minPrice: eur(c.price) },
-        url: `${SITE}/oferta/`,
+        itemOffered: { '@type': 'Service', name, provider: { '@id': ORG } },
+        priceSpecification: { ...priceFrom(PRICE_VALUES[id]), minPrice: PRICE_VALUES[id] },
+        url: abs('oferta', lang),
       })),
     },
   }
@@ -86,24 +91,26 @@ const website = () => ({
   '@id': WEBSITE,
   url: `${SITE}/`,
   name: NAME,
-  inLanguage: 'ro',
+  inLanguage: ['ro', 'en'],
   publisher: { '@id': ORG },
 })
 
-function graph(key, title, description) {
+function graph(key, lang, title, description) {
   const p = SEO_PAGES[key]
-  const url = SITE + p.path
+  const c = content(lang)
+  const l = L[lang]
+  const url = abs(key, lang)
   const page = {
     '@type': p.type,
     '@id': `${url}#webpage`,
     url,
     name: title,
     description,
-    inLanguage: 'ro',
+    inLanguage: lang,
     isPartOf: { '@id': WEBSITE },
     about: { '@id': ORG },
   }
-  const nodes = [organization(), website(), page]
+  const nodes = [organization(lang, c), website(), page]
 
   if (key !== 'acasa') {
     page.breadcrumb = { '@id': `${url}#breadcrumb` }
@@ -111,8 +118,8 @@ function graph(key, title, description) {
       '@type': 'BreadcrumbList',
       '@id': `${url}#breadcrumb`,
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Acasă', item: `${SITE}/` },
-        { '@type': 'ListItem', position: 2, name: p.crumb, item: url },
+        { '@type': 'ListItem', position: 1, name: SEO_PAGES.acasa[lang].crumb, item: abs('acasa', lang) },
+        { '@type': 'ListItem', position: 2, name: p[lang].crumb, item: url },
       ],
     })
   }
@@ -120,7 +127,7 @@ function graph(key, title, description) {
   if (key === 'servicii') {
     page.mainEntity = {
       '@type': 'ItemList',
-      itemListElement: SERVICES.map((s, i) => ({
+      itemListElement: c.SERVICES.map((s, i) => ({
         '@type': 'ListItem', position: i + 1,
         item: { '@type': 'Service', name: s.title, description: s.desc, provider: { '@id': ORG } },
       })),
@@ -130,7 +137,7 @@ function graph(key, title, description) {
   if (key === 'proiecte') {
     page.mainEntity = {
       '@type': 'ItemList',
-      itemListElement: PROJECTS.map((pr, i) => ({
+      itemListElement: c.PROJECTS.map((pr, i) => ({
         '@type': 'ListItem', position: i + 1,
         item: { '@type': 'CreativeWork', name: pr.title, description: pr.desc, url: pr.url, image: SITE + pr.image, genre: pr.type, creator: { '@id': ORG } },
       })),
@@ -140,24 +147,24 @@ function graph(key, title, description) {
   if (key === 'preturi') {
     page.mainEntity = {
       '@type': 'OfferCatalog',
-      name: 'Pachete webshft',
-      itemListElement: PLANS.map((pl) => ({
+      name: l.plans,
+      itemListElement: c.PLANS.map((pl) => ({
         '@type': 'Offer',
-        name: `Pachetul ${pl.name}`,
+        name: l.plan(pl.name),
         description: `${pl.for}: ${pl.features.join(', ')}.`,
         priceSpecification: { ...priceFrom(pl.price), minPrice: eur(pl.price) },
         seller: { '@id': ORG },
-        url: `${SITE}/oferta/?pachet=${pl.name.toLowerCase()}`,
+        url: `${abs('oferta', lang)}?pachet=${pl.name.toLowerCase()}`,
       })),
     }
   }
 
-  // Întrebările frecvente apar pe mai multe pagini; FAQPage îl marcăm o singură dată, pe /proces/
+  // Întrebările frecvente apar pe mai multe pagini; FAQPage îl marcăm o singură dată, pe pagina Proces
   if (key === 'proces') {
     nodes.push({
       '@type': 'FAQPage',
       '@id': `${url}#faq`,
-      mainEntity: FAQ.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+      mainEntity: c.FAQ.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
     })
   }
 
@@ -167,11 +174,13 @@ function graph(key, title, description) {
 // Conținut static în #root: titlul paginii (h1), descrierea și linkurile principale.
 // React îl înlocuiește la pornire; roboții care nu rulează JavaScript îl văd.
 const REL = { despre: 'about', termeni: 'terms-of-service', contact: 'contact' }
-function staticContent(key, description) {
+function staticContent(key, lang, description) {
   const links = Object.entries(SEO_PAGES)
-    .map(([k, p]) => `<li><a href="${p.path}"${REL[k] ? ` rel="${REL[k]}"` : ''}>${esc(p.crumb)}</a></li>`).join('')
-  return `<div class="sr-only"><h1>${esc(SEO_PAGES[key].h1)}</h1><p>${description}</p>`
-    + `<nav aria-label="Pagini"><ul>${links}<li><a href="mailto:${esc(CONTACT.email)}">${esc(CONTACT.email)}</a></li></ul></nav></div>`
+    .map(([k, p]) => `<li><a href="${PATHS[k][lang]}"${REL[k] ? ` rel="${REL[k]}"` : ''}>${esc(p[lang].crumb)}</a></li>`).join('')
+  const other = LANGS.find((x) => x !== lang)
+  return `<div class="sr-only"><h1>${esc(SEO_PAGES[key][lang].h1)}</h1><p>${description}</p>`
+    + `<nav aria-label="${L[lang].pages}"><ul>${links}<li><a href="mailto:${esc(CONTACT.email)}">${esc(CONTACT.email)}</a></li>`
+    + `<li><a href="${PATHS[key][other]}" hreflang="${other}" lang="${other}">${other === 'en' ? 'English' : 'Română'}</a></li></ul></nav></div>`
 }
 
 export function seo() {
@@ -181,41 +190,57 @@ export function seo() {
       const key = html.match(/data-page="([^"]+)"/)?.[1]
       const p = SEO_PAGES[key]
       if (!p) return html
+      const lang = html.match(/<html lang="([a-z]+)"/)?.[1] === 'en' ? 'en' : 'ro'
+      const other = LANGS.find((x) => x !== lang)
       const title = html.match(/<title>([^<]*)<\/title>/)?.[1] ?? NAME
       const description = html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? ''
-      const url = SITE + p.path
+      const url = abs(key, lang)
       const head = [
         `<link rel="canonical" href="${url}" />`,
+        ...LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${abs(key, l)}" />`),
+        `<link rel="alternate" hreflang="x-default" href="${abs(key, DEFAULT_LANG)}" />`,
+        // înainte de orice altceva vizibil: alege limba după locație (folosește linkurile hreflang de mai sus)
+        `<script>${LANG_REDIRECT_SCRIPT.replace(/\n/g, '')}</script>`,
         `<link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt" />`,
         `<link rel="sitemap" type="application/xml" href="/sitemap.xml" />`,
-        `<link rel="alternate" type="text/markdown" href="${p.path}index.md" />`,
-        `<link rel="about" href="/despre/" />`,
-        `<link rel="terms-of-service" href="/termeni/" />`,
+        `<link rel="alternate" type="text/markdown" href="${PATHS[key][lang]}index.md" />`,
+        `<link rel="about" href="${PATHS.despre[lang]}" />`,
+        `<link rel="terms-of-service" href="${PATHS.termeni[lang]}" />`,
         `<meta property="og:type" content="website" />`,
         `<meta property="og:site_name" content="${NAME}" />`,
-        `<meta property="og:locale" content="ro_RO" />`,
+        `<meta property="og:locale" content="${L[lang].locale}" />`,
+        `<meta property="og:locale:alternate" content="${L[other].locale}" />`,
         `<meta property="og:title" content="${title}" />`,
         `<meta property="og:description" content="${description}" />`,
         `<meta property="og:url" content="${url}" />`,
-        `<script type="application/ld+json">${JSON.stringify(graph(key, title, description)).replace(/</g, '\\u003c')}</script>`,
+        `<script type="application/ld+json">${JSON.stringify(graph(key, lang, title, description)).replace(/</g, '\\u003c')}</script>`,
       ].join('\n    ')
       return html
         .replace(/\s*<\/head>/, `\n    ${head}\n  </head>`)
-        .replace(/(<div id="root"[^>]*>)(<\/div>)/, `$1${staticContent(key, description)}$2`)
+        .replace(/(<div id="root"[^>]*>)(<\/div>)/, `$1${staticContent(key, lang, description)}$2`)
     },
     generateBundle() {
       const today = new Date().toISOString().slice(0, 10)
-      const urls = Object.values(SEO_PAGES)
-        .map((p) => `  <url>\n    <loc>${SITE}${p.path}</loc>\n    <lastmod>${today}</lastmod>\n    <priority>${p.priority}</priority>\n  </url>`)
-        .join('\n')
-      for (const [key, p] of Object.entries(SEO_PAGES)) {
-        this.emitFile({ type: 'asset', fileName: `${p.path.slice(1)}index.md`, source: pageMarkdown(key, SITE) })
+      const urls = Object.entries(SEO_PAGES).flatMap(([key, p]) => LANGS.map((lang) => [
+        '  <url>',
+        `    <loc>${abs(key, lang)}</loc>`,
+        ...LANGS.map((l) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${abs(key, l)}" />`),
+        `    <xhtml:link rel="alternate" hreflang="x-default" href="${abs(key, DEFAULT_LANG)}" />`,
+        `    <lastmod>${today}</lastmod>`,
+        `    <priority>${p.priority}</priority>`,
+        '  </url>',
+      ].join('\n')))
+      for (const key of Object.keys(SEO_PAGES)) {
+        for (const lang of LANGS) {
+          this.emitFile({ type: 'asset', fileName: `${PATHS[key][lang].slice(1)}index.md`, source: pageMarkdown(key, SITE, lang) })
+        }
       }
       this.emitFile({
         type: 'asset',
         fileName: 'sitemap.xml',
-        source: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`,
+        source: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join('\n')}\n</urlset>\n`,
       })
     },
   }
 }
+

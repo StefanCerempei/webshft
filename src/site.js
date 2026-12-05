@@ -1,0 +1,32 @@
+// Date comune ambelor limbi. Textele sunt în src/content/ro.js și src/content/en.js.
+export const CONTACT = {
+  email: 'cerempei.pfa@gmail.com',
+  phone: '+40 775 167 663',
+  phoneHref: '+40775167663',
+  instagram: 'https://instagram.com/webshft',
+  linkedin: '#',
+  // Profilurile oficiale (Instagram, LinkedIn, Facebook, Google Business, Clutch...). Apar în datele
+  // structurate (sameAs), ca agenții AI și Google să lege site-ul de ele. Pune aici doar linkuri reale.
+  sameAs: [],
+}
+
+// Prețuri de pornire pe tip de proiect („de la”, în euro, fără TVA). Le schimbi aici și se schimbă
+// peste tot, în ambele limbi: calculator, secțiunea CRM, pagina Prețuri, SEO.
+export const PRICE_VALUES = {
+  landing: 300,
+  prezentare: 490,
+  business: 1290, // pachetul Business
+  magazin: 1200,
+  crm: 800,
+  aplicatie: 1800,
+}
+
+// Mentenanța lunară, „de la”
+export const MAINTENANCE_VALUE = 39
+
+// 1200 -> '1.200' (ro) sau '1,200' (en)
+export const formatNumber = (n, lang) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, lang === 'en' ? ',' : '.')
+
+export function prices(lang) {
+  return Object.fromEntries(Object.entries(PRICE_VALUES).map(([k, v]) => [k, formatNumber(v, lang)]))
+}

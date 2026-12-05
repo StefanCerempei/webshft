@@ -1,6 +1,6 @@
 # webshft
 
-> webshft este un studio de web development care face site-uri de prezentare, magazine online, aplicații web și CRM-uri la comandă, pentru clienți din România, Moldova, Franța și SUA. Site-ul este în limba română; prețurile sunt în euro, fără TVA.
+> webshft este un studio de web development care face site-uri de prezentare, magazine online, aplicații web și CRM-uri la comandă, pentru clienți din România, Moldova, Franța și SUA. Site-ul este în română (la /) și în engleză (la /en/); vizitatorii din România și Moldova văd implicit româna, ceilalți engleza. Prețurile sunt în euro, fără TVA.
 
 - Contact: cerempei.pfa@gmail.com (răspuns în maximum 24 de ore, cu propunere și estimare gratuită)
 - Prețuri de pornire: landing page de la €300, site de prezentare de la €490, magazin online de la €1.200, CRM de la €800, aplicație web + CRM de la €1.800. Mentenanță de la €39/lună.
@@ -18,6 +18,10 @@
 - [Calculează prețul](https://webb2go.com/oferta/): calculator de preț pe tip de proiect; linkuri cu preselecție, de exemplu /oferta/?tip=magazin (landing, prezentare, magazin, crm, aplicatie)
 - [Contact](https://webb2go.com/contact/): formular de contact și email
 - [Despre noi](https://webb2go.com/despre/): cine suntem și cum lucrăm
+
+## English
+
+- [Home](https://webb2go.com/en/), [Services](https://webb2go.com/en/services/), [Projects](https://webb2go.com/en/projects/), [CRM](https://webb2go.com/en/crm/), [Process](https://webb2go.com/en/process/), [Pricing](https://webb2go.com/en/pricing/), [Get a price](https://webb2go.com/en/quote/), [Contact](https://webb2go.com/en/contact/), [About](https://webb2go.com/en/about/), [Terms](https://webb2go.com/en/terms/)
 
 ## Pentru agenți
 

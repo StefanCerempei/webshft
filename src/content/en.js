@@ -1,0 +1,194 @@
+// All site copy in English. Same structure as ro.js: when you change something there, change it here too.
+// P = formatted prices ('1,200'), M = maintenance "from" price, href('oferta') = the page's English URL.
+export default function en({ P, M, CONTACT, href }) {
+  const NAV = [
+    { href: href('servicii'), label: 'Services' },
+    { href: href('proiecte'), label: 'Work' },
+    { href: href('crm'), label: 'CRM' },
+    { href: href('proces'), label: 'Process' },
+    { href: href('preturi'), label: 'Pricing' },
+    { href: href('contact'), label: 'Contact' },
+  ]
+
+  const SERVICES = [
+    { title: 'Business websites', desc: 'Fast, polished and easy to manage. They explain clearly what you do and turn visitors into customers.', tags: ['Custom design', 'CMS', 'Multilingual'], color: '#c6ff3d' },
+    { title: 'Online stores', desc: 'High-performing e-commerce with online payments, shipping and invoicing. Ready to sell from day one.', tags: ['WooCommerce', 'Shopify', 'Headless'], color: '#7b5cff' },
+    { title: 'Web apps & CRM', desc: 'Custom platforms, CRMs and dashboards that manage your customers and orders and save you hours every week.', tags: ['Custom CRM', 'React', 'Node.js'], color: '#ff5c39' },
+    { title: 'Landing pages', desc: 'Campaign pages built for conversion, so every dollar of ad spend counts.', tags: ['CRO', 'A/B testing', 'Analytics'], color: '#3dd9ff' },
+    { title: 'SEO & performance', desc: 'Technical audits, speed and Core Web Vitals, so you show up where your customers are searching.', tags: ['Core Web Vitals', 'Schema', 'Audit'], color: '#ffd23d' },
+    { title: 'Maintenance & hosting', desc: 'Updates, backups, security and fast support. You run the business, we run the website.', tags: ['Daily backups', 'SSL', 'Support'], color: '#ff3d9a' },
+  ]
+
+  const PROJECTS = [
+    { title: 'RELOQ', desc: 'Moving booking platform with a route on the map and an instant price, plus its own CRM for managing orders and customers.', url: 'https://app.reloqmove.com/', image: '/proiecte/reloq.webp', type: 'Web app + CRM', place: 'USA' },
+    { title: 'Boston Movers', desc: 'Local moving website built as a genuinely useful resource: permit guides, neighborhood tips and quote requests.', url: 'https://callbostonmovers.com/', image: '/proiecte/boston-movers.webp', type: 'Website + SEO', place: 'USA' },
+    { title: 'AME Renovation', desc: 'Website for turnkey interior renovations, in 4 languages (FR / EN / RO / RU), with a budget simulator.', url: 'https://ame-renovation.com/en', image: '/proiecte/ame-renovation.webp', type: 'Multilingual website', place: 'France' },
+    { title: 'Acupuncturist', desc: 'Website for an acupuncture practice: services, media features, patient reviews and online booking.', url: 'https://acupuncturist.md/', image: '/proiecte/acupuncturist.webp', type: 'Clinic + booking', place: 'Moldova' },
+    { title: 'Top Climat', desc: 'Air conditioner store with product filters, installation and service, plus a CRM for managing orders and customers.', url: 'https://topclimat.md/', image: '/proiecte/topclimat.webp', type: 'Online store + CRM', place: 'Moldova' },
+  ]
+
+  const CRM = {
+    showcase: {
+      name: 'RELOQ Dispatch',
+      url: 'https://app.reloqmove.com/',
+      shots: [
+        { label: 'Revenue', src: '/crm/venituri.webp', alt: 'RELOQ CRM: revenue report by day, by vehicle and by driver' },
+        { label: 'New order', src: '/crm/comanda-noua.webp', alt: 'RELOQ CRM: new order form taken over the phone' },
+      ],
+    },
+    features: [
+      { title: 'Customers and orders in one place', desc: 'The full history of every customer, orders, statuses and notes, with no scattered spreadsheets.' },
+      { title: 'Built around your process', desc: 'The stages, fields and roles come from your business, not from a generic program.' },
+      { title: 'Connected to your website', desc: 'Requests and orders from your website go straight into the CRM, with no copy-pasting.' },
+      { title: 'Team and permissions', desc: 'Everyone sees what they need: sales, operations or admin.' },
+      { title: 'Clear reports', desc: 'See orders, payments and today’s to-dos at a glance.' },
+      { title: 'Yours, with no per-user fees', desc: 'You own the code and the data. Add people to the team with no monthly cost per account.' },
+    ],
+    clients: [
+      { name: 'RELOQ', url: 'https://app.reloqmove.com/' },
+      { name: 'Top Climat', url: 'https://topclimat.md/' },
+    ],
+  }
+
+  const PROCESS = [
+    { title: 'Discovery', desc: 'We talk through your goals, audience and competition. You get a clear proposal with a timeline and a budget.' },
+    { title: 'Design', desc: 'We create the structure and visual identity, and iterate together until it looks exactly right.' },
+    { title: 'Development', desc: 'Clean, fast and secure code. You follow the progress live on a staging link, every step of the way.' },
+    { title: 'Launch & growth', desc: 'We put the site live, set up analytics and stay with you to keep improving it.' },
+  ]
+
+  const PLANS = [
+    { name: 'Start', for: 'Freelancers and small businesses', price: P.prezentare, features: ['One-page or up to 4 pages', 'Custom responsive design', 'Contact form', 'Basic SEO & Analytics', 'Delivered in ~2 weeks'] },
+    { name: 'Business', for: 'Companies ready to grow', price: P.business, hot: true, features: ['Up to 10 pages + blog', 'Easy-to-use CMS', 'Multilingual (RO / EN)', 'Technical SEO & speed optimization', '3 months of maintenance included'] },
+    { name: 'Pro', for: 'E-commerce and custom apps', price: P.magazin, features: ['Online store or web app', 'Payments, shipping, invoicing', 'API integrations & automations', 'CRM / admin dashboard', 'Priority support'] },
+  ]
+
+  const FAQ = [
+    { q: 'How long does a website take?', a: 'A business website usually takes 2–4 weeks, and an online store or app 4 to 10 weeks, depending on complexity and on how quickly we get the content.' },
+    { q: 'Can I edit the content myself?', a: 'Yes. We deliver a simple admin panel and a short walkthrough, so you can update text, images and products without any technical knowledge.' },
+    { q: 'Do you handle the domain and hosting too?', a: 'Yes: domain, hosting, professional email and SSL. If you already have these, we work with what you have.' },
+    { q: 'How does payment work?', a: 'Usually 50% upfront and 50% at launch. For larger projects we can split the payment into milestones.' },
+    { q: 'Is the calculator price final?', a: 'It is the starting price of the package that fits what you chose. After a short call we send you the final quote, with a clear timeline and budget, free and with no obligation.' },
+    { q: 'What happens after launch?', a: 'We stay with you: monitoring, updates, backups and ongoing improvements, through our maintenance plans.' },
+  ]
+
+  const MARQUEE = ['Business websites', 'Online stores', 'Web apps', 'CRM', 'Landing pages', 'Technical SEO', 'UI / UX', 'Maintenance']
+
+  const OFFER = {
+    types: [
+      { id: 'landing', title: 'Landing page', desc: 'A single page for a campaign or a service, built to bring in leads.', price: P.landing },
+      { id: 'prezentare', title: 'Business website', desc: 'A complete website for your company: services, projects, contact. Fast and ready for Google.', price: P.prezentare, upgrade: 'Business' },
+      { id: 'magazin', title: 'Online store', desc: 'Catalog, cart, card payments, shipping and invoicing.', price: P.magazin },
+      { id: 'crm', title: 'CRM', desc: 'A custom CRM for customers, orders and your team. It can connect to the website you already have.', price: P.crm, example: 'Top Climat' },
+      { id: 'aplicatie', title: 'Web app + CRM', desc: 'A complete platform: a website or app for your customers, plus a CRM for your team.', price: P.aplicatie, example: 'RELOQ' },
+    ],
+    sizes: {
+      landing: { q: 'How many sections?', options: [{ label: 'Short page', hint: 'up to 5 sections' }, { label: 'Long page', hint: '6 sections or more' }] },
+      prezentare: { q: 'How many pages?', options: [{ label: 'Up to 4 pages', hint: 'one-page or small site' }, { label: '5–10 pages', hint: 'company with several services', up: true }, { label: 'Over 10 pages', hint: 'large site, with a blog', up: true }] },
+      magazin: { q: 'How many products?', options: [{ label: 'Under 50', hint: 'small catalog' }, { label: '50–500', hint: 'medium catalog' }, { label: 'Over 500', hint: 'import from file / ERP' }] },
+      crm: { q: 'How many people will use it?', options: [{ label: 'Just me', hint: '1–2 users' }, { label: 'A small team', hint: '3–10 users' }, { label: 'A large team', hint: 'over 10, with roles' }] },
+      aplicatie: { q: 'How many people will use it?', options: [{ label: 'Just me', hint: '1–2 users' }, { label: 'A small team', hint: '3–10 users' }, { label: 'A large team', hint: 'over 10, with roles' }] },
+    },
+    extras: {
+      landing: [{ label: 'Quote request form' }, { label: 'WhatsApp / quick call button' }, { label: 'Google Ads / Meta Pixel integration' }, { label: 'A/B test variant' }, { label: 'Extra language' }],
+      prezentare: [{ label: 'Extra language', up: true }, { label: 'Blog / articles', up: true }, { label: 'Admin panel (CMS)', up: true }, { label: 'Online booking' }, { label: 'Quote request form' }, { label: 'WhatsApp / quick call button' }, { label: 'Google Business profile' }, { label: 'Animations & premium design' }],
+      magazin: [{ label: 'Card payments' }, { label: 'Shipping integration' }, { label: 'Automatic invoicing' }, { label: 'Extra language / currency' }, { label: 'Advanced product filters' }, { label: 'CRM for orders and customers' }, { label: 'Product import from file / ERP' }],
+      crm: [{ label: 'Customers and orders' }, { label: 'Booking / calendar' }, { label: 'Roles and permissions' }, { label: 'Reports and payments' }, { label: 'Connected to your existing site' }, { label: 'Email / SMS notifications' }, { label: 'Import from Excel' }],
+      aplicatie: [{ label: 'Customers and orders' }, { label: 'Booking / calendar' }, { label: 'Roles and permissions' }, { label: 'Reports and payments' }, { label: 'Connected to the site (requests come in directly)' }, { label: 'Email / SMS notifications' }, { label: 'Map and routes' }, { label: 'Mobile app (PWA)' }],
+    },
+    content: ['I have a logo and visual identity', 'I have the copy ready', 'I have photos of products / the team'],
+    maintenance: [
+      { label: 'None', hint: 'Just the launch; you already have hosting or pay for it separately.' },
+      { label: 'With maintenance', hint: 'Hosting, backups, updates and small monthly changes.', monthly: true },
+    ],
+  }
+
+  const ABOUT = {
+    lead: 'webshft is a web development studio. We build business websites, online stores, web apps and custom CRMs that are fast and designed to bring in customers.',
+    paragraphs: [
+      'We write the code from scratch, with no templates, and build every project around how your business works: what you sell, how requests come in and who handles them.',
+      'We have delivered projects for clients in Moldova, France and the USA, from multilingual business websites to booking platforms with their own CRM.',
+      'We answer every request within 24 hours, with a proposal and a free estimate.',
+    ],
+  }
+
+  const TERMS = {
+    updated: 'December 1, 2026',
+    sections: [
+      { title: 'About this website', text: ['webb2go.com presents the services of the webshft studio: business websites, online stores, web apps and custom CRMs. By using the website, you agree to the terms below.'] },
+      { title: 'Prices and quotes', list: [
+        'Prices shown are starting prices ("from"), in euros, excluding VAT.',
+        `The price calculator on ${href('oferta')} gives an indicative estimate, not a binding offer.`,
+        'The final price, delivery time and payment terms are set in the written quote you receive after a call, and for accepted projects, in the contract.',
+        `Monthly maintenance starts at €${M} and is optional.`,
+      ] },
+      { title: 'The data you send us', text: [
+        'The contact form does not store any data on the website: it opens your email app with the message filled in, and you decide whether to send it. We use the data in the messages we receive (name, email, project details) only to reply and prepare the quote.',
+        'The website loads fonts from Google Fonts, so your browser connects to Google’s servers when you open the page.',
+      ] },
+      { title: 'Portfolio projects', text: ['The projects shown were built by webshft for its clients. The names, logos and screenshots belong to those clients and are shown as examples of our work. Links lead to external websites whose content we are not responsible for.'] },
+      { title: 'Website content', text: ['The copy, design and code of this website belong to webshft. You may quote or share them with a link to the source, but you may not copy them in full to another website.'] },
+      { title: 'Contact', text: [`For any question about these terms, write to us at ${CONTACT.email} or use the ${href('contact')} page.`] },
+    ],
+  }
+
+  const T = {
+    lang: { name: 'English', switchTo: 'Schimbă în română', label: 'Language' },
+    nav: { offer: 'Get a price', talk: 'Let’s talk', open: 'Open menu', close: 'Close menu', menu: 'Menu', home: 'Home', offerHint: 'Ballpark price in 1 minute' },
+    hero: { pill: 'Available for new projects', t1: 'We make the ', t2: 'shift', t3: ' to a web that ', t4: 'sells.', lead: 'Business websites, online stores and web apps that are fast, memorable and built to turn visitors into customers.', offer: 'Get a price', work: 'See our work' },
+    stats: [['<1s', 'target load time'], ['95+', 'Lighthouse score'], ['100%', 'custom code, no templates'], ['24h', 'reply to every request']],
+    work: { label: 'Selected projects', title: ['Recent work'], open: 'Open', shot: 'Screenshot of', all: (n) => `All projects (${n})` },
+    crm: {
+      label: 'Custom CRM', title: ['A CRM built', 'around your business.'],
+      lead: 'You don’t bend to a generic program. We build the CRM around the way you work: customers, orders, team and reports, all in one place.',
+      separate: 'Standalone CRM', separateDesc: 'For the business you already run, connected to your website.',
+      combo: 'Website / web app + CRM', comboDesc: 'Everything from scratch: what customers see and what your team uses.',
+      shots: 'Screenshots', live: 'in daily use', seeMore: 'What a CRM can do for you', usedBy: 'Already in use at', want: 'I want a CRM',
+    },
+    services: { label: 'Services', title: ['Everything you need', 'to stand out.'], seeMore: 'More about our services and how we work' },
+    process: { label: 'Process', title: ['Simple.', 'Transparent.', 'No surprises.'], lead: 'You always know what stage we’re at, what comes next and what it costs.' },
+    pricing: {
+      label: 'Pricing', title: ['Clear packages,', 'for every stage.'], popular: 'Most popular', choose: 'Choose',
+      byType: 'Starting prices by project type', calcQ: 'Not sure which package fits?',
+      calcText: 'Pick what you need and see the price in under a minute.', calc: 'Get a price',
+      note: `Starting prices, excluding VAT. Monthly maintenance from €${M}/month.`,
+    },
+    from: 'from',
+    faq: { title: ['Frequently asked', 'questions.'] },
+    cta: { t1: 'Your project could be ', t2: 'next.', offer: 'Get a price', talk: 'Let’s talk' },
+    contact: {
+      title: ['Let’s build', 'something '], em: 'memorable.',
+      lead: 'Tell us briefly what you need. We’ll get back to you within 24 hours with a proposal and a free estimate.',
+      calc: 'Want a ballpark price first?', calcB: 'Calculate it here →',
+      types: ['Business website', 'Online store', 'Web app', 'CRM', 'Redesign', 'SEO / Maintenance'],
+      budgets: ['< €500', '€500–1,500', '€1,500–3,000', '€3,000+'],
+      need: 'What do you need?', budget: 'Estimated budget', name: 'Name', email: 'Email', about: 'About the project', send: 'Send message',
+      err: 'Please enter your name and a valid email.', thanks: 'Thank you! Your email app is opening.',
+      subject: (name) => `New project – ${name}`,
+      body: { name: 'Name', email: 'Email', services: 'Services', budget: 'Budget' },
+      tool: 'Send a quote request to webshft. Opens the user’s email app with the message filled in; the user decides whether to send it.',
+      toolName: 'Name of the person requesting the quote', toolEmail: 'Email address webshft should reply to', toolMsg: 'Project description: type of website or app, features, timeline, budget',
+    },
+    footer: { nav: 'Navigation', contact: 'Contact', social: 'Social', offer: 'Get a price', about: 'About us', terms: 'Terms and conditions', top: '↑ Back to top' },
+    about: { label: 'About us', title: 'About webshft' },
+    terms: { label: 'Legal', title: 'Terms and conditions', updated: 'Last updated' },
+    offer: {
+      label: 'Project configurator', t1: 'How much does ', t2: 'your project cost?',
+      lead: 'Pick what you need and instantly see the right package and its starting price. Send us your setup and we’ll reply within 24 hours with the final quote, free and with no obligation.',
+      how: ['Pick the type and features', 'See the package and price', 'Get the quote within 24h'],
+      aria: 'Configurator', s1: 'What are we building?', ex: 'E.g.:', s3: 'Extra features', s3hint: 'pick any', s4: 'What do you already have?', s4hint: 'optional', s5: 'Maintenance after launch',
+      perMonth: '/month', package: 'package', yours: 'Your estimate', once: 'one-time payment, excl. VAT', plusMaint: '+ maintenance from',
+      sum: { project: 'Project', extras: 'Extra features', have: 'I already have', maint: 'Maintenance' },
+      note: 'This is the package’s starting price. We agree on the extra features and details together, and you get the final quote after a short call.',
+      empty: 'Pick a project type to see the right package and its starting price.',
+      name: 'Name', email: 'Email', phone: 'Phone (optional)', msg: 'Details (optional)', send: 'Send request', copy: 'Copy setup', ask: 'Get a quote',
+      errType: 'Please pick a project type first.', err: 'Please enter your name and a valid email.', thanks: 'Thank you! Your email app is opening.',
+      copied: 'Setup copied.', copyFail: 'Couldn’t copy. Please send the request by email.',
+      estimate: (name, price) => `Estimate: ${name}, from ${price}`,
+      subject: (type, name) => `Quote request – ${type} – ${name}`,
+      body: { name: 'Name', email: 'Email', phone: 'Phone' },
+    },
+  }
+
+  return { NAV, SERVICES, PROJECTS, CRM, PROCESS, PLANS, FAQ, MARQUEE, OFFER, ABOUT, TERMS, T }
+}

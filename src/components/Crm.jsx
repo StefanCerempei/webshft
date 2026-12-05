@@ -1,5 +1,7 @@
 import { useState } from 'react'
-import { CRM, PRICES } from '../data.js'
+import { CRM, PRICES, T, href } from '../data.js'
+
+const C = T.crm
 import { FadeUp, Label, SeeMore, SplitLines } from './Reveal.jsx'
 import { Arrow } from './Hero.jsx'
 
@@ -8,13 +10,13 @@ function CrmShowcase() {
   const [active, setActive] = useState(0)
   return (
     <FadeUp>
-      <div className="crm-tabs" role="tablist" aria-label={`Capturi ${name}`}>
+      <div className="crm-tabs" role="tablist" aria-label={`${C.shots} ${name}`}>
         {shots.map((s, i) => (
           <button key={s.src} type="button" role="tab" aria-selected={i === active} onClick={() => setActive(i)}>
             {s.label}
           </button>
         ))}
-        <span className="crm-live mono">{name}, în folosință</span>
+        <span className="crm-live mono">{name}, {C.live}</span>
       </div>
       <div className="crm-showcase">
         <div className="crm-bar" aria-hidden="true">
@@ -35,31 +37,30 @@ export default function Crm({ page = false }) {
     <section className={`crm wrap ${page ? 'page-top' : ''}`} id="crm">
       <div className="crm-head">
         <div>
-          <Label>CRM la comandă</Label>
-          <SplitLines lines={['Un CRM făcut pe', 'măsura afacerii tale.']} className="h2" as={page ? 'h1' : 'h2'} />
+          <Label>{C.label}</Label>
+          <SplitLines lines={C.title} className="h2" as={page ? 'h1' : 'h2'} />
         </div>
         <FadeUp as="p" className="crm-lead">
-          Nu te adaptezi tu la un program generic. Construim CRM-ul în jurul felului în care lucrezi:
-          clienți, comenzi, echipă și rapoarte, într-un singur loc.
+          {C.lead}
         </FadeUp>
       </div>
 
       <FadeUp className="crm-prices">
-        <a href="/oferta/?tip=crm">
-          <span className="mono">CRM separat</span>
-          <b>de la €{PRICES.crm}</b>
-          <small>Pentru afacerea pe care o ai deja, legat de site-ul tău.</small>
+        <a href={`${href('oferta')}?tip=crm`}>
+          <span className="mono">{C.separate}</span>
+          <b>{T.from} €{PRICES.crm}</b>
+          <small>{C.separateDesc}</small>
         </a>
-        <a href="/oferta/?tip=aplicatie" className="hot">
-          <span className="mono">Site / aplicație web + CRM</span>
-          <b>de la €{PRICES.aplicatie}</b>
-          <small>Totul de la zero: ce văd clienții și ce folosește echipa.</small>
+        <a href={`${href('oferta')}?tip=aplicatie`} className="hot">
+          <span className="mono">{C.combo}</span>
+          <b>{T.from} €{PRICES.aplicatie}</b>
+          <small>{C.comboDesc}</small>
         </a>
       </FadeUp>
 
       <CrmShowcase />
 
-      {!page && <SeeMore href="/crm/">Ce poate face un CRM pentru tine</SeeMore>}
+      {!page && <SeeMore href={href('crm')}>{C.seeMore}</SeeMore>}
 
       {page && <>
       <div className="crm-features">
@@ -74,14 +75,14 @@ export default function Crm({ page = false }) {
 
       <FadeUp className="crm-proof">
         <div>
-          <span className="mono muted">Deja în folosință la</span>
+          <span className="mono muted">{C.usedBy}</span>
           <div className="crm-clients">
             {CRM.clients.map((c) => (
               <a key={c.url} href={c.url} target="_blank" rel="noreferrer">{c.name} <Arrow /></a>
             ))}
           </div>
         </div>
-        <a href="/oferta/?tip=crm" className="btn btn-accent btn-lg">Vreau un CRM <Arrow /></a>
+        <a href={`${href('oferta')}?tip=crm`} className="btn btn-accent btn-lg">{C.want} <Arrow /></a>
       </FadeUp>
       </>}
     </section>

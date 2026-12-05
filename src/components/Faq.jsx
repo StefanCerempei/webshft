@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
-import { FAQ } from '../data.js'
+import { FAQ, T } from '../data.js'
 import { Label, SplitLines } from './Reveal.jsx'
 
 export default function Faq() {
@@ -9,7 +9,7 @@ export default function Faq() {
     <section className="faq wrap" id="faq">
       <div className="faq-head">
         <Label>FAQ</Label>
-        <SplitLines lines={['Întrebări', 'frecvente.']} className="h2" />
+        <SplitLines lines={T.faq.title} className="h2" />
       </div>
       <div className="faq-list">
         {FAQ.map((f, i) => (
