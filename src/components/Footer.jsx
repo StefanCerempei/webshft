@@ -1,4 +1,4 @@
-import { ABOUT_HREF, CONTACT, LEGAL, NAV, OFFER, OFFER_HREF, T, TERMS_HREF, href } from '../data.js'
+import { ABOUT_HREF, CONTACT, LEGAL, NAV, OFFER, OFFER_HREF, T, TERMS_HREF, WA_HREF, href } from '../data.js'
 import LangSwitch from './LangSwitch.jsx'
 import { Arrow } from './Hero.jsx'
 import { scrollTo } from '../utils.js'
@@ -29,6 +29,7 @@ export default function Footer({ page }) {
           <span className="mono muted">{F.contact}</span>
           <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
           <a href={`tel:${CONTACT.phoneHref}`}>{CONTACT.phone}</a>
+          <a href={WA_HREF} target="_blank" rel="noopener noreferrer">WhatsApp</a>
           <small className="muted">{F.reply}</small>
           <small className="muted">{F.where}</small>
           <span className="mono muted footer-sub">{F.social}</span>

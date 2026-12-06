@@ -3,6 +3,8 @@ export const CONTACT = {
   email: 'cerempei.pfa@gmail.com',
   phone: '+40 775 167 663',
   phoneHref: '+40775167663',
+  // WhatsApp: același număr, fără + și spații (folosit în linkul wa.me)
+  whatsapp: '40775167663',
   instagram: 'https://instagram.com/webshft',
   linkedin: '#',
   // Profilurile oficiale (Instagram, LinkedIn, Facebook, Google Business, Clutch...). Apar în datele

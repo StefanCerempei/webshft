@@ -175,6 +175,7 @@ export default function en({ P, M, CONTACT, href }) {
       tool: 'Send a quote request to webshft. Opens the user’s email app with the message filled in; the user decides whether to send it.',
       toolName: 'Name of the person requesting the quote', toolEmail: 'Email address webshft should reply to', toolMsg: 'Project description: type of website or app, features, timeline, budget',
     },
+    wa: { label: 'Message us on WhatsApp', short: 'WhatsApp', msg: 'Hi! I saw the webshft website and I’d like a website. ' },
     footer: { tagline: 'Web development studio. Business websites, online stores, web apps and custom CRMs, built from scratch.', services: 'Services', reply: 'Reply within 24 hours', where: 'Romania · working with clients worldwide', company: 'Company', cui: 'Tax ID', reg: 'Trade Reg. No.', rights: 'All rights reserved.', nav: 'Navigation', contact: 'Contact', social: 'Social', offer: 'Get a price', about: 'About us', terms: 'Terms and conditions', top: '↑ Back to top' },
     about: { label: 'About us', title: 'About webshft' },
     terms: { label: 'Legal', title: 'Terms and conditions', updated: 'Last updated' },

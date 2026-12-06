@@ -28,3 +28,5 @@ export const { NAV, SERVICES, PROJECTS, CRM, PROCESS, PLANS, FAQ, MARQUEE, OFFER
 export const OFFER_HREF = href('oferta')
 export const TERMS_HREF = href('termeni')
 export const ABOUT_HREF = href('despre')
+// WhatsApp cu mesaj precompletat, în limba paginii
+export const WA_HREF = `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(T.wa.msg)}`

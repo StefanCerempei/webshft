@@ -184,6 +184,7 @@ export default function ro({ P, M, CONTACT, href }) {
       tool: 'Trimite o cerere de ofertă către webshft. Deschide aplicația de email a utilizatorului cu mesajul completat, utilizatorul decide dacă îl trimite.',
       toolName: 'Numele persoanei care cere oferta', toolEmail: 'Adresa de email la care webshft răspunde', toolMsg: 'Descrierea proiectului: ce tip de site sau aplicație, funcții, termen, buget',
     },
+    wa: { label: 'Scrie-ne pe WhatsApp', short: 'WhatsApp', msg: 'Salut! Am văzut site-ul webshft și aș vrea un site. ' },
     footer: { tagline: 'Studio de web development. Site-uri de prezentare, magazine online, aplicații web și CRM-uri la comandă, construite de la zero.', services: 'Servicii', reply: 'Răspuns în maximum 24 de ore', where: 'România · lucrăm cu clienți din toată lumea', company: 'Firmă', cui: 'CUI', reg: 'Nr. Reg. Com.', rights: 'Toate drepturile rezervate.', nav: 'Navigare', contact: 'Contact', social: 'Social', offer: 'Calculează prețul', about: 'Despre noi', terms: 'Termeni și condiții', top: '↑ Înapoi sus' },
     about: { label: 'Despre noi', title: 'Despre webshft' },
     terms: { label: 'Legal', title: 'Termeni și condiții', updated: 'Ultima actualizare' },
