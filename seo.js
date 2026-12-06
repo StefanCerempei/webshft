@@ -325,10 +325,15 @@ export function seo() {
       const c = content(lang)
       // CSS-ul (~20 KB comprimat) pus direct în pagină: o cerere mai puțin înainte de prima afișare
       const css = Object.values(ctx?.bundle ?? {}).find((f) => f.type === 'asset' && /\.css$/.test(f.fileName))
-      if (css) html = html.replace(new RegExp(`<link rel="stylesheet"[^>]*href="/${css.fileName}"[^>]*>`), () => `<style>${String(css.source).replace(/<\/style/gi, '<\\/style')}</style>`)
+      // ...la finalul <head>, după meta tag-uri: unele unelte (SEO, rețele sociale) citesc doar începutul paginii
+      if (css) {
+        html = html.replace(new RegExp(`\\s*<link rel="stylesheet"[^>]*href="/${css.fileName}"[^>]*>`), '')
+          .replace(/<\/head>/, () => `  <style>${String(css.source).replace(/<\/style/gi, '<\\/style')}</style>\n  </head>`)
+      }
       return html
         .replace(/<meta charset="UTF-8" \/>/, (m) => [m, ...fonts].join('\n    '))
-        .replace(/\s*<\/head>/, `\n    ${head}\n  </head>`)
+        // canonical, hreflang, Open Graph și JSON-LD imediat după descriere, la începutul paginii
+        .replace(/(<meta name="description"[^>]*>)/, (m) => `${m}\n    ${head}`)
         // pe pagina principală, hero-ul e HTML static înaintea aplicației: titlul apare fără să aștepte JavaScript
         .replace(/(<div id="root"[^>]*>)(<\/div>)/, `${hero ? heroHtml(c.T.hero, c.href) + '\n    ' : ''}$1${staticContent(key, lang, description, !hero)}$2`)
     } },
