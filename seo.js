@@ -8,6 +8,10 @@ import { AREA_SERVED, CONTACT, LEGAL, PRICE_VALUES } from './src/site.js'
 import { LANG_REDIRECT_SCRIPT, LANGS, PATHS } from './src/i18n.js'
 import { pageMarkdown } from './markdown.js'
 import { heroHtml } from './src/hero-html.js'
+import { minifySync } from 'rolldown/utils'
+
+// scriptul de alegere a limbii, minificat o singură dată
+const LANG_SCRIPT = minifySync('lang.js', LANG_REDIRECT_SCRIPT, {}).code.trim()
 
 export const SITE = 'https://webshft.online'
 const NAME = 'webshft'
@@ -288,7 +292,7 @@ export function seo() {
         ...LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${abs(key, l)}" />`),
         `<link rel="alternate" hreflang="x-default" href="${abs(key, DEFAULT_LANG)}" />`,
         // înainte de orice altceva vizibil: alege limba după locație (folosește linkurile hreflang de mai sus)
-        `<script>${LANG_REDIRECT_SCRIPT.replace(/\n/g, '')}</script>`,
+        `<script>${LANG_SCRIPT}</script>`,
         `<link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt" />`,
         `<link rel="sitemap" type="application/xml" href="/sitemap.xml" />`,
         `<link rel="alternate" type="text/markdown" href="${PATHS[key][lang]}index.md" />`,
@@ -301,6 +305,17 @@ export function seo() {
         `<meta property="og:title" content="${title}" />`,
         `<meta property="og:description" content="${description}" />`,
         `<meta property="og:url" content="${url}" />`,
+        // imaginea de previzualizare (public/og-ro.jpg, public/og-en.jpg)
+        `<meta property="og:image" content="${SITE}/og-${lang}.jpg" />`,
+        `<meta property="og:image:secure_url" content="${SITE}/og-${lang}.jpg" />`,
+        `<meta property="og:image:type" content="image/jpeg" />`,
+        `<meta property="og:image:width" content="1200" />`,
+        `<meta property="og:image:height" content="630" />`,
+        `<meta property="og:image:alt" content="${esc(SEO_PAGES.acasa[lang].h1)}" />`,
+        `<meta name="twitter:card" content="summary_large_image" />`,
+        `<meta name="twitter:title" content="${title}" />`,
+        `<meta name="twitter:description" content="${description}" />`,
+        `<meta name="twitter:image" content="${SITE}/og-${lang}.jpg" />`,
         `<script type="application/ld+json">${JSON.stringify(graph(key, lang, title, description)).replace(/</g, '\\u003c')}</script>`,
       ].join('\n    ')
       // fonturile din primul ecran, preîncărcate (doar la build, când știm numele fișierelor)
