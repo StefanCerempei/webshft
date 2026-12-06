@@ -5,7 +5,7 @@ export const CONTACT = {
   phoneHref: '+40775167663',
   // WhatsApp: același număr, fără + și spații (folosit în linkul wa.me)
   whatsapp: '40775167663',
-  instagram: 'https://instagram.com/webshft',
+  instagram: 'https://www.instagram.com/web.shft/',
   linkedin: '#',
   // Profilurile oficiale (Instagram, LinkedIn, Facebook, Google Business, Clutch...). Apar în datele
   // structurate (sameAs), ca agenții AI și Google să lege site-ul de ele. Pune aici doar linkuri reale.
