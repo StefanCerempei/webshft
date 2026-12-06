@@ -14,6 +14,9 @@
   RewriteCond %{HTTP_HOST} ^webshft\.online$ [NC]
   RewriteRule ^(.*)$ https://webshft.online/$1 [R=301,L]
 
+  # Serverul MCP: POST /mcp (fără slash la final, fără redirect, ca cererea POST să nu se piardă)
+  RewriteRule ^mcp/?$ /mcp/index.php [L]
+
   RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
   RewriteRule ^$ /index.md [L]
   RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
@@ -63,3 +66,16 @@ AddCharset utf-8 .xml .html
     Header set Cache-Control "public, max-age=0, must-revalidate"
   </FilesMatch>
 </IfModule>
+
+# Cardul serverului MCP (/.well-known/mcp/server-card.json): JSON, citibil de oriunde
+<IfModule mod_headers.c>
+  <FilesMatch "^server-cards?\.json$">
+    Header set Access-Control-Allow-Origin "*"
+    Header set Cache-Control "public, max-age=3600"
+  </FilesMatch>
+  # data.json e doar pentru index.php
+  <Files "data.json">
+    Header set Cache-Control "no-store"
+  </Files>
+</IfModule>
+AddType "application/json; charset=utf-8" .json

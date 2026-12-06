@@ -4,7 +4,7 @@
 // pagini (index.md, servită agenților care cer Accept: text/markdown, vezi public/.htaccess).
 // Textele vin din src/content/ro.js și src/content/en.js, prețurile din src/site.js.
 import { content } from './src/data.js'
-import { CONTACT, LEGAL, PRICE_VALUES } from './src/site.js'
+import { AREA_SERVED, CONTACT, LEGAL, PRICE_VALUES } from './src/site.js'
 import { LANG_REDIRECT_SCRIPT, LANGS, PATHS } from './src/i18n.js'
 import { pageMarkdown } from './markdown.js'
 import { heroHtml } from './src/hero-html.js'
@@ -44,8 +44,19 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').repl
 const real = (u) => u && u.startsWith('http')
 const abs = (key, lang) => SITE + PATHS[key][lang]
 
-// Profiluri externe (Instagram, LinkedIn etc.) pentru sameAs: doar cele confirmate, din CONTACT.sameAs
-const sameAs = (CONTACT.sameAs ?? []).filter(real)
+// Profiluri externe pentru sameAs: Instagram și LinkedIn din CONTACT (doar linkuri reale) + CONTACT.sameAs
+const sameAs = [...new Set([CONTACT.instagram, CONTACT.linkedin, ...(CONTACT.sameAs ?? [])].filter(real))]
+
+// Adresa: doar câmpurile completate în LEGAL.address (src/site.js)
+const A = LEGAL.address ?? {}
+const address = {
+  '@type': 'PostalAddress',
+  ...(A.street ? { streetAddress: A.street } : {}),
+  ...(A.city ? { addressLocality: A.city } : {}),
+  ...(A.region ? { addressRegion: A.region } : {}),
+  ...(A.postalCode ? { postalCode: A.postalCode } : {}),
+  addressCountry: A.country || 'RO',
+}
 
 const priceFrom = (price) => ({ '@type': 'PriceSpecification', price: eur(price), priceCurrency: 'EUR', valueAddedTaxIncluded: false })
 
@@ -75,6 +86,8 @@ function organization(lang, c) {
     priceRange: `€${PRICE_VALUES.landing}+`,
     currenciesAccepted: 'EUR',
     knowsAbout: c.SERVICES.map((s) => s.title),
+    address,
+    areaServed: AREA_SERVED.map((c) => ({ '@type': 'Country', name: c })),
     ...(sameAs.length ? { sameAs } : {}),
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
@@ -183,13 +196,79 @@ function staticContent(key, lang, description, withH1 = true) {
   const other = LANGS.find((x) => x !== lang)
   return `<div class="sr-only">${withH1 ? `<h1>${esc(SEO_PAGES[key][lang].h1)}</h1>` : ''}<p>${description}</p>`
     + `<nav aria-label="${L[lang].pages}"><ul>${links}<li><a href="mailto:${esc(CONTACT.email)}">${esc(CONTACT.email)}</a></li>`
-    + `<li><a href="${PATHS[key][other]}" hreflang="${other}" lang="${other}">${other === 'en' ? 'English' : 'Română'}</a></li></ul></nav></div>`
+    + `<li><a href="${PATHS[key][other]}" hreflang="${other}" lang="${other}">${other === 'en' ? 'English' : 'Română'}</a></li>`
+    // pe paginile în română, și adresele în engleză ale paginilor Despre și Termeni (agenții le caută după nume)
+    + (lang === 'ro' ? `<li><a href="${PATHS.despre.en}" hreflang="en" lang="en" rel="about">About us</a></li><li><a href="${PATHS.termeni.en}" hreflang="en" lang="en" rel="terms-of-service">Terms and conditions</a></li>` : '')
+    + `</ul></nav></div>`
 }
 
 // Fonturile preîncărcate: titlul (Bricolage) și textul (Inter Tight). Româna are nevoie și de latin-ext (ă, ș, ț).
 const FONT_PRELOAD = {
   en: [/\/bricolage-latin-(?!ext)[^/]*\.woff2$/, /inter-tight-latin-400-[^/]*\.woff2$/],
   ro: [/\/bricolage-latin-(?!ext)[^/]*\.woff2$/, /\/bricolage-latin-ext-[^/]*\.woff2$/, /inter-tight-latin-400-[^/]*\.woff2$/],
+}
+
+// ---------- MCP ----------
+// Serverul MCP e un fișier PHP (public/mcp/index.php) care citește mcp/data.json, generat aici din aceleași texte și prețuri.
+export const MCP_VERSION = '1.0.0'
+export const MCP_PROTOCOL = '2025-06-18'
+const MCP_TYPES = ['landing', 'prezentare', 'magazin', 'crm', 'aplicatie']
+
+function mcpData() {
+  const byLang = Object.fromEntries(LANGS.map((lang) => {
+    const c = content(lang)
+    return [lang, {
+      types: c.OFFER.types.map((t) => ({ id: t.id, title: t.title, description: t.desc, price_from_eur: eur(t.price), example: t.example ?? null, calculator: `${abs('oferta', lang)}?tip=${t.id}` })),
+      services: c.SERVICES.map((s) => ({ title: s.title, description: s.desc, tags: s.tags })),
+      packages: c.PLANS.map((p) => ({ name: p.name, for: p.for, price_from_eur: eur(p.price), features: p.features })),
+      projects: c.PROJECTS.map((p) => ({ title: p.title, description: p.desc, type: p.type, country: p.place, url: p.url })),
+      faq: c.FAQ.map((f) => ({ question: f.q, answer: f.a })),
+      pages: { pricing: abs('preturi', lang), calculator: abs('oferta', lang), contact: abs('contact', lang), about: abs('despre', lang), terms: abs('termeni', lang) },
+      maintenance_from_eur_month: eur(c.MAINTENANCE_FROM),
+    }]
+  }))
+  return {
+    name: NAME, site: `${SITE}/`, currency: 'EUR', vat: 'Prices exclude VAT',
+    contact: { email: CONTACT.email, phone: CONTACT.phone, whatsapp: `https://wa.me/${CONTACT.whatsapp}`, company: LEGAL.name, reply_time: '24h', languages: ['ro', 'en'] },
+    lang: byLang,
+  }
+}
+
+const MCP_TOOLS = [
+  { name: 'get_price', title: 'Starting price for a project type',
+    description: 'Starting price in EUR (excl. VAT) for a webshft project: landing page, business website, online store, custom CRM or web app + CRM. Returns the price, what is included and a link to the price calculator.',
+    inputSchema: { type: 'object', properties: { type: { type: 'string', enum: MCP_TYPES, description: 'landing = landing page, prezentare = business website, magazin = online store, crm = custom CRM, aplicatie = web app + CRM' }, lang: { type: 'string', enum: LANGS, default: 'en' } }, required: ['type'] },
+    annotations: { readOnlyHint: true, openWorldHint: false } },
+  { name: 'list_services', title: 'Services and packages',
+    description: 'The services webshft offers and its price packages (Start, Business, Pro), with what each includes.',
+    inputSchema: { type: 'object', properties: { lang: { type: 'string', enum: LANGS, default: 'en' } } },
+    annotations: { readOnlyHint: true, openWorldHint: false } },
+  { name: 'list_projects', title: 'Portfolio',
+    description: 'Projects built by webshft: name, type, country, description and live URL.',
+    inputSchema: { type: 'object', properties: { lang: { type: 'string', enum: LANGS, default: 'en' } } },
+    annotations: { readOnlyHint: true, openWorldHint: false } },
+  { name: 'get_contact', title: 'Contact details',
+    description: 'How to reach webshft: email, phone, WhatsApp, contact form and price calculator, plus the FAQ.',
+    inputSchema: { type: 'object', properties: { lang: { type: 'string', enum: LANGS, default: 'en' } } },
+    annotations: { readOnlyHint: true, openWorldHint: false } },
+]
+
+function mcpServerCard() {
+  return {
+    $schema: 'https://static.modelcontextprotocol.io/schemas/mcp-server-card/v1.json',
+    version: '1.0',
+    protocolVersion: MCP_PROTOCOL,
+    serverInfo: { name: 'online.webshft/site', title: 'webshft', version: MCP_VERSION },
+    description: 'Read-only MCP server for webshft, a web development studio: services, packages and starting prices (EUR), portfolio and contact details, in English and Romanian.',
+    iconUrl: `${SITE}/favicon.svg`,
+    documentationUrl: `${SITE}/llms.txt`,
+    transport: { type: 'streamable-http', endpoint: '/mcp' },
+    remotes: [{ type: 'streamable-http', url: `${SITE}/mcp` }],
+    capabilities: { tools: { listChanged: false } },
+    authentication: { required: false, schemes: [] },
+    instructions: 'Use get_price for a quick estimate, then send the user to the calculator link for a written quote. All prices are starting prices in EUR, excluding VAT.',
+    tools: MCP_TOOLS,
+  }
 }
 
 export function seo() {
@@ -254,6 +333,11 @@ export function seo() {
           this.emitFile({ type: 'asset', fileName: `${PATHS[key][lang].slice(1)}index.md`, source: pageMarkdown(key, SITE, lang) })
         }
       }
+      // Date pentru serverul MCP (public/mcp/index.php) și cardul lui (/.well-known/mcp/)
+      this.emitFile({ type: 'asset', fileName: 'mcp/data.json', source: JSON.stringify(mcpData(), null, 1) })
+      const card = mcpServerCard()
+      this.emitFile({ type: 'asset', fileName: '.well-known/mcp/server-card.json', source: JSON.stringify(card, null, 2) })
+      this.emitFile({ type: 'asset', fileName: '.well-known/mcp/server-cards.json', source: JSON.stringify([card], null, 2) })
       this.emitFile({
         type: 'asset',
         fileName: 'sitemap.xml',

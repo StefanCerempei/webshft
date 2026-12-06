@@ -17,7 +17,12 @@ export const LEGAL = {
   name: 'Cerempei Ștefan PFA',
   cui: '',
   regCom: '',
+  // Adresa firmei (din acte). Câmpurile goale nu apar nicăieri; țara e obligatorie pentru datele structurate.
+  address: { street: '', city: '', region: '', postalCode: '', country: 'RO' },
 }
+
+// Țările în care lucrăm (areaServed în datele structurate)
+export const AREA_SERVED = ['RO', 'MD', 'US', 'FR']
 
 // Prețuri de pornire pe tip de proiect („de la”, în euro, fără TVA). Le schimbi aici și se schimbă
 // peste tot, în ambele limbi: calculator, secțiunea CRM, pagina Prețuri, SEO.

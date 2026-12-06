@@ -26,6 +26,7 @@
 ## Pentru agenți
 
 - Fiecare pagină are o versiune Markdown: adaugă `index.md` la adresă (de exemplu https://webshft.online/preturi/index.md) sau cere pagina cu `Accept: text/markdown`.
+- Server MCP (streamable HTTP, fără autentificare, doar citire): https://webshft.online/mcp, cu uneltele `get_price`, `list_services`, `list_projects`, `get_contact`. Cardul serverului: https://webshft.online/.well-known/mcp/server-card.json
 - În browserele cu WebMCP, paginile expun uneltele `calculeaza_pret`, `lista_servicii_si_pachete`, `lista_proiecte` și `contact_webshft`.
 
 ## Opțional
