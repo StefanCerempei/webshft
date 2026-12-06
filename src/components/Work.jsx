@@ -42,15 +42,15 @@ function WorkMore({ rest }) {
   return (
     <FadeUp className="work-more-wrap">
       <a href={href('proiecte')} className="work-more">
-        <div className="wm-text">
-          <span className="mono wm-count">{W.more(rest.length)}</span>
-          <span className="wm-title">{W.all()}</span>
-          <span className="mono wm-names">{rest.map((p) => p.title).join(' · ')}</span>
-        </div>
         <div className="wm-stack" aria-hidden="true">
           {shots.map((p, i) => (
             <img key={p.url} src={p.image} alt="" loading="lazy" style={{ '--i': i - (shots.length - 1) / 2 }} />
           ))}
+        </div>
+        <div className="wm-text">
+          <span className="mono wm-count">{W.more(rest.length)}</span>
+          <span className="wm-title">{W.all()}</span>
+          <span className="mono wm-names">{rest.map((p) => p.title).join(' · ')}</span>
         </div>
         <span className="wm-go" aria-hidden="true"><Arrow /></span>
       </a>
