@@ -9,7 +9,7 @@
   --violet: #7b5cff;
   --orange: #ff5c39;
   --ink: #0a0a0a;
-  --display: 'Bricolage Grotesque', system-ui, sans-serif;
+  --display: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', system-ui, sans-serif;
   --sans: 'Inter Tight', system-ui, sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, monospace;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -164,6 +164,12 @@ img { display: block; max-width: 100%; }
   opacity: 0.6;
 }
 .hero-inner { position: relative; z-index: 1; width: 100%; }
+/* intrarea hero-ului, doar CSS (hero-ul e HTML static). Titlul nu pornește invizibil, ca să conteze imediat pentru LCP */
+.hero-rise { animation: hero-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.hero-in { animation: hero-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0s) both; }
+@keyframes hero-rise { from { transform: translateY(24px); } }
+@keyframes hero-in { from { opacity: 0; transform: translateY(24px); } }
+@media (prefers-reduced-motion: reduce) { .hero-rise, .hero-in { animation: none; } }
 .pill { display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px; border: 1px solid var(--line); border-radius: 999px; font-size: 0.85rem; color: #c4c4be; }
 .pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
 .hero-title .outline { -webkit-text-stroke-width: 2px; }

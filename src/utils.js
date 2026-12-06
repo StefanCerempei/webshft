@@ -1,5 +1,4 @@
 import { useEffect } from 'react'
-import Lenis from 'lenis'
 
 export function scrollTo(e, href) {
   if (!href?.startsWith('#')) return
@@ -13,11 +12,20 @@ export function scrollTo(e, href) {
 export function useLenis() {
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const lenis = new Lenis({ lerp: 0.1 })
-    window.__lenis = lenis
-    let id
-    const raf = (t) => { lenis.raf(t); id = requestAnimationFrame(raf) }
-    id = requestAnimationFrame(raf)
-    return () => { cancelAnimationFrame(id); lenis.destroy(); window.__lenis = null }
+    // încărcat după ce pagina e afișată, ca să nu întârzie prima randare
+    let lenis, id, stop = false
+    const start = () => import('lenis').then(({ default: Lenis }) => {
+      if (stop) return
+      lenis = new Lenis({ lerp: 0.1 })
+      window.__lenis = lenis
+      const raf = (t) => { lenis.raf(t); id = requestAnimationFrame(raf) }
+      id = requestAnimationFrame(raf)
+    })
+    const idle = window.requestIdleCallback ? requestIdleCallback(start, { timeout: 2000 }) : setTimeout(start, 600)
+    return () => {
+      stop = true
+      if (window.cancelIdleCallback) cancelIdleCallback(idle); else clearTimeout(idle)
+      cancelAnimationFrame(id); lenis?.destroy(); window.__lenis = null
+    }
   }, [])
 }

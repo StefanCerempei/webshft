@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import { motion, useAnimationFrame, useMotionValue, useScroll, useSpring, useTransform, useVelocity } from 'motion/react'
+import { m, useAnimationFrame, useMotionValue, useScroll, useSpring, useTransform, useVelocity } from 'motion/react'
 import { MARQUEE } from '../data.js'
 
 const REDUCED = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -26,15 +26,15 @@ function Row({ base = -2, children, className }) {
 
   return (
     <div className={`marquee-row ${className ?? ''}`}>
-      <motion.div className="marquee-track" style={{ x: pos }}>
+      <m.div className="marquee-track" style={{ x: pos }}>
         {children}{children}
-      </motion.div>
+      </m.div>
     </div>
   )
 }
 
 export default function Marquee() {
-  const items = MARQUEE.map((m) => <span key={m}>{m}<b>✦</b></span>)
+  const items = MARQUEE.map((w) => <span key={w}>{w}<b>✦</b></span>)
   return (
     <div className="marquee" aria-hidden="true">
       <Row base={-2.5} className="m1">{items}</Row>

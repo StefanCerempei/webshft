@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { AnimatePresence, motion } from 'motion/react'
+import { AnimatePresence, m } from 'motion/react'
 import { CONTACT, MAINTENANCE_FROM, OFFER, PLANS, T } from '../data.js'
 
 const O = T.offer
@@ -27,14 +27,14 @@ const fmt = (p) => `€${p}`
 
 function Step({ n, title, children, hint }) {
   return (
-    <motion.fieldset className="ostep" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 12 }} transition={{ duration: 0.6, ease }}>
+    <m.fieldset className="ostep" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 12 }} transition={{ duration: 0.6, ease }}>
       <legend className="ostep-head">
         <span className="ostep-num mono">{String(n).padStart(2, '0')}</span>
         <span className="ostep-title">{title}</span>
         {hint && <span className="ostep-hint mono">{hint}</span>}
       </legend>
       {children}
-    </motion.fieldset>
+    </m.fieldset>
   )
 }
 
@@ -104,16 +104,16 @@ export default function Offer() {
   return (
     <>
       <section className="offer-hero wrap" id="top">
-        <motion.div {...fade(0)}><Label>{O.label}</Label></motion.div>
-        <motion.h1 className="offer-title" {...fade(0.06)}>
+        <m.div {...fade(0)}><Label>{O.label}</Label></m.div>
+        <m.h1 className="offer-title" {...fade(0.06)}>
           {O.t1}<span className="accent italic">{O.t2}</span>
-        </motion.h1>
-        <motion.p className="offer-lead" {...fade(0.14)}>
+        </m.h1>
+        <m.p className="offer-lead" {...fade(0.14)}>
           {O.lead}
-        </motion.p>
-        <motion.ol className="offer-how" {...fade(0.22)}>
+        </m.p>
+        <m.ol className="offer-how" {...fade(0.22)}>
           {O.how.map((h, i) => <li key={h}><b>{i + 1}</b>{h}</li>)}
-        </motion.ol>
+        </m.ol>
       </section>
 
       <section className="offer wrap" aria-label={O.aria}>
@@ -135,7 +135,7 @@ export default function Offer() {
 
           <AnimatePresence mode="popLayout">
             {t && (
-              <motion.div key={t.id} className="offer-more" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+              <m.div key={t.id} className="offer-more" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
                 <Step n={2} title={sizeOpts.q}>
                   <div className="osizes">
                     {sizeOpts.options.map((o, i) => (
@@ -171,7 +171,7 @@ export default function Offer() {
                     ))}
                   </div>
                 </Step>
-              </motion.div>
+              </m.div>
             )}
           </AnimatePresence>
         </div>
@@ -184,9 +184,9 @@ export default function Offer() {
                 <div className="osum-price">
                   <small className="mono">{T.from}</small>
                   <AnimatePresence mode="popLayout" initial={false}>
-                    <motion.b key={plan.name} initial={{ y: '60%', opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: '-60%', opacity: 0 }} transition={{ duration: 0.5, ease }}>
+                    <m.b key={plan.name} initial={{ y: '60%', opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: '-60%', opacity: 0 }} transition={{ duration: 0.5, ease }}>
                       {fmt(plan.price)}
-                    </motion.b>
+                    </m.b>
                   </AnimatePresence>
                 </div>
                 <p className="osum-plan"><b>{plan.name}</b> · {O.once}
@@ -219,11 +219,11 @@ export default function Offer() {
       {/* bară fixă pe mobil, cu prețul la vedere */}
       <AnimatePresence>
         {plan && (
-          <motion.a href="#rezumat" className="offer-bar" initial={{ y: '120%' }} animate={{ y: 0 }} exit={{ y: '120%' }} transition={{ duration: 0.5, ease }}
+          <m.a href="#rezumat" className="offer-bar" initial={{ y: '120%' }} animate={{ y: 0 }} exit={{ y: '120%' }} transition={{ duration: 0.5, ease }}
             onClick={(e) => scrollTo(e, '#rezumat')}>
             <span><small className="mono">{t.title} · {T.from}</small><b>{fmt(plan.price)}</b></span>
             <span className="btn btn-accent">{O.ask}</span>
-          </motion.a>
+          </m.a>
         )}
       </AnimatePresence>
     </>

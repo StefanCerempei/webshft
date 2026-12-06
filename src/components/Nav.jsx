@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'motion/react'
+import { AnimatePresence, m, useMotionValueEvent, useScroll } from 'motion/react'
 import { CONTACT, NAV, OFFER_HREF, T, href } from '../data.js'
 import LangSwitch from './LangSwitch.jsx'
 
@@ -40,7 +40,7 @@ export default function Nav({ page }) {
 
   return (
     <>
-      <motion.header
+      <m.header
         className={`nav ${scrolled ? 'scrolled' : ''}`}
         animate={{ y: hidden ? '-110%' : '0%' }}
         transition={{ duration: 0.5, ease }}
@@ -62,11 +62,11 @@ export default function Nav({ page }) {
         <button className="burger" aria-label={N.open} aria-expanded={open} onClick={() => setOpen(true)}>
           <i /><i />
         </button>
-      </motion.header>
+      </m.header>
 
       <AnimatePresence>
         {open && (
-          <motion.div
+          <m.div
             className="mobile-menu" role="dialog" aria-modal="true" aria-label={N.menu}
             initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
             transition={{ duration: 0.35, ease }}
@@ -78,24 +78,24 @@ export default function Nav({ page }) {
               </button>
             </div>
 
-            <motion.a
+            <m.a
               href={OFFER_HREF} className="mm-offer"
               initial={{ y: 16, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.05, duration: 0.5, ease }}
             >
               <span><small className="mono">{N.offerHint}</small>{N.offer}</span>
               <i aria-hidden="true">→</i>
-            </motion.a>
+            </m.a>
 
             <nav className="mm-links">
               {[{ href: href('acasa'), label: N.home }, ...NAV].map((n, i) => (
-                <motion.a
+                <m.a
                   key={n.href} href={n.href}
                   className={isActive(n.href) ? 'active' : ''} aria-current={isActive(n.href) ? 'page' : undefined}
                   initial={{ y: 16, opacity: 0 }} animate={{ y: 0, opacity: 1 }}
                   transition={{ delay: 0.1 + i * 0.04, duration: 0.5, ease }}
                 >
                   {n.label}<span aria-hidden="true">→</span>
-                </motion.a>
+                </m.a>
               ))}
             </nav>
 
@@ -104,7 +104,7 @@ export default function Nav({ page }) {
               <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
               <a href={`tel:${CONTACT.phoneHref}`}>{CONTACT.phone}</a>
             </div>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </>

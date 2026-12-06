@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import { motion, useScroll, useTransform } from 'motion/react'
+import { m, useScroll, useTransform } from 'motion/react'
 import { PROCESS, T } from '../data.js'
 import { Label, SplitLines } from './Reveal.jsx'
 
@@ -16,9 +16,9 @@ export default function Process({ page = false }) {
         <p className="muted">{T.process.lead}</p>
       </div>
       <div className="process-steps" ref={ref}>
-        <div className="process-line"><motion.i style={{ height: h }} /></div>
+        <div className="process-line"><m.i style={{ height: h }} /></div>
         {PROCESS.map((s, i) => (
-          <motion.div key={s.title} className="pstep"
+          <m.div key={s.title} className="pstep"
             initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.6 }} transition={{ duration: 0.8 }}>
             <span className="pstep-num">0{i + 1}</span>
@@ -26,7 +26,7 @@ export default function Process({ page = false }) {
               <h3>{s.title}</h3>
               <p>{s.desc}</p>
             </div>
-          </motion.div>
+          </m.div>
         ))}
       </div>
     </section>

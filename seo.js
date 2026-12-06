@@ -7,6 +7,7 @@ import { content } from './src/data.js'
 import { CONTACT, LEGAL, PRICE_VALUES } from './src/site.js'
 import { LANG_REDIRECT_SCRIPT, LANGS, PATHS } from './src/i18n.js'
 import { pageMarkdown } from './markdown.js'
+import { heroHtml } from './src/hero-html.js'
 
 export const SITE = 'https://webshft.online'
 const NAME = 'webshft'
@@ -176,19 +177,25 @@ function graph(key, lang, title, description) {
 // Conținut static în #root: titlul paginii (h1), descrierea și linkurile principale.
 // React îl înlocuiește la pornire; roboții care nu rulează JavaScript îl văd.
 const REL = { despre: 'about', termeni: 'terms-of-service', contact: 'contact' }
-function staticContent(key, lang, description) {
+function staticContent(key, lang, description, withH1 = true) {
   const links = Object.entries(SEO_PAGES)
     .map(([k, p]) => `<li><a href="${PATHS[k][lang]}"${REL[k] ? ` rel="${REL[k]}"` : ''}>${esc(p[lang].crumb)}</a></li>`).join('')
   const other = LANGS.find((x) => x !== lang)
-  return `<div class="sr-only"><h1>${esc(SEO_PAGES[key][lang].h1)}</h1><p>${description}</p>`
+  return `<div class="sr-only">${withH1 ? `<h1>${esc(SEO_PAGES[key][lang].h1)}</h1>` : ''}<p>${description}</p>`
     + `<nav aria-label="${L[lang].pages}"><ul>${links}<li><a href="mailto:${esc(CONTACT.email)}">${esc(CONTACT.email)}</a></li>`
     + `<li><a href="${PATHS[key][other]}" hreflang="${other}" lang="${other}">${other === 'en' ? 'English' : 'Română'}</a></li></ul></nav></div>`
+}
+
+// Fonturile preîncărcate: titlul (Bricolage) și textul (Inter Tight). Româna are nevoie și de latin-ext (ă, ș, ț).
+const FONT_PRELOAD = {
+  en: [/\/bricolage-latin-(?!ext)[^/]*\.woff2$/, /inter-tight-latin-400-[^/]*\.woff2$/],
+  ro: [/\/bricolage-latin-(?!ext)[^/]*\.woff2$/, /\/bricolage-latin-ext-[^/]*\.woff2$/, /inter-tight-latin-400-[^/]*\.woff2$/],
 }
 
 export function seo() {
   return {
     name: 'webshft-seo',
-    transformIndexHtml(html) {
+    transformIndexHtml: { order: 'post', handler(html, ctx) {
       const key = html.match(/data-page="([^"]+)"/)?.[1]
       const p = SEO_PAGES[key]
       if (!p) return html
@@ -217,10 +224,20 @@ export function seo() {
         `<meta property="og:url" content="${url}" />`,
         `<script type="application/ld+json">${JSON.stringify(graph(key, lang, title, description)).replace(/</g, '\\u003c')}</script>`,
       ].join('\n    ')
+      // fonturile din primul ecran, preîncărcate (doar la build, când știm numele fișierelor)
+      const fonts = Object.keys(ctx?.bundle ?? {}).filter((f) => FONT_PRELOAD[lang].some((re) => re.test(f)))
+        .map((f) => `<link rel="preload" href="/${f}" as="font" type="font/woff2" crossorigin />`)
+      const hero = key === 'acasa'
+      const c = content(lang)
+      // CSS-ul (~20 KB comprimat) pus direct în pagină: o cerere mai puțin înainte de prima afișare
+      const css = Object.values(ctx?.bundle ?? {}).find((f) => f.type === 'asset' && /\.css$/.test(f.fileName))
+      if (css) html = html.replace(new RegExp(`<link rel="stylesheet"[^>]*href="/${css.fileName}"[^>]*>`), () => `<style>${String(css.source).replace(/<\/style/gi, '<\\/style')}</style>`)
       return html
+        .replace(/<meta charset="UTF-8" \/>/, (m) => [m, ...fonts].join('\n    '))
         .replace(/\s*<\/head>/, `\n    ${head}\n  </head>`)
-        .replace(/(<div id="root"[^>]*>)(<\/div>)/, `$1${staticContent(key, lang, description)}$2`)
-    },
+        // pe pagina principală, hero-ul e HTML static înaintea aplicației: titlul apare fără să aștepte JavaScript
+        .replace(/(<div id="root"[^>]*>)(<\/div>)/, `${hero ? heroHtml(c.T.hero, c.href) + '\n    ' : ''}$1${staticContent(key, lang, description, !hero)}$2`)
+    } },
     generateBundle() {
       const today = new Date().toISOString().slice(0, 10)
       const urls = Object.entries(SEO_PAGES).flatMap(([key, p]) => LANGS.map((lang) => [

@@ -1,10 +1,10 @@
-import { motion } from 'motion/react'
+import { m } from 'motion/react'
 
 const ease = [0.22, 1, 0.36, 1]
 
 // Text care apare linie cu linie, din spatele unei măști
 export function SplitLines({ lines, className, delay = 0, animate, as = 'h2', children }) {
-  const Tag = motion[as]
+  const Tag = m[as]
   const trigger = animate === undefined
     ? { initial: 'hidden', whileInView: 'show', viewport: { once: true, amount: 0.3 } }
     : { initial: 'hidden', animate: animate ? 'show' : 'hidden' }
@@ -12,13 +12,13 @@ export function SplitLines({ lines, className, delay = 0, animate, as = 'h2', ch
     <Tag className={className} aria-label={lines.join(' ')} {...trigger}>
       {lines.map((l, i) => (
         <span className="line-mask" key={i} aria-hidden="true">
-          <motion.span
+          <m.span
             className="line"
             variants={{ hidden: { y: '110%' }, show: { y: '0%' } }}
             transition={{ duration: 1, ease, delay: delay + i * 0.08 }}
           >
             {l}{i === lines.length - 1 && children}
-          </motion.span>
+          </m.span>
         </span>
       ))}
     </Tag>
@@ -26,7 +26,7 @@ export function SplitLines({ lines, className, delay = 0, animate, as = 'h2', ch
 }
 
 export function FadeUp({ children, delay = 0, className, as = 'div', ...rest }) {
-  const Comp = motion[as]
+  const Comp = m[as]
   return (
     <Comp
       className={className}

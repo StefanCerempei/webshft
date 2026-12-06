@@ -1,4 +1,3 @@
-import Hero from './components/Hero.jsx'
 import Marquee from './components/Marquee.jsx'
 import Manifesto from './components/Manifesto.jsx'
 import Services from './components/Services.jsx'
@@ -15,7 +14,8 @@ import About from './components/About.jsx'
 // Conținutul fiecărei pagini. Cheia = data-page din index.html-ul paginii.
 // `cta: false` ascunde banda de final „Calculează prețul / Hai să vorbim”.
 export const PAGES = {
-  acasa: { body: () => <><Hero /><Marquee /><Manifesto /><Work limit={3} /><Crm /><Services /></> },
+  // hero-ul paginii principale e static, înaintea aplicației (vezi src/hero-html.js)
+  acasa: { body: () => <><Marquee /><Manifesto /><Work limit={3} /><Crm /><Services /></> },
   servicii: { body: () => <><Services page /><Process /></> },
   proiecte: { body: () => <Work page /> },
   crm: { body: () => <Crm page /> },
