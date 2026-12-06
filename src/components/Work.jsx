@@ -1,7 +1,7 @@
 import { PROJECTS, T, href } from '../data.js'
 
 const W = T.work
-import { FadeUp, Label, SeeMore, SplitLines } from './Reveal.jsx'
+import { FadeUp, Label, SplitLines } from './Reveal.jsx'
 import { Arrow } from './Hero.jsx'
 
 const host = (u) => new URL(u).hostname.replace(/^www\./, '')
@@ -31,7 +31,29 @@ export default function Work({ page = false, limit }) {
           </FadeUp>
         ))}
       </div>
-      {limit && limit < PROJECTS.length && <SeeMore href={href('proiecte')}>{W.all(PROJECTS.length)}</SeeMore>}
+      {limit && limit < PROJECTS.length && <WorkMore rest={PROJECTS.slice(limit)} />}
     </section>
+  )
+}
+
+// Cardul „Vezi mai multe proiecte”: capturile proiectelor ascunse, în evantai; la hover se umple cu verde
+function WorkMore({ rest }) {
+  const shots = rest.slice(-3)
+  return (
+    <FadeUp className="work-more-wrap">
+      <a href={href('proiecte')} className="work-more">
+        <div className="wm-text">
+          <span className="mono wm-count">{W.more(rest.length)}</span>
+          <span className="wm-title">{W.all()}</span>
+          <span className="mono wm-names">{rest.map((p) => p.title).join(' · ')}</span>
+        </div>
+        <div className="wm-stack" aria-hidden="true">
+          {shots.map((p, i) => (
+            <img key={p.url} src={p.image} alt="" loading="lazy" style={{ '--i': i - (shots.length - 1) / 2 }} />
+          ))}
+        </div>
+        <span className="wm-go" aria-hidden="true"><Arrow /></span>
+      </a>
+    </FadeUp>
   )
 }
