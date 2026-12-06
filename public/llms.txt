@@ -11,7 +11,7 @@
 
 - [Acasă](https://webb2go.com/): ce facem, proiecte recente, CRM pe scurt
 - [Servicii](https://webb2go.com/servicii/): site-uri de prezentare, magazine online, aplicații web și CRM, landing pages, SEO și performanță, mentenanță și hosting
-- [Proiecte](https://webb2go.com/proiecte/): RELOQ (aplicație web + CRM), Boston Movers, AME Renovation, Acupuncturist, Top Climat
+- [Proiecte](https://webb2go.com/proiecte/): RELOQ (aplicație web + CRM), Boston Movers, AME Renovation, Acupuncturist, Top Climat, Stigmat (site pentru un volum de poezii)
 - [CRM la comandă](https://webb2go.com/crm/): CRM făcut pe procesul afacerii, cu exemple reale
 - [Proces](https://webb2go.com/proces/): descoperire, design, dezvoltare, lansare, plus întrebări frecvente
 - [Prețuri](https://webb2go.com/preturi/): pachetele Start (de la €490), Business (de la €1.290) și Pro (de la €1.200)

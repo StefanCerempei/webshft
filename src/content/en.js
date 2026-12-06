@@ -25,6 +25,7 @@ export default function en({ P, M, CONTACT, href }) {
     { title: 'AME Renovation', desc: 'Website for turnkey interior renovations, in 4 languages (FR / EN / RO / RU), with a budget simulator.', url: 'https://ame-renovation.com/en', image: '/proiecte/ame-renovation.webp', type: 'Multilingual website', place: 'France' },
     { title: 'Acupuncturist', desc: 'Website for an acupuncture practice: services, media features, patient reviews and online booking.', url: 'https://acupuncturist.md/', image: '/proiecte/acupuncturist.webp', type: 'Clinic + booking', place: 'Moldova' },
     { title: 'Top Climat', desc: 'Air conditioner store with product filters, installation and service, plus a CRM for managing orders and customers.', url: 'https://topclimat.md/', image: '/proiecte/topclimat.webp', type: 'Online store + CRM', place: 'Moldova' },
+    { title: 'Stigmat', desc: 'Website for “Stigmat”, a poetry collection by Lungu Adelina: book presentation and online ordering, in a delicate design that matches the poetry.', url: 'https://stigmat.shop/', image: '/proiecte/stigmat.webp', type: 'Book website + orders', place: 'Moldova' },
   ]
 
   const CRM = {
