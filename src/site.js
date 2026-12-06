@@ -6,10 +6,11 @@ export const CONTACT = {
   // WhatsApp: același număr, fără + și spații (folosit în linkul wa.me)
   whatsapp: '40775167663',
   instagram: 'https://www.instagram.com/web.shft/',
-  linkedin: '#',
+  linkedin: 'https://www.linkedin.com/in/cerempei-stefan-8562b231b/',
+  github: 'https://github.com/StefanCerempei',
   // Profilurile oficiale (Instagram, LinkedIn, Facebook, Google Business, Clutch...). Apar în datele
   // structurate (sameAs), ca agenții AI și Google să lege site-ul de ele. Pune aici doar linkuri reale.
-  sameAs: [],
+  sameAs: ['https://github.com/StefanCerempei'],
 }
 
 // Datele firmei. Completează cui și regCom când primești actele: apar automat în footer și în datele structurate.

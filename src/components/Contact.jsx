@@ -43,6 +43,7 @@ export default function Contact({ page = false }) {
             <div className="socials">
               <a href={CONTACT.instagram} target="_blank" rel="noreferrer">Instagram ↗</a>
               <a href={CONTACT.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a>
+              <a href={CONTACT.github} target="_blank" rel="noreferrer">GitHub ↗</a>
             </div>
           </div>
 
