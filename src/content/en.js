@@ -120,7 +120,7 @@ export default function en({ P, M, CONTACT, href }) {
   const TERMS = {
     updated: 'December 1, 2026',
     sections: [
-      { title: 'About this website', text: ['webb2go.com presents the services of the webshft studio: business websites, online stores, web apps and custom CRMs. By using the website, you agree to the terms below.'] },
+      { title: 'About this website', text: ['webshft.online presents the services of the webshft studio: business websites, online stores, web apps and custom CRMs. By using the website, you agree to the terms below.'] },
       { title: 'Prices and quotes', list: [
         'Prices shown are starting prices ("from"), in euros, excluding VAT.',
         `The price calculator on ${href('oferta')} gives an indicative estimate, not a binding offer.`,

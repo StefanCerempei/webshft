@@ -8,7 +8,7 @@ import { CONTACT, LEGAL, PRICE_VALUES } from './src/site.js'
 import { LANG_REDIRECT_SCRIPT, LANGS, PATHS } from './src/i18n.js'
 import { pageMarkdown } from './markdown.js'
 
-export const SITE = 'https://webb2go.com'
+export const SITE = 'https://webshft.online'
 const NAME = 'webshft'
 const ORG = `${SITE}/#organization`
 const WEBSITE = `${SITE}/#website`

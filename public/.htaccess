@@ -4,6 +4,16 @@
 # în locul paginii HTML. Browserele nu trimit text/markdown, deci nu sunt afectate.
 <IfModule mod_rewrite.c>
   RewriteEngine On
+
+  # O singură adresă: https://webshft.online (fără www). Tot ce vine pe http, pe www.webshft.online
+  # sau pe vechiul domeniu webb2go.com (dacă mai e legat de site) ajunge aici, cu 301.
+  RewriteCond %{HTTP_HOST} ^(www\.)?webb2go\.com$ [NC,OR]
+  RewriteCond %{HTTP_HOST} ^www\.webshft\.online$ [NC]
+  RewriteRule ^(.*)$ https://webshft.online/$1 [R=301,L]
+  RewriteCond %{HTTPS} off
+  RewriteCond %{HTTP_HOST} ^webshft\.online$ [NC]
+  RewriteRule ^(.*)$ https://webshft.online/$1 [R=301,L]
+
   RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
   RewriteRule ^$ /index.md [L]
   RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
