@@ -26,6 +26,12 @@ export default function Work({ page = false, limit }) {
               <h3>{p.title}</h3>
               <p>{p.desc}</p>
               <div className="tags"><span>{p.type}</span><span>{p.place}</span></div>
+              {p.speed && (
+                <a href={p.speed.url} target="_blank" rel="noopener noreferrer" className="work-speed">
+                  <span className="mono">{T.work.speed}</span>
+                  <span className="work-speed-scores">{p.speed.scores.map((v, i) => <b key={i}>{v}</b>)}</span>
+                </a>
+              )}
               <a href={p.url} target="_blank" rel="noreferrer" className="work-link">{host(p.url)} <Arrow /></a>
             </div>
           </FadeUp>

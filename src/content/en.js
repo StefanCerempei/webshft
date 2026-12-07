@@ -20,7 +20,7 @@ export default function en({ P, M, CONTACT, href }) {
   ]
 
   const PROJECTS = [
-    { title: 'RELOQ', desc: 'Moving booking platform with a route on the map and an instant price, plus its own CRM for managing orders and customers.', url: 'https://app.reloqmove.com/', image: '/proiecte/reloq.webp', type: 'Web app + CRM', place: 'USA' },
+    { title: 'RELOQ', desc: 'Moving booking platform with a route on the map and an instant price, plus its own CRM for managing orders and customers.', url: 'https://app.reloqmove.com/', image: '/proiecte/reloq.webp', speed: { scores: [100, 100, 100, 100], url: 'https://pagespeed.web.dev/analysis/https-app-reloqmove-com/fxmcg0uu2hilgdlfc7hgty?form_factor=mobile' }, type: 'Web app + CRM', place: 'USA' },
     { title: 'Boston Movers', desc: 'Local moving website built as a genuinely useful resource: permit guides, neighborhood tips and quote requests.', url: 'https://callbostonmovers.com/', image: '/proiecte/boston-movers.webp', type: 'Website + SEO', place: 'USA' },
     { title: 'AME Renovation', desc: 'Website for turnkey interior renovations, in 4 languages (FR / EN / RO / RU), with a budget simulator.', url: 'https://ame-renovation.com/en', image: '/proiecte/ame-renovation.webp', type: 'Multilingual website', place: 'France' },
     { title: 'Acupuncturist', desc: 'Website for an acupuncture practice: services, media features, patient reviews and online booking.', url: 'https://acupuncturist.md/', image: '/proiecte/acupuncturist.webp', type: 'Clinic + booking', place: 'Moldova' },
@@ -143,7 +143,7 @@ export default function en({ P, M, CONTACT, href }) {
     hero: { pill: 'Available for new projects', t1: 'We make the ', t2: 'shift', t3: ' to a web that ', t4: 'sells.', lead: 'Business websites, online stores and web apps that are fast, memorable and built to turn visitors into customers.', offer: 'Get a price', work: 'See our work' },
     stats: [['<1s', 'target load time'], ['95+', 'Lighthouse score'], ['100%', 'custom code, no templates'], ['24h', 'reply to every request']],
     speed: { label: 'Tested with Google PageSpeed · mobile', note: 'This site’s own score. We build client sites the same way.', live: 'See the full report', metrics: ['Performance', 'Accessibility', 'Best practices', 'SEO'] },
-    work: { label: 'Selected projects', title: ['Recent work'], open: 'Open', shot: 'Screenshot of', all: () => 'See more projects', more: (n) => `+${n} more projects` },
+    work: { speed: 'Google PageSpeed · mobile', label: 'Selected projects', title: ['Recent work'], open: 'Open', shot: 'Screenshot of', all: () => 'See more projects', more: (n) => `+${n} more projects` },
     crm: {
       label: 'Custom CRM', title: ['A CRM built', 'around your business.'],
       lead: 'You don’t bend to a generic program. We build the CRM around the way you work: customers, orders, team and reports, all in one place.',

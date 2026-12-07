@@ -22,7 +22,7 @@ export default function ro({ P, M, CONTACT, href }) {
 
   // Proiecte reale. Capturile sunt în `public/proiecte/` (1200×900)
   const PROJECTS = [
-    { title: 'RELOQ', desc: 'Platformă de rezervare a mutărilor, cu rută pe hartă și preț calculat instant, plus CRM propriu pentru gestionarea comenzilor și a clienților.', url: 'https://app.reloqmove.com/', image: '/proiecte/reloq.webp', type: 'Aplicație web + CRM', place: 'SUA' },
+    { title: 'RELOQ', desc: 'Platformă de rezervare a mutărilor, cu rută pe hartă și preț calculat instant, plus CRM propriu pentru gestionarea comenzilor și a clienților.', url: 'https://app.reloqmove.com/', image: '/proiecte/reloq.webp', speed: { scores: [100, 100, 100, 100], url: 'https://pagespeed.web.dev/analysis/https-app-reloqmove-com/fxmcg0uu2hilgdlfc7hgty?form_factor=mobile' }, type: 'Aplicație web + CRM', place: 'SUA' },
     { title: 'Boston Movers', desc: 'Site de mutări locale construit ca resursă utilă: ghiduri de permise, sfaturi pe cartiere și cereri de ofertă.', url: 'https://callbostonmovers.com/', image: '/proiecte/boston-movers.webp', type: 'Prezentare + SEO', place: 'SUA' },
     { title: 'AME Renovation', desc: 'Site pentru renovări interioare la cheie, în 4 limbi (FR / EN / RO / RU), cu simulator de buget.', url: 'https://ame-renovation.com/en', image: '/proiecte/ame-renovation.webp', type: 'Prezentare multilingv', place: 'Franța' },
     { title: 'Acupuncturist', desc: 'Site pentru cabinet de acupunctură: servicii, apariții media, recenzii pacienți și programare online.', url: 'https://acupuncturist.md/', image: '/proiecte/acupuncturist.webp', type: 'Clinică + programări', place: 'Moldova' },
@@ -152,7 +152,7 @@ export default function ro({ P, M, CONTACT, href }) {
     hero: { pill: 'Disponibil pentru proiecte noi', t1: 'Facem ', t2: 'shift-ul', t3: ' către un web care ', t4: 'vinde.', lead: 'Site-uri de prezentare, magazine online și aplicații web — rapide, memorabile și construite să transforme vizitatorii în clienți.', offer: 'Calculează prețul', work: 'Vezi proiectele' },
     stats: [['<1s', 'timp de încărcare țintă'], ['95+', 'scor Lighthouse'], ['100%', 'cod custom, fără șabloane'], ['24h', 'răspuns la orice cerere']],
     speed: { label: 'Testat cu Google PageSpeed · mobil', note: 'Scorul acestui site. Așa construim și site-urile clienților.', live: 'Vezi raportul complet', metrics: ['Performanță', 'Accesibilitate', 'Bune practici', 'SEO'] },
-    work: { label: 'Proiecte selectate', title: ['Lucrări recente'], open: 'Deschide', shot: 'Captură', all: () => 'Vezi mai multe proiecte', more: (n) => `Încă ${n} proiecte` },
+    work: { speed: 'Google PageSpeed · mobil', label: 'Proiecte selectate', title: ['Lucrări recente'], open: 'Deschide', shot: 'Captură', all: () => 'Vezi mai multe proiecte', more: (n) => `Încă ${n} proiecte` },
     crm: {
       label: 'CRM la comandă', title: ['Un CRM făcut pe', 'măsura afacerii tale.'],
       lead: 'Nu te adaptezi tu la un program generic. Construim CRM-ul în jurul felului în care lucrezi: clienți, comenzi, echipă și rapoarte, într-un singur loc.',
