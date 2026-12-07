@@ -743,3 +743,9 @@ legend { font-family: var(--mono); font-size: 0.75rem; text-transform: uppercase
 .work-speed .mono { font-size: 0.68rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
 .work-speed-scores { display: flex; gap: 8px; }
 .work-speed-scores b { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 3px solid var(--accent); background: rgba(198, 255, 61, 0.08); font-family: var(--mono); font-size: 0.8rem; color: var(--accent); }
+.work-glance:hover { border-color: var(--line); }
+.work-glance ul { list-style: none; display: grid; grid-template-columns: repeat(3, auto); gap: 10px 24px; }
+@media (max-width: 520px) { .work-glance ul { grid-template-columns: 1fr 1fr; } }
+.work-glance li { display: flex; flex-direction: column; gap: 2px; }
+.work-glance b { font-family: var(--display); font-weight: 800; font-size: 1.2rem; letter-spacing: -0.02em; color: var(--accent); line-height: 1.1; }
+.work-glance li span { font-size: 0.78rem; max-width: 150px; color: var(--muted); }

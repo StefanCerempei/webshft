@@ -26,6 +26,12 @@ export default function Work({ page = false, limit }) {
               <h3>{p.title}</h3>
               <p>{p.desc}</p>
               <div className="tags"><span>{p.type}</span><span>{p.place}</span></div>
+              {p.highlights && (
+                <div className="work-speed work-glance">
+                  <span className="mono">{T.work.glance}</span>
+                  <ul>{p.highlights.map(([v, l]) => <li key={v}><b>{v}</b><span>{l}</span></li>)}</ul>
+                </div>
+              )}
               {p.speed && (
                 <a href={p.speed.url} target="_blank" rel="noopener noreferrer" className="work-speed">
                   <span className="mono">{T.work.speed}</span>
