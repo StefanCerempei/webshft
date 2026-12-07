@@ -749,3 +749,13 @@ legend { font-family: var(--mono); font-size: 0.75rem; text-transform: uppercase
 .work-glance li { display: flex; flex-direction: column; gap: 2px; }
 .work-glance b { font-family: var(--display); font-weight: 800; font-size: 1.2rem; letter-spacing: -0.02em; color: var(--accent); line-height: 1.1; }
 .work-glance li span { font-size: 0.78rem; max-width: 150px; color: var(--muted); }
+
+/* tehnologiile proiectului RELOQ */
+.crm-project > .crm-stack { grid-column: 1 / -1; }
+.crm-stack dl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px 28px; }
+.crm-stack dt { color: var(--accent); font-size: 0.7rem; margin-bottom: 10px; }
+.crm-stack dd { display: flex; flex-wrap: wrap; gap: 6px; }
+.crm-stack dd span { padding: 5px 10px; border: 1px solid var(--line); border-radius: 8px; font-size: 0.82rem; color: #c4c4be; background: var(--bg-2); }
+@media (max-width: 960px) { .crm-stack dl { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .crm-stack dl { grid-template-columns: 1fr; } }
+.tags .tag-tech { color: var(--accent); border-color: rgba(198, 255, 61, 0.3); }

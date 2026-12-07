@@ -12,15 +12,15 @@ export default function en({ P, M, CONTACT, href }) {
 
   const SERVICES = [
     { title: 'Business websites', desc: 'Fast, polished and easy to manage. They explain clearly what you do and turn visitors into customers.', tags: ['Custom design', 'CMS', 'Multilingual'], color: '#c6ff3d' },
-    { title: 'Online stores', desc: 'High-performing e-commerce with online payments, shipping and invoicing. Ready to sell from day one.', tags: ['WooCommerce', 'Shopify', 'Headless'], color: '#7b5cff' },
-    { title: 'Web apps & CRM', desc: 'Custom platforms, CRMs and dashboards that manage your customers and orders and save you hours every week.', tags: ['Custom CRM', 'React', 'Node.js'], color: '#ff5c39' },
+    { title: 'Online stores', desc: 'High-performing e-commerce with online payments integrated through Stripe (card, Apple Pay, Google Pay) or PayPal, shipping and invoicing. Ready to sell from day one.', tags: ['Stripe payments', 'WooCommerce', 'Shopify'], color: '#7b5cff' },
+    { title: 'Web apps & CRM', desc: 'Custom platforms, CRMs and dashboards that manage your customers and orders and save you hours every week. With online payments, invoices and automated emails.', tags: ['Custom CRM', 'React', 'Node.js'], color: '#ff5c39' },
     { title: 'Landing pages', desc: 'Campaign pages built for conversion, so every dollar of ad spend counts.', tags: ['CRO', 'A/B testing', 'Analytics'], color: '#3dd9ff' },
     { title: 'SEO & performance', desc: 'Technical audits, speed and Core Web Vitals, so you show up where your customers are searching.', tags: ['Core Web Vitals', 'Schema', 'Audit'], color: '#ffd23d' },
     { title: 'Maintenance & hosting', desc: 'Updates, backups, security and fast support. You run the business, we run the website.', tags: ['Daily backups', 'SSL', 'Support'], color: '#ff3d9a' },
   ]
 
   const PROJECTS = [
-    { title: 'RELOQ', desc: 'Moving booking platform with a route on the map and an instant price, plus its own CRM for managing orders and customers.', url: 'https://app.reloqmove.com/', image: '/proiecte/reloq.webp', speed: { scores: [100, 100, 100, 100], url: 'https://pagespeed.web.dev/analysis/https-app-reloqmove-com/fxmcg0uu2hilgdlfc7hgty?form_factor=mobile' }, type: 'Web app + CRM', place: 'USA' },
+    { title: 'RELOQ', desc: 'Moving booking platform with a route on the map and an instant price, plus its own CRM for managing orders and customers.', url: 'https://app.reloqmove.com/', image: '/proiecte/reloq.webp', tech: ['React', 'Node.js', 'Stripe', 'MySQL'], speed: { scores: [100, 100, 100, 100], url: 'https://pagespeed.web.dev/analysis/https-app-reloqmove-com/fxmcg0uu2hilgdlfc7hgty?form_factor=mobile' }, type: 'Web app + CRM', place: 'USA' },
     { title: 'Boston Movers', desc: 'Local moving website built as a genuinely useful resource: permit guides, neighborhood tips and quote requests.', url: 'https://callbostonmovers.com/', image: '/proiecte/boston-movers.webp', speed: { scores: [98, 98, 100, 100], url: 'https://pagespeed.web.dev/analysis/https-callbostonmovers-com/gtfu6jkbape4w8ahe6tate?form_factor=mobile' }, type: 'Website + SEO', place: 'USA' },
     { title: 'AME Renovation', desc: 'Website for turnkey interior renovations, in 4 languages (FR / EN / RO / RU), with a budget simulator.', url: 'https://ame-renovation.com/en', image: '/proiecte/ame-renovation.webp', highlights: [['4 languages', 'FR · EN · RO · RU'], ['97/100', 'mobile speed, Google PageSpeed'], ['Simulator', 'renovation budget tool']], type: 'Multilingual website', place: 'France' },
     { title: 'Acupuncturist', desc: 'Website for an acupuncture practice: services, media features, patient reviews and online booking.', url: 'https://acupuncturist.md/', image: '/proiecte/acupuncturist.webp', type: 'Clinic + booking', place: 'Moldova' },
@@ -40,6 +40,16 @@ export default function en({ P, M, CONTACT, href }) {
       facts: [['Client', 'RELOQ, moving company'], ['Market', 'USA'], ['Built', 'Booking site + CRM'], ['Status', 'Live, in daily use'], ['Google PageSpeed · mobile', '100 · 100 · 100 · 100', 'https://pagespeed.web.dev/analysis/https-app-reloqmove-com/fxmcg0uu2hilgdlfc7hgty?form_factor=mobile']],
       modules: ['Overview', 'New order', 'Tasks', 'Schedule', 'Orders', 'Drivers', 'Revenue', 'Pricing', 'Discounts', 'Customers', 'Leads', 'Team'],
       results: ['Phone and online orders in one place', 'Revenue by day, vehicle and driver', 'Prices and discounts set from the admin, no code changes', 'Leads tracked until they become orders'],
+      stack: [
+        ['Frontend', ['React 18', 'Vite', 'React Router', 'Code splitting', 'Leaflet + OpenStreetMap', 'Mobile-first', 'WCAG AA']],
+        ['Backend', ['Node.js', 'Express 5', 'MySQL / MariaDB', 'JWT in secure cookies', 'bcrypt', 'Zod', 'Helmet + CSP', 'Rate limiting']],
+        ['Payments', ['Stripe', 'Apple Pay', 'Google Pay', 'Refunds', 'Payment links', 'PayPal']],
+        ['Maps & routes', ['US Census Geocoder', 'Photon (OSM)', 'OSRM: distance and duration']],
+        ['Automation', ['PDF invoices & receipts (PDFKit)', 'Automated emails (Nodemailer)', 'Trustpilot & Google review requests']],
+        ['SEO & marketing', ['Server-side rendering', 'schema.org JSON-LD', 'Sitemap', 'Google Ads + conversions', 'Global Privacy Control']],
+        ['Dashboards', ['Customer account', 'Admin / dispatcher', 'Driver app: jobs, photos, signature']],
+        ['Hosting', ['Hostinger (Node.js)', 'GitHub']],
+      ],
     },
     features: [
       { title: 'Customers and orders in one place', desc: 'The full history of every customer, orders, statuses and notes, with no scattered spreadsheets.' },
@@ -77,7 +87,7 @@ export default function en({ P, M, CONTACT, href }) {
     { q: 'What happens after launch?', a: 'We stay with you: monitoring, updates, backups and ongoing improvements, through our maintenance plans.' },
   ]
 
-  const MARQUEE = ['Business websites', 'Online stores', 'Web apps', 'CRM', 'Landing pages', 'Technical SEO', 'UI / UX', 'Maintenance']
+  const MARQUEE = ['Business websites', 'Online stores', 'Web apps', 'CRM', 'Stripe payments', 'Landing pages', 'Technical SEO', 'UI / UX', 'Maintenance']
 
   const OFFER = {
     types: [
@@ -150,7 +160,7 @@ export default function en({ P, M, CONTACT, href }) {
       separate: 'Standalone CRM', separateDesc: 'For the business you already run, connected to your website.',
       combo: 'Website / web app + CRM', comboDesc: 'Everything from scratch: what customers see and what your team uses.',
       shots: 'Screenshots', live: 'in daily use', seeMore: 'What a CRM can do for you', usedBy: 'Already in use at', want: 'I want a CRM',
-      project: 'About the project', modules: 'Modules', results: 'What it solves', open: 'Open RELOQ',
+      project: 'About the project', modules: 'Modules', results: 'What it solves', stack: 'Tech stack', open: 'Open RELOQ',
     },
     services: { label: 'Services', title: ['Everything you need', 'to stand out.'], seeMore: 'More about our services and how we work' },
     process: { label: 'Process', title: ['Simple.', 'Transparent.', 'No surprises.'], lead: 'You always know what stage we’re at, what comes next and what it costs.' },

@@ -35,7 +35,7 @@ function CrmShowcase() {
 
 // Detalii despre proiectul din captură: ce e, ce am construit, modulele și ce rezolvă
 function CrmProject() {
-  const { name, url, about, facts, modules, results } = CRM.showcase
+  const { name, url, about, facts, modules, results, stack } = CRM.showcase
   return (
     <div className="crm-project">
       <div className="crm-project-main">
@@ -57,6 +57,17 @@ function CrmProject() {
         <ul className="crm-modules">{modules.map((m) => <li key={m}>{m}</li>)}</ul>
         <span className="mono muted">{C.results}</span>
         <ul className="crm-results">{results.map((r) => <li key={r}>{r}</li>)}</ul>
+      </div>
+      <div className="crm-stack">
+        <span className="mono muted">{C.stack}</span>
+        <dl>
+          {stack.map(([g, items]) => (
+            <div key={g}>
+              <dt className="mono">{g}</dt>
+              <dd>{items.map((t) => <span key={t}>{t}</span>)}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </div>
   )

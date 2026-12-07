@@ -13,8 +13,8 @@ export default function ro({ P, M, CONTACT, href }) {
 
   const SERVICES = [
     { title: 'Site-uri de prezentare', desc: 'Rapide, elegante și ușor de administrat. Explică clar ce faci și transformă vizitatorii în clienți.', tags: ['Design custom', 'CMS', 'Multilingv'], color: '#c6ff3d' },
-    { title: 'Magazine online', desc: 'E-commerce performant cu plăți online, curierat și facturare. Gata să vândă din prima zi.', tags: ['WooCommerce', 'Shopify', 'Headless'], color: '#7b5cff' },
-    { title: 'Aplicații web & CRM', desc: 'Platforme, CRM-uri și dashboard-uri custom care îți gestionează clienții și comenzile și îți economisesc ore în fiecare săptămână.', tags: ['CRM custom', 'React', 'Node.js'], color: '#ff5c39' },
+    { title: 'Magazine online', desc: 'E-commerce performant cu plăți online integrate prin Stripe (card, Apple Pay, Google Pay) sau PayPal, curierat și facturare. Gata să vândă din prima zi.', tags: ['Plăți Stripe', 'WooCommerce', 'Shopify'], color: '#7b5cff' },
+    { title: 'Aplicații web & CRM', desc: 'Platforme, CRM-uri și dashboard-uri custom care îți gestionează clienții și comenzile și îți economisesc ore în fiecare săptămână. Cu plăți online, facturi și emailuri automate.', tags: ['CRM custom', 'React', 'Node.js'], color: '#ff5c39' },
     { title: 'Landing pages', desc: 'Pagini de campanie optimizate pentru conversie, ca fiecare leu din reclame să conteze.', tags: ['CRO', 'A/B testing', 'Analytics'], color: '#3dd9ff' },
     { title: 'SEO & performanță', desc: 'Audit tehnic, viteză și Core Web Vitals, ca să apari acolo unde te caută clienții.', tags: ['Core Web Vitals', 'Schema', 'Audit'], color: '#ffd23d' },
     { title: 'Mentenanță & hosting', desc: 'Actualizări, backup-uri, securitate și suport rapid. Tu te ocupi de business, noi de site.', tags: ['Backup zilnic', 'SSL', 'Suport'], color: '#ff3d9a' },
@@ -22,7 +22,7 @@ export default function ro({ P, M, CONTACT, href }) {
 
   // Proiecte reale. Capturile sunt în `public/proiecte/` (1200×900)
   const PROJECTS = [
-    { title: 'RELOQ', desc: 'Platformă de rezervare a mutărilor, cu rută pe hartă și preț calculat instant, plus CRM propriu pentru gestionarea comenzilor și a clienților.', url: 'https://app.reloqmove.com/', image: '/proiecte/reloq.webp', speed: { scores: [100, 100, 100, 100], url: 'https://pagespeed.web.dev/analysis/https-app-reloqmove-com/fxmcg0uu2hilgdlfc7hgty?form_factor=mobile' }, type: 'Aplicație web + CRM', place: 'SUA' },
+    { title: 'RELOQ', desc: 'Platformă de rezervare a mutărilor, cu rută pe hartă și preț calculat instant, plus CRM propriu pentru gestionarea comenzilor și a clienților.', url: 'https://app.reloqmove.com/', image: '/proiecte/reloq.webp', tech: ['React', 'Node.js', 'Stripe', 'MySQL'], speed: { scores: [100, 100, 100, 100], url: 'https://pagespeed.web.dev/analysis/https-app-reloqmove-com/fxmcg0uu2hilgdlfc7hgty?form_factor=mobile' }, type: 'Aplicație web + CRM', place: 'SUA' },
     { title: 'Boston Movers', desc: 'Site de mutări locale construit ca resursă utilă: ghiduri de permise, sfaturi pe cartiere și cereri de ofertă.', url: 'https://callbostonmovers.com/', image: '/proiecte/boston-movers.webp', speed: { scores: [98, 98, 100, 100], url: 'https://pagespeed.web.dev/analysis/https-callbostonmovers-com/gtfu6jkbape4w8ahe6tate?form_factor=mobile' }, type: 'Prezentare + SEO', place: 'SUA' },
     { title: 'AME Renovation', desc: 'Site pentru renovări interioare la cheie, în 4 limbi (FR / EN / RO / RU), cu simulator de buget.', url: 'https://ame-renovation.com/en', image: '/proiecte/ame-renovation.webp', highlights: [['4 limbi', 'FR · EN · RO · RU'], ['97/100', 'viteză pe mobil, Google PageSpeed'], ['Simulator', 'de buget pentru renovare']], type: 'Prezentare multilingv', place: 'Franța' },
     { title: 'Acupuncturist', desc: 'Site pentru cabinet de acupunctură: servicii, apariții media, recenzii pacienți și programare online.', url: 'https://acupuncturist.md/', image: '/proiecte/acupuncturist.webp', type: 'Clinică + programări', place: 'Moldova' },
@@ -43,6 +43,16 @@ export default function ro({ P, M, CONTACT, href }) {
       facts: [['Client', 'RELOQ, firmă de mutări'], ['Piață', 'SUA'], ['Ce am făcut', 'Site de rezervări + CRM'], ['Status', 'Live, folosit zilnic'], ['Google PageSpeed · mobil', '100 · 100 · 100 · 100', 'https://pagespeed.web.dev/analysis/https-app-reloqmove-com/fxmcg0uu2hilgdlfc7hgty?form_factor=mobile']],
       modules: ['Prezentare generală', 'Comandă nouă', 'Sarcini', 'Program', 'Comenzi', 'Șoferi', 'Venituri', 'Prețuri', 'Reduceri', 'Clienți', 'Lead-uri', 'Echipă'],
       results: ['Comenzile din telefon și de pe site într-un singur loc', 'Venituri pe zi, pe vehicul și pe șofer', 'Prețuri și reduceri setate din admin, fără programator', 'Lead-urile urmărite până devin comenzi'],
+      stack: [
+        ['Frontend', ['React 18', 'Vite', 'React Router', 'Code splitting', 'Leaflet + OpenStreetMap', 'Mobile-first', 'WCAG AA']],
+        ['Backend', ['Node.js', 'Express 5', 'MySQL / MariaDB', 'JWT în cookie-uri securizate', 'bcrypt', 'Zod', 'Helmet + CSP', 'Rate limiting']],
+        ['Plăți', ['Stripe', 'Apple Pay', 'Google Pay', 'Rambursări', 'Linkuri de plată', 'PayPal']],
+        ['Hărți și rute', ['US Census Geocoder', 'Photon (OSM)', 'OSRM: distanță și durată']],
+        ['Automatizări', ['Facturi și chitanțe PDF (PDFKit)', 'Emailuri automate (Nodemailer)', 'Cereri de review Trustpilot și Google']],
+        ['SEO și marketing', ['Randare pe server', 'JSON-LD schema.org', 'Sitemap', 'Google Ads + conversii', 'Global Privacy Control']],
+        ['Panouri', ['Contul clientului', 'Admin / dispecer', 'Aplicație pentru șoferi: joburi, poze, semnătură']],
+        ['Hosting', ['Hostinger (Node.js)', 'GitHub']],
+      ],
     },
     features: [
       { title: 'Clienți și comenzi într-un loc', desc: 'Istoricul complet al fiecărui client, comenzi, statusuri și note, fără Excel-uri împrăștiate.' },
@@ -80,7 +90,7 @@ export default function ro({ P, M, CONTACT, href }) {
     { q: 'Ce se întâmplă după lansare?', a: 'Rămânem alături de tine: monitorizare, actualizări, backup-uri și îmbunătățiri continue, prin planurile de mentenanță.' },
   ]
 
-  const MARQUEE = ['Site-uri de prezentare', 'Magazine online', 'Aplicații web', 'CRM', 'Landing pages', 'SEO tehnic', 'UI / UX', 'Mentenanță']
+  const MARQUEE = ['Site-uri de prezentare', 'Magazine online', 'Aplicații web', 'CRM', 'Plăți Stripe', 'Landing pages', 'SEO tehnic', 'UI / UX', 'Mentenanță']
 
   // Pagina /oferta: configuratorul de proiect.
   // `price` = prețul de pornire al tipului. La site de prezentare, o dimensiune sau o funcție marcată
@@ -159,7 +169,7 @@ export default function ro({ P, M, CONTACT, href }) {
       separate: 'CRM separat', separateDesc: 'Pentru afacerea pe care o ai deja, legat de site-ul tău.',
       combo: 'Site / aplicație web + CRM', comboDesc: 'Totul de la zero: ce văd clienții și ce folosește echipa.',
       shots: 'Capturi', live: 'în folosință', seeMore: 'Ce poate face un CRM pentru tine', usedBy: 'Deja în folosință la', want: 'Vreau un CRM',
-      project: 'Despre proiect', modules: 'Module', results: 'Ce rezolvă', open: 'Deschide RELOQ',
+      project: 'Despre proiect', modules: 'Module', results: 'Ce rezolvă', stack: 'Tehnologii folosite', open: 'Deschide RELOQ',
     },
     services: { label: 'Servicii', title: ['Tot ce-ți trebuie', 'ca să ieși în față.'], seeMore: 'Detalii despre servicii și cum lucrăm' },
     process: { label: 'Proces', title: ['Simplu.', 'Transparent.', 'Fără surprize.'], lead: 'Știi tot timpul în ce etapă suntem, ce urmează și cât costă.' },

@@ -25,7 +25,7 @@ export default function Work({ page = false, limit }) {
               <span className="work-num mono">{String(i + 1).padStart(2, '0')}</span>
               <h3>{p.title}</h3>
               <p>{p.desc}</p>
-              <div className="tags"><span>{p.type}</span><span>{p.place}</span></div>
+              <div className="tags"><span>{p.type}</span><span>{p.place}</span>{p.tech?.map((t) => <span key={t} className="tag-tech">{t}</span>)}</div>
               {p.highlights && (
                 <div className="work-speed work-glance">
                   <span className="mono">{T.work.glance}</span>
