@@ -37,7 +37,7 @@ export default function en({ P, M, CONTACT, href }) {
         { label: 'New order', src: '/crm/comanda-noua.webp', alt: 'RELOQ CRM: new order form taken over the phone' },
       ],
       about: 'RELOQ is a moving company in the USA. We built the whole platform: customers book a move online, see the route on the map and get the price instantly, and every booking lands straight in RELOQ Dispatch, the CRM the team uses every day for orders, schedule, drivers and payments.',
-      facts: [['Client', 'RELOQ, moving company'], ['Market', 'USA'], ['Built', 'Booking site + CRM'], ['Status', 'Live, in daily use']],
+      facts: [['Client', 'RELOQ, moving company'], ['Market', 'USA'], ['Built', 'Booking site + CRM'], ['Status', 'Live, in daily use'], ['Google PageSpeed · mobile', '100 · 100 · 100 · 100', 'https://pagespeed.web.dev/analysis/https-app-reloqmove-com/fxmcg0uu2hilgdlfc7hgty?form_factor=mobile']],
       modules: ['Overview', 'New order', 'Tasks', 'Schedule', 'Orders', 'Drivers', 'Revenue', 'Pricing', 'Discounts', 'Customers', 'Leads', 'Team'],
       results: ['Phone and online orders in one place', 'Revenue by day, vehicle and driver', 'Prices and discounts set from the admin, no code changes', 'Leads tracked until they become orders'],
     },

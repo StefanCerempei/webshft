@@ -40,7 +40,7 @@ export default function ro({ P, M, CONTACT, href }) {
         { label: 'Comandă nouă', src: '/crm/comanda-noua.webp', alt: 'CRM RELOQ: formular de comandă nouă preluată telefonic' },
       ],
       about: 'RELOQ este o firmă de mutări din SUA. Am construit toată platforma: clienții rezervă mutarea online, văd ruta pe hartă și primesc prețul instant, iar fiecare rezervare ajunge direct în RELOQ Dispatch, CRM-ul pe care echipa îl folosește zilnic pentru comenzi, program, șoferi și plăți.',
-      facts: [['Client', 'RELOQ, firmă de mutări'], ['Piață', 'SUA'], ['Ce am făcut', 'Site de rezervări + CRM'], ['Status', 'Live, folosit zilnic']],
+      facts: [['Client', 'RELOQ, firmă de mutări'], ['Piață', 'SUA'], ['Ce am făcut', 'Site de rezervări + CRM'], ['Status', 'Live, folosit zilnic'], ['Google PageSpeed · mobil', '100 · 100 · 100 · 100', 'https://pagespeed.web.dev/analysis/https-app-reloqmove-com/fxmcg0uu2hilgdlfc7hgty?form_factor=mobile']],
       modules: ['Prezentare generală', 'Comandă nouă', 'Sarcini', 'Program', 'Comenzi', 'Șoferi', 'Venituri', 'Prețuri', 'Reduceri', 'Clienți', 'Lead-uri', 'Echipă'],
       results: ['Comenzile din telefon și de pe site într-un singur loc', 'Venituri pe zi, pe vehicul și pe șofer', 'Prețuri și reduceri setate din admin, fără programator', 'Lead-urile urmărite până devin comenzi'],
     },

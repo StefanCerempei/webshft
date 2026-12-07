@@ -43,7 +43,12 @@ function CrmProject() {
         <h3>{name}</h3>
         <p>{about}</p>
         <dl className="crm-facts">
-          {facts.map(([k, v]) => <div key={k}><dt className="mono">{k}</dt><dd>{v}</dd></div>)}
+          {facts.map(([k, v, link]) => (
+            <div key={k} className={link ? 'crm-fact-wide' : undefined}>
+              <dt className="mono">{k}</dt>
+              <dd>{link ? <a href={link} target="_blank" rel="noopener noreferrer">{v} ↗</a> : v}</dd>
+            </div>
+          ))}
         </dl>
         <a href={url} target="_blank" rel="noreferrer" className="btn btn-ghost">{C.open} <Arrow /></a>
       </div>

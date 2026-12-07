@@ -303,6 +303,9 @@ main { overflow-x: clip; }
 .crm-facts > div { background: var(--bg-2); padding: 14px 16px; }
 .crm-facts dt { color: var(--muted); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px; }
 .crm-facts dd { font-weight: 600; }
+.crm-fact-wide { grid-column: 1 / -1; }
+.crm-fact-wide dd a { font-family: var(--mono); color: var(--accent); }
+.crm-fact-wide dd a:hover { text-decoration: underline; }
 .crm-modules { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
 .crm-modules li { padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; font-size: 0.88rem; color: #c4c4be; }
 .crm-results { list-style: none; display: grid; gap: 10px; }
