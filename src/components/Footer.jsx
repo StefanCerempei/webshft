@@ -1,4 +1,5 @@
 import { ABOUT_HREF, CONTACT, LEGAL, NAV, OFFER, OFFER_HREF, T, TERMS_HREF, WA_HREF, href } from '../data.js'
+import LogoMark from './LogoMark.jsx'
 import LangSwitch from './LangSwitch.jsx'
 import { Arrow } from './Hero.jsx'
 import { scrollTo } from '../utils.js'
@@ -11,7 +12,7 @@ export default function Footer({ page }) {
     <footer className="footer">
       <div className="wrap footer-top">
         <div className="footer-brand">
-          <a href={href('acasa')} className="footer-mark" aria-label="webshft">web<span>shft</span></a>
+          <a href={href('acasa')} className="footer-mark" aria-label="webshft"><LogoMark size={40} />web<span>shft</span></a>
           <p>{F.tagline}</p>
           <span className="pill"><i className="pulse" />{T.hero.pill}</span>
           <a href={OFFER_HREF} className="btn btn-accent">{F.offer} <Arrow /></a>

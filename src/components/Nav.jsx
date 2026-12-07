@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, m, useMotionValueEvent, useScroll } from 'motion/react'
 import { CONTACT, NAV, OFFER_HREF, T, href } from '../data.js'
+import LogoMark from './LogoMark.jsx'
 import LangSwitch from './LangSwitch.jsx'
 
 const N = T.nav
@@ -45,7 +46,7 @@ export default function Nav({ page }) {
         animate={{ y: hidden ? '-110%' : '0%' }}
         transition={{ duration: 0.5, ease }}
       >
-        <a href={href('acasa')} className="logo">web<span>shft</span></a>
+        <a href={href('acasa')} className="logo"><LogoMark />web<span>shft</span></a>
         <nav className="nav-links">
           {NAV.map((n) => (
             <a key={n.href} href={n.href} className={isActive(n.href) ? 'active' : ''} aria-current={isActive(n.href) ? 'page' : undefined}>
@@ -72,7 +73,7 @@ export default function Nav({ page }) {
             transition={{ duration: 0.35, ease }}
           >
             <div className="mm-top">
-              <a href={href('acasa')} className="logo">web<span>shft</span></a>
+              <a href={href('acasa')} className="logo"><LogoMark />web<span>shft</span></a>
               <button className="mm-close" aria-label={N.close} onClick={() => setOpen(false)}>
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
               </button>

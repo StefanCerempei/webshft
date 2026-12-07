@@ -74,7 +74,7 @@ function organization(lang, c) {
     legalName: LEGAL.name,
     ...(LEGAL.cui ? { taxID: LEGAL.cui } : {}),
     url: `${SITE}/`,
-    logo: `${SITE}/favicon.svg`,
+    logo: `${SITE}/logo.png`,
     image: `${SITE}/favicon.svg`,
     description: l.orgDesc,
     email: CONTACT.email,

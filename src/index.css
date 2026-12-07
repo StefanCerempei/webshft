@@ -93,7 +93,7 @@ img { display: block; max-width: 100%; }
   border-bottom: 1px solid transparent;
 }
 .nav.scrolled { background: rgba(10, 10, 10, 0.7); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); padding-block: 14px; border-color: var(--line); }
-.logo { font-family: var(--display); font-weight: 800; font-size: 1.5rem; letter-spacing: -0.02em; position: relative; z-index: 120; }
+.logo { display: inline-flex; align-items: center; font-family: var(--display); font-weight: 800; font-size: 1.5rem; letter-spacing: -0.02em; position: relative; z-index: 120; }
 .logo span { color: var(--accent); font-style: italic; }
 .nav-links { display: flex; gap: 6px; padding: 6px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255, 255, 255, 0.03); }
 .nav-links a { padding: 8px 16px; border-radius: 999px; font-size: 0.92rem; overflow: hidden; transition: background 0.3s; }
@@ -564,7 +564,8 @@ legend { font-family: var(--mono); font-size: 0.75rem; text-transform: uppercase
 .footer { background: var(--bg-2); overflow: hidden; padding-top: 80px; border-top: 1px solid var(--line); }
 .footer-top { display: grid; grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr)); gap: 40px; }
 .footer-top .footer-brand { gap: 18px; padding-right: 24px; }
-.footer-mark { font-family: var(--display); font-weight: 800; font-size: 2rem; letter-spacing: -0.03em; }
+.logo-mark { flex: none; margin-right: 10px; }
+.footer-mark { display: inline-flex; align-items: center; font-family: var(--display); font-weight: 800; font-size: 2rem; letter-spacing: -0.03em; }
 .footer-mark span { color: var(--accent); font-style: italic; }
 .footer-brand p { color: var(--muted); max-width: 36ch; }
 .footer-top small { font-size: 0.88rem; }
