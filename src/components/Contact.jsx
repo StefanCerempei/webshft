@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { CONTACT, T, href } from '../data.js'
 import { Label, SplitLines } from './Reveal.jsx'
 import { Arrow } from './Hero.jsx'
+import { sendLead } from '../lead.js'
 
 const C = T.contact
 const TYPES = C.types
@@ -14,16 +15,26 @@ export default function Contact({ page = false }) {
 
   const toggle = (t) => setTypes((s) => (s.includes(t) ? s.filter((x) => x !== t) : [...s, t]))
 
-  // TODO: conectează la un serviciu de formulare (Formspree, Resend, API propriu)
-  const submit = (e) => {
+  const [busy, setBusy] = useState(false)
+
+  // trimite cererea în CRM (api/lead.php); dacă serverul nu răspunde, deschide emailul ca rezervă
+  const submit = async (e) => {
     e.preventDefault()
-    const f = new FormData(e.currentTarget)
-    const name = f.get('name')?.trim(), email = f.get('email')?.trim()
+    if (busy) return
+    const form = e.currentTarget
+    const f = new FormData(form)
+    const name = f.get('name')?.trim(), email = f.get('email')?.trim(), msg = f.get('msg')?.trim() || ''
     if (!name || !/^\S+@\S+\.\S+$/.test(email)) { setStatus(C.err); return }
+    setBusy(true); setStatus(C.sending)
+    const res = await sendLead({ source: 'contact', name, email, services: types, budget, message: msg, website: f.get('website') })
+    setBusy(false)
+    if (res === 'ok') { setStatus(C.thanks); form.reset(); setTypes([]); return }
+    if (res === 'invalid') { setStatus(C.err); return }
+    if (res === 'rate') { setStatus(C.rate); return }
     const L = C.body
-    const body = `${L.name}: ${name}\n${L.email}: ${email}\n${L.services}: ${types.join(', ') || '—'}\n${L.budget}: ${budget}\n\n${f.get('msg')}`
+    const body = `${L.name}: ${name}\n${L.email}: ${email}\n${L.services}: ${types.join(', ') || '—'}\n${L.budget}: ${budget}\n\n${msg}`
+    setStatus(C.fallback)
     window.location.href = `mailto:${CONTACT.email}?subject=${encodeURIComponent(C.subject(name))}&body=${encodeURIComponent(body)}`
-    setStatus(C.thanks)
   }
 
   return (
@@ -72,8 +83,10 @@ export default function Contact({ page = false }) {
               <label className="field"><input name="email" type="email" placeholder=" " toolparamdescription={C.toolEmail} /><span>{C.email}</span></label>
             </div>
             <label className="field"><textarea id="f-msg" name="msg" rows="4" placeholder=" " toolparamdescription={C.toolMsg} /><span>{C.about}</span></label>
+            {/* capcană pentru roboți: oamenii nu văd câmpul și îl lasă gol */}
+            <input className="hp" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
             <div className="form-foot">
-              <button type="submit" className="btn btn-accent btn-lg">{C.send} <Arrow /></button>
+              <button type="submit" className="btn btn-accent btn-lg" disabled={busy}>{C.send} <Arrow /></button>
               <p className="form-status" role="status">{status}</p>
             </div>
           </form>

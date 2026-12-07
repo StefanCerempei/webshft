@@ -6,6 +6,7 @@ const O = T.offer
 import { Label } from './Reveal.jsx'
 import { Arrow } from './Hero.jsx'
 import { scrollTo } from '../utils.js'
+import { sendLead } from '../lead.js'
 
 const ease = [0.22, 1, 0.36, 1]
 const fade = (delay = 0) => ({ initial: { opacity: 0, y: 24 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.9, ease, delay } })
@@ -83,16 +84,29 @@ export default function Offer() {
     ...summary.map(([k, v]) => `${k}: ${v}`),
   ].join('\n')
 
-  // TODO: conectează la un serviciu de formulare (Formspree, Resend, API propriu)
-  const submit = (e) => {
+  const [busy, setBusy] = useState(false)
+
+  // trimite cererea în CRM (api/lead.php); dacă serverul nu răspunde, deschide emailul ca rezervă
+  const submit = async (e) => {
     e.preventDefault()
+    if (busy) return
     if (!t) { setStatus(O.errType); return }
-    const f = new FormData(e.currentTarget)
-    const name = f.get('name')?.trim(), email = f.get('email')?.trim(), phone = f.get('phone')?.trim()
+    const form = e.currentTarget
+    const f = new FormData(form)
+    const name = f.get('name')?.trim(), email = f.get('email')?.trim(), phone = f.get('phone')?.trim() || '', msg = f.get('msg')?.trim() || ''
     if (!name || !/^\S+@\S+\.\S+$/.test(email)) { setStatus(O.err); return }
-    const body = `${O.body.name}: ${name}\n${O.body.email}: ${email}\n${O.body.phone}: ${phone || '—'}\n\n${configText()}\n\n${f.get('msg') || ''}`
+    setBusy(true); setStatus(O.sending)
+    const res = await sendLead({
+      source: 'oferta', name, email, phone, message: msg, website: f.get('website'),
+      project: plan.name, estimate: fmt(plan.price), details: configText(),
+    })
+    setBusy(false)
+    if (res === 'ok') { setStatus(O.thanks); form.reset(); return }
+    if (res === 'invalid') { setStatus(O.err); return }
+    if (res === 'rate') { setStatus(O.rate); return }
+    const body = `${O.body.name}: ${name}\n${O.body.email}: ${email}\n${O.body.phone}: ${phone || '—'}\n\n${configText()}\n\n${msg}`
+    setStatus(O.fallback)
     window.location.assign(`mailto:${CONTACT.email}?subject=${encodeURIComponent(O.subject(t.title, name))}&body=${encodeURIComponent(body)}`)
-    setStatus(O.thanks)
   }
 
   const copy = async () => {
@@ -208,7 +222,8 @@ export default function Offer() {
               </div>
               <label className="field"><input name="phone" type="tel" placeholder=" " autoComplete="tel" /><span>{O.phone}</span></label>
               <label className="field"><textarea name="msg" rows="1" placeholder=" " /><span>{O.msg}</span></label>
-              <button type="submit" className="btn btn-accent btn-lg" disabled={!t}>{O.send} <Arrow /></button>
+              <input className="hp" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+              <button type="submit" className="btn btn-accent btn-lg" disabled={!t || busy}>{O.send} <Arrow /></button>
               <button type="button" className="osum-copy mono" onClick={copy} disabled={!t}>{O.copy}</button>
               <p className="form-status" role="status">{status}</p>
             </form>

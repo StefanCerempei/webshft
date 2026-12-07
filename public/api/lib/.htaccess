@@ -1,0 +1,2 @@
+# Fișierele din lib/ sunt doar incluse de alte scripturi, nu se accesează din browser
+Require all denied
