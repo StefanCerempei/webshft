@@ -137,7 +137,7 @@ export default function ro({ P, M, CONTACT, href }) {
       ] },
       { title: 'Datele pe care ni le trimiți', text: [
         'Formularul de contact nu salvează date pe site: deschide aplicația ta de email cu mesajul completat, iar tu decizi dacă îl trimiți. Datele din mesajele primite (nume, email, detaliile proiectului) le folosim doar ca să îți răspundem și să pregătim oferta.',
-        'Site-ul încarcă fonturi de la Google Fonts, deci browserul tău se conectează la serverele Google când deschizi pagina.',
+        'Fonturile sunt găzduite pe serverul nostru, deci browserul tău nu se conectează la servere terțe (de exemplu Google Fonts) când deschizi pagina.',
       ] },
       { title: 'Proiecte din portofoliu', text: ['Proiectele prezentate sunt realizate de webshft pentru clienții lor. Numele, siglele și capturile aparțin clienților respectivi și sunt afișate ca exemple de lucru. Linkurile duc la site-uri externe, pentru conținutul cărora nu răspundem.'] },
       { title: 'Conținutul site-ului', text: ['Textele, designul și codul acestui site aparțin webshft. Le poți cita sau trimite mai departe cu link către sursă, dar nu le poți copia integral în alt site.'] },
@@ -151,6 +151,7 @@ export default function ro({ P, M, CONTACT, href }) {
     nav: { offer: 'Calculează prețul', talk: 'Hai să vorbim', open: 'Deschide meniul', close: 'Închide meniul', menu: 'Meniu', home: 'Acasă', offerHint: 'Preț orientativ în 1 minut' },
     hero: { pill: 'Disponibil pentru proiecte noi', t1: 'Facem ', t2: 'shift-ul', t3: ' către un web care ', t4: 'vinde.', lead: 'Site-uri de prezentare, magazine online și aplicații web — rapide, memorabile și construite să transforme vizitatorii în clienți.', offer: 'Calculează prețul', work: 'Vezi proiectele' },
     stats: [['<1s', 'timp de încărcare țintă'], ['95+', 'scor Lighthouse'], ['100%', 'cod custom, fără șabloane'], ['24h', 'răspuns la orice cerere']],
+    speed: { label: 'Testat cu Google PageSpeed · mobil', note: 'Scorul acestui site. Așa construim și site-urile clienților.', live: 'Vezi raportul complet', metrics: ['Performanță', 'Accesibilitate', 'Bune practici', 'SEO'] },
     work: { label: 'Proiecte selectate', title: ['Lucrări recente'], open: 'Deschide', shot: 'Captură', all: () => 'Vezi mai multe proiecte', more: (n) => `Încă ${n} proiecte` },
     crm: {
       label: 'CRM la comandă', title: ['Un CRM făcut pe', 'măsura afacerii tale.'],

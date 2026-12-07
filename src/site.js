@@ -45,3 +45,6 @@ export const formatNumber = (n, lang) => String(n).replace(/\B(?=(\d{3})+(?!\d))
 export function prices(lang) {
   return Object.fromEntries(Object.entries(PRICE_VALUES).map(([k, v]) => [k, formatNumber(v, lang)]))
 }
+
+// Scorurile Google PageSpeed (mobil) ale site-ului, afișate sub statistici. Actualizează-le după un test nou.
+export const PAGESPEED = { scores: [99, 100, 100, 100], url: 'https://pagespeed.web.dev/analysis/https-webshft-online/r1nfxsqnauvx993zyprdjj?form_factor=mobile' }

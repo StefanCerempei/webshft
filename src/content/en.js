@@ -129,7 +129,7 @@ export default function en({ P, M, CONTACT, href }) {
       ] },
       { title: 'The data you send us', text: [
         'The contact form does not store any data on the website: it opens your email app with the message filled in, and you decide whether to send it. We use the data in the messages we receive (name, email, project details) only to reply and prepare the quote.',
-        'The website loads fonts from Google Fonts, so your browser connects to Google’s servers when you open the page.',
+        'Fonts are hosted on our own server, so your browser does not connect to third-party servers (such as Google Fonts) when you open the page.',
       ] },
       { title: 'Portfolio projects', text: ['The projects shown were built by webshft for its clients. The names, logos and screenshots belong to those clients and are shown as examples of our work. Links lead to external websites whose content we are not responsible for.'] },
       { title: 'Website content', text: ['The copy, design and code of this website belong to webshft. You may quote or share them with a link to the source, but you may not copy them in full to another website.'] },
@@ -142,6 +142,7 @@ export default function en({ P, M, CONTACT, href }) {
     nav: { offer: 'Get a price', talk: 'Let’s talk', open: 'Open menu', close: 'Close menu', menu: 'Menu', home: 'Home', offerHint: 'Ballpark price in 1 minute' },
     hero: { pill: 'Available for new projects', t1: 'We make the ', t2: 'shift', t3: ' to a web that ', t4: 'sells.', lead: 'Business websites, online stores and web apps that are fast, memorable and built to turn visitors into customers.', offer: 'Get a price', work: 'See our work' },
     stats: [['<1s', 'target load time'], ['95+', 'Lighthouse score'], ['100%', 'custom code, no templates'], ['24h', 'reply to every request']],
+    speed: { label: 'Tested with Google PageSpeed · mobile', note: 'This site’s own score. We build client sites the same way.', live: 'See the full report', metrics: ['Performance', 'Accessibility', 'Best practices', 'SEO'] },
     work: { label: 'Selected projects', title: ['Recent work'], open: 'Open', shot: 'Screenshot of', all: () => 'See more projects', more: (n) => `+${n} more projects` },
     crm: {
       label: 'Custom CRM', title: ['A CRM built', 'around your business.'],

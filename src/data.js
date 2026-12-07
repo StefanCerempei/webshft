@@ -5,7 +5,7 @@
 //   - contact, prețuri, mentenanță (comune ambelor limbi): src/site.js
 //   - adresele paginilor în fiecare limbă: src/i18n.js
 import { PATHS, langFromPath } from './i18n.js'
-import { CONTACT, LEGAL, MAINTENANCE_VALUE, formatNumber, prices } from './site.js'
+import { CONTACT, LEGAL, PAGESPEED, MAINTENANCE_VALUE, formatNumber, prices } from './site.js'
 import ro from './content/ro.js'
 import en from './content/en.js'
 
@@ -22,7 +22,7 @@ export function content(lang) {
 export const LANG = typeof window !== 'undefined' ? langFromPath(window.location.pathname) : 'ro'
 const C = content(LANG)
 
-export { CONTACT, LEGAL }
+export { CONTACT, LEGAL, PAGESPEED }
 export const href = C.href
 export const { NAV, SERVICES, PROJECTS, CRM, PROCESS, PLANS, FAQ, MARQUEE, OFFER, ABOUT, TERMS, T, PRICES, MAINTENANCE_FROM } = C
 export const OFFER_HREF = href('oferta')

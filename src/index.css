@@ -201,6 +201,24 @@ main { overflow-x: clip; }
 .sec-head { margin-bottom: clamp(48px, 7vw, 96px); }
 
 .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.speed {
+  margin-top: clamp(36px, 5vw, 56px); display: flex; align-items: center; justify-content: space-between; gap: 28px; flex-wrap: wrap;
+  padding: clamp(20px, 3vw, 28px) clamp(20px, 3vw, 32px); border: 1px solid var(--line); border-radius: 22px;
+  background: radial-gradient(ellipse 50% 140% at 100% 50%, rgba(198, 255, 61, 0.08), transparent 70%), var(--bg-2);
+}
+.speed-text { display: flex; flex-direction: column; gap: 8px; max-width: 380px; }
+.speed-text .mono { font-size: 0.74rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.08em; }
+.speed-text p { color: var(--muted); font-size: 0.95rem; }
+.speed-text a { align-self: flex-start; font-weight: 600; font-size: 0.92rem; border-bottom: 1px solid var(--accent); padding-bottom: 2px; transition: color 0.3s; }
+.speed-text a:hover { color: var(--accent); }
+.speed-gauges { display: flex; gap: clamp(14px, 3vw, 32px); }
+.gauge { position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; width: 78px; text-align: center; }
+.gauge svg { transform: rotate(-90deg); }
+.gauge-bg { fill: rgba(198, 255, 61, 0.08); stroke: rgba(198, 255, 61, 0.15); stroke-width: 4; }
+.gauge-val { fill: none; stroke: var(--accent); stroke-width: 4; stroke-linecap: round; }
+.gauge b { position: absolute; top: 0; height: 64px; display: grid; place-items: center; font-family: var(--mono); font-size: 1.05rem; color: var(--accent); }
+.gauge span { font-family: var(--mono); font-size: 0.66rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; line-height: 1.3; }
+@media (max-width: 520px) { .speed-gauges { width: 100%; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; } .gauge { width: auto; } .gauge span { font-size: 0.56rem; letter-spacing: 0; } .gauge svg { width: 56px; height: 56px; } .gauge b { height: 56px; font-size: 0.95rem; } }
 .stat b { display: block; font-family: var(--display); font-size: clamp(2rem, 3.6vw, 3rem); font-weight: 700; letter-spacing: -0.025em; line-height: 1; }
 .stat span { display: block; margin-top: 10px; font-family: var(--mono); font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
 
