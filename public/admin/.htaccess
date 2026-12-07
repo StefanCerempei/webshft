@@ -1,0 +1,5 @@
+# lib.php e doar inclus de index.php și api.php
+<Files "lib.php">
+  Require all denied
+</Files>
+AddType application/manifest+json .webmanifest

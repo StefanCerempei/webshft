@@ -69,6 +69,42 @@ function migrate(PDO $pdo): void
         ip_hash CHAR(64) NOT NULL,
         at DATETIME NOT NULL
     )$tail");
+    // istoricul fiecărei cereri (creată, status schimbat, notă, valoare...)
+    $pdo->exec("CREATE TABLE IF NOT EXISTS activity (
+        id $id,
+        lead_id INT NOT NULL,
+        at DATETIME NOT NULL,
+        kind VARCHAR(20) NOT NULL,
+        text TEXT
+    )$tail");
+    // coloane adăugate după prima versiune (se adaugă singure în tabelele existente)
+    add_columns($pdo, 'leads', [
+        'deal_value' => 'INT NULL',
+        'follow_up' => 'DATE NULL',
+        'seen_at' => 'DATETIME NULL',
+    ]);
+}
+
+function add_columns(PDO $pdo, string $table, array $cols): void
+{
+    $q = $pdo->query("SELECT * FROM $table LIMIT 0");
+    $have = [];
+    for ($i = 0; $i < $q->columnCount(); $i++) $have[] = $q->getColumnMeta($i)['name'];
+    foreach ($cols as $name => $def) {
+        if (!in_array($name, $have, true)) $pdo->exec("ALTER TABLE $table ADD COLUMN $name $def");
+    }
+}
+
+function log_activity(int $leadId, string $kind, string $text = ''): void
+{
+    db()->prepare('INSERT INTO activity (lead_id, at, kind, text) VALUES (?, ?, ?, ?)')
+        ->execute([$leadId, now(), $kind, mb_substr($text, 0, 2000)]);
+}
+
+// primul număr dintr-un text de tipul „€1.200” sau „€500–1.500” (pentru valoarea estimată)
+function euros(?string $s): int
+{
+    return preg_match('/\d[\d.,\s]*/', (string) $s, $m) ? (int) preg_replace('/\D/', '', $m[0]) : 0;
 }
 
 function now(): string
@@ -109,6 +145,8 @@ function h(?string $s): string
 {
     return htmlspecialchars((string) $s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
+
+const SOURCES = ['contact' => 'Formular de contact', 'oferta' => 'Calculator de preț', 'manual' => 'Adăugată manual'];
 
 const STATUSES = [
     'nou' => 'Nou',

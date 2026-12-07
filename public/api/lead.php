@@ -52,6 +52,7 @@ try {
             $lead['budget'], $lead['project'], $lead['estimate'], $lead['details'], $lead['message'], 'nou', '',
             ip_hash(), clip($_SERVER['HTTP_USER_AGENT'] ?? '', 255)]);
     $id = (int) db()->lastInsertId();
+    log_activity($id, 'created', $lead['source'] === 'oferta' ? 'Cerere din calculatorul de preț' : 'Cerere din formularul de contact');
 } catch (Throwable $e) {
     error_log('webshft lead: ' . $e->getMessage());
     out(500, ['ok' => false, 'error' => 'server']);

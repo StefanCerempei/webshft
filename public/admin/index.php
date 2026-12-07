@@ -1,46 +1,13 @@
 <?php
 // Mini-CRM webshft: https://webshft.online/admin/
-// Vezi cererile venite de pe site, schimbi statusul, scrii notițe, exporți în CSV.
+// Panou cu statistici, lista cererilor, pipeline (Kanban), detaliu cu istoric, adăugare manuală, export CSV.
 declare(strict_types=1);
-require __DIR__ . '/../api/lib/app.php';
-
-header('X-Robots-Tag: noindex, nofollow');
-header('Cache-Control: no-store');
-header('X-Frame-Options: DENY');
-header('Referrer-Policy: same-origin');
-header("Content-Security-Policy: default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; form-action 'self'; frame-ancestors 'none'");
-
-$https = ($_SERVER['HTTPS'] ?? '') !== '' && $_SERVER['HTTPS'] !== 'off';
-session_name('wsadmin');
-session_set_cookie_params(['lifetime' => 0, 'path' => '/admin/', 'secure' => $https, 'httponly' => true, 'samesite' => 'Strict']);
-session_start();
+require __DIR__ . '/lib.php';
 
 $cfg = config();
-$TZ = new DateTimeZone('Europe/Bucharest');
-function local(string $utc): string
-{
-    global $TZ;
-    return (new DateTimeImmutable($utc, new DateTimeZone('UTC')))->setTimezone($TZ)->format('d.m.Y H:i');
-}
-function csrf(): string
-{
-    return $_SESSION['csrf'] ??= bin2hex(random_bytes(16));
-}
-function check_csrf(): void
-{
-    if (!hash_equals($_SESSION['csrf'] ?? '', (string) ($_POST['csrf'] ?? ''))) {
-        http_response_code(400);
-        exit('Sesiune expirată. Reîncarcă pagina.');
-    }
-}
-function go(string $to = './'): never
-{
-    header("Location: $to");
-    exit;
-}
+$action = $_POST['action'] ?? '';
 
 // ---------- autentificare ----------
-$action = $_POST['action'] ?? '';
 $error = '';
 if ($action === 'login') {
     check_csrf();
@@ -52,7 +19,8 @@ if ($action === 'login') {
         if ($okUser && $okPass) {
             session_regenerate_id(true);
             $_SESSION['admin'] = true;
-            go('./' . (isset($_GET['id']) ? '?id=' . (int) $_GET['id'] : ''));
+            $next = (string) ($_POST['next'] ?? '');
+            go(preg_match('#^\./\?[\w=&%-]*$#', $next) ? $next : './');
         }
         note_attempt('login');
         $error = 'Utilizator sau parolă greșită.';
@@ -64,235 +32,395 @@ if (isset($_GET['logout'])) {
     go();
 }
 
-$logged = !empty($_SESSION['admin']);
+if (!logged()) {
+    $next = './' . (!empty($_SERVER['QUERY_STRING']) ? '?' . $_SERVER['QUERY_STRING'] : '');
+    ?><!doctype html>
+<html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#0a0a0a"><title>Autentificare · webshft CRM</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="<?= asset('fonts.css') ?>"><link rel="stylesheet" href="<?= asset('admin.css') ?>"></head>
+<body class="login-page"><div class="glow" aria-hidden="true"></div>
+<form class="login card" method="post">
+    <img src="/favicon.svg" width="56" height="56" alt="" class="login-logo">
+    <h1>web<i>shft</i> <span>CRM</span></h1>
+    <p class="muted">Intră ca să vezi cererile de pe site.</p>
+    <?php if ($error): ?><div class="flash err"><?= h($error) ?></div><?php endif; ?>
+    <input type="hidden" name="action" value="login"><input type="hidden" name="csrf" value="<?= h(csrf()) ?>"><input type="hidden" name="next" value="<?= h($next) ?>">
+    <label class="fl"><span>Utilizator</span><input name="user" autocomplete="username" required autofocus></label>
+    <label class="fl"><span>Parolă</span><input name="pass" type="password" autocomplete="current-password" required></label>
+    <button class="btn btn-lg">Intră <?= icon('chev-r', 18) ?></button>
+</form></body></html><?php
+    exit;
+}
 
-// ---------- acțiuni ----------
-if ($logged && $action === 'save') {
+// ---------- acțiuni (formulare) ----------
+if ($action === 'save') {
     check_csrf();
     $id = (int) ($_POST['id'] ?? 0);
-    $status = array_key_exists($_POST['status'] ?? '', STATUSES) ? $_POST['status'] : 'nou';
-    db()->prepare('UPDATE leads SET status = ?, notes = ?, updated_at = ? WHERE id = ?')
-        ->execute([$status, clip($_POST['notes'] ?? '', 10000), now(), $id]);
+    $q = db()->prepare('SELECT * FROM leads WHERE id = ?');
+    $q->execute([$id]);
+    $old = $q->fetch();
+    if (!$old) go();
+    $status = array_key_exists($_POST['status'] ?? '', STATUSES) ? $_POST['status'] : $old['status'];
+    $value = trim((string) ($_POST['deal_value'] ?? ''));
+    $value = $value === '' ? null : max(0, (int) preg_replace('/\D/', '', $value));
+    $follow = preg_match('/^\d{4}-\d{2}-\d{2}$/', (string) ($_POST['follow_up'] ?? '')) ? $_POST['follow_up'] : null;
+    $notes = clip($_POST['notes'] ?? '', 10000);
+    db()->prepare('UPDATE leads SET status = ?, deal_value = ?, follow_up = ?, notes = ?, updated_at = ? WHERE id = ?')
+        ->execute([$status, $value, $follow, $notes, now(), $id]);
+    if ($status !== $old['status']) log_activity($id, 'status', STATUSES[$old['status']] . ' → ' . STATUSES[$status]);
+    if ((string) $value !== (string) ($old['deal_value'] ?? '')) log_activity($id, 'value', $value === null ? 'Valoare ștearsă' : 'Valoare: ' . eur($value));
+    if ($follow !== $old['follow_up']) log_activity($id, 'follow', $follow ? 'Revino pe ' . date('d.m.Y', strtotime($follow)) : 'Reamintire ștearsă');
+    if ($notes !== (string) $old['notes']) log_activity($id, 'notes', 'Notițe actualizate');
     go("./?id=$id&saved=1");
 }
-if ($logged && $action === 'delete') {
+if ($action === 'note') {
     check_csrf();
-    db()->prepare('DELETE FROM leads WHERE id = ?')->execute([(int) ($_POST['id'] ?? 0)]);
-    go('./?deleted=1');
+    $id = (int) ($_POST['id'] ?? 0);
+    $text = clip($_POST['text'] ?? '', 2000);
+    if ($text !== '') log_activity($id, 'note', $text);
+    go("./?id=$id#istoric");
 }
-if ($logged && isset($_GET['export'])) {
+if ($action === 'delete') {
+    check_csrf();
+    $id = (int) ($_POST['id'] ?? 0);
+    db()->prepare('DELETE FROM leads WHERE id = ?')->execute([$id]);
+    db()->prepare('DELETE FROM activity WHERE lead_id = ?')->execute([$id]);
+    go('./?p=leads&deleted=1');
+}
+if ($action === 'create') {
+    check_csrf();
+    $name = clip($_POST['name'] ?? '', 120);
+    if ($name === '') go('./?p=new&err=1');
+    $t = now();
+    $value = trim((string) ($_POST['deal_value'] ?? ''));
+    db()->prepare('INSERT INTO leads (created_at, updated_at, source, lang, name, email, phone, services, budget, project, estimate, details, message, status, notes, ip_hash, user_agent, deal_value, follow_up, seen_at)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
+        ->execute([$t, $t, 'manual', ($_POST['lang'] ?? 'ro') === 'en' ? 'en' : 'ro', $name, clip($_POST['email'] ?? '', 190), clip($_POST['phone'] ?? '', 40),
+            '', '', clip($_POST['project'] ?? '', 160), '', '', clip($_POST['message'] ?? '', 5000),
+            array_key_exists($_POST['status'] ?? '', STATUSES) ? $_POST['status'] : 'contactat', '', '', '',
+            $value === '' ? null : (int) preg_replace('/\D/', '', $value),
+            preg_match('/^\d{4}-\d{2}-\d{2}$/', (string) ($_POST['follow_up'] ?? '')) ? $_POST['follow_up'] : null, $t]);
+    $id = (int) db()->lastInsertId();
+    log_activity($id, 'created', 'Adăugată manual');
+    go("./?id=$id");
+}
+if (isset($_GET['export'])) {
     header('Content-Type: text/csv; charset=utf-8');
     header('Content-Disposition: attachment; filename="webshft-cereri-' . date('Y-m-d') . '.csv"');
     $out = fopen('php://output', 'w');
     fwrite($out, "\xEF\xBB\xBF");
-    $cols = ['id', 'created_at', 'source', 'lang', 'name', 'email', 'phone', 'services', 'budget', 'project', 'estimate', 'details', 'message', 'status', 'notes'];
+    $cols = ['id', 'created_at', 'source', 'lang', 'name', 'email', 'phone', 'services', 'budget', 'project', 'estimate', 'deal_value', 'status', 'follow_up', 'details', 'message', 'notes'];
     fputcsv($out, $cols);
-    foreach (db()->query('SELECT ' . implode(',', $cols) . ' FROM leads ORDER BY id DESC') as $r) fputcsv($out, $r);
+    foreach (db()->query('SELECT ' . implode(',', $cols) . ' FROM leads ORDER BY id DESC') as $r) {
+        $r['created_at'] = local($r['created_at']);
+        $r['status'] = STATUSES[$r['status']] ?? $r['status'];
+        fputcsv($out, $r);
+    }
     exit;
 }
 
-// ---------- pagini ----------
-function layout(string $title, string $body): never
-{
-    ?><!doctype html>
-<html lang="ro">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<title><?= h($title) ?> · webshft CRM</title>
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<style>
-:root{--bg:#0a0a0a;--bg2:#141414;--bg3:#1c1c1c;--line:#2a2a2a;--ink:#f2f2ee;--muted:#9a9a94;--acc:#c6ff3d;--red:#ff5c5c}
-*{box-sizing:border-box;margin:0}
-body{background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-a{color:inherit}
-.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
-header{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(10,10,10,.9);backdrop-filter:blur(8px);z-index:5}
-header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.15rem;text-decoration:none}
-.brand i{color:var(--acc);font-style:italic}.brand small{color:var(--muted);font-weight:500;font-size:.8rem;margin-left:4px}
-.top-links{display:flex;gap:16px;font-size:.9rem;color:var(--muted)}
-.top-links a{text-decoration:none}.top-links a:hover{color:var(--acc)}
-main{padding:32px 0 60px}
-h1{font-size:1.6rem;letter-spacing:-.02em;margin-bottom:18px}
-.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
-.tabs a{text-decoration:none;padding:7px 14px;border:1px solid var(--line);border-radius:999px;font-size:.88rem;color:var(--muted)}
-.tabs a b{color:var(--ink);margin-left:6px}
-.tabs a.on{border-color:var(--acc);color:var(--acc)}
-.bar{display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap}
-input,select,textarea{background:var(--bg2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;width:100%}
-input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc)}
-.bar input{flex:1;min-width:200px;width:auto}
-.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:10px 18px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none;background:var(--acc);color:#0a0a0a;white-space:nowrap}
-.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
-.btn.ghost:hover{border-color:var(--acc)}
-.btn.danger{background:transparent;color:var(--red);border:1px solid rgba(255,92,92,.4)}
-table{width:100%;border-collapse:collapse;background:var(--bg2);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600}
-tr:last-child td{border-bottom:0}
-tbody tr{cursor:pointer}tbody tr:hover{background:var(--bg3)}
-td a.name{font-weight:600;text-decoration:none}
-.sub{color:var(--muted);font-size:.85rem}
-.badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.78rem;font-weight:600;border:1px solid var(--line);white-space:nowrap}
-.s-nou{color:#0a0a0a;background:var(--acc);border-color:var(--acc)}
-.s-contactat{color:#7ab8ff;border-color:rgba(122,184,255,.4)}
-.s-oferta{color:#ffd23d;border-color:rgba(255,210,61,.4)}
-.s-castigat{color:#4ade80;border-color:rgba(74,222,128,.4)}
-.s-pierdut{color:var(--muted)}
-.empty{padding:48px;text-align:center;color:var(--muted);background:var(--bg2);border:1px dashed var(--line);border-radius:14px}
-.grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px}
-.card{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:22px}
-.card h2{font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:14px}
-dl{display:grid;grid-template-columns:140px 1fr;gap:10px 16px}
-dt{color:var(--muted);font-size:.88rem}dd{word-break:break-word}
-pre{white-space:pre-wrap;font:inherit;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px;margin-top:6px}
-.quick{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
-.stack{display:grid;gap:12px}
-label span{display:block;font-size:.8rem;color:var(--muted);margin-bottom:6px}
-.flash{padding:10px 14px;border-radius:10px;background:rgba(198,255,61,.1);border:1px solid rgba(198,255,61,.3);color:var(--acc);margin-bottom:16px}
-.err{background:rgba(255,92,92,.1);border-color:rgba(255,92,92,.35);color:var(--red)}
-.login{max-width:380px;margin:12vh auto 0}
-.back{display:inline-block;color:var(--muted);text-decoration:none;margin-bottom:14px}.back:hover{color:var(--acc)}
-@media (max-width:820px){.grid{grid-template-columns:1fr}.hide-m{display:none}dl{grid-template-columns:1fr}dt{margin-top:6px}}
-</style>
-</head>
-<body>
-<?= $body ?>
-</body>
-</html><?php
-    exit;
-}
-
-function head_bar(): string
-{
-    return '<header><div class="wrap"><a class="brand" href="./"><img src="/favicon.svg" width="26" height="26" alt=""><span>web<i>shft</i></span><small>CRM</small></a>'
-        . '<nav class="top-links"><a href="/" target="_blank">Site ↗</a><a href="?export=csv">Export CSV</a><a href="?logout=1">Ieșire</a></nav></div></header>';
-}
-
-if (!$logged) {
-    ob_start(); ?>
-    <main class="wrap"><form class="card login stack" method="post">
-        <a class="brand" href="/"><img src="/favicon.svg" width="30" height="30" alt=""><span>web<i>shft</i></span><small>CRM</small></a>
-        <?php if ($error): ?><div class="flash err"><?= h($error) ?></div><?php endif; ?>
-        <input type="hidden" name="action" value="login"><input type="hidden" name="csrf" value="<?= h(csrf()) ?>">
-        <label><span>Utilizator</span><input name="user" autocomplete="username" required autofocus></label>
-        <label><span>Parolă</span><input name="pass" type="password" autocomplete="current-password" required></label>
-        <button class="btn">Intră</button>
-    </form></main>
-    <?php layout('Autentificare', ob_get_clean());
-}
+$page = $_GET['p'] ?? 'home';
+if (isset($_GET['id'])) $page = 'lead';
 
 // ---------- detaliu cerere ----------
-if (isset($_GET['id'])) {
+if ($page === 'lead') {
+    $id = (int) $_GET['id'];
     $q = db()->prepare('SELECT * FROM leads WHERE id = ?');
-    $q->execute([(int) $_GET['id']]);
+    $q->execute([$id]);
     $l = $q->fetch();
-    if (!$l) go();
-    $phoneDigits = preg_replace('/\D+/', '', $l['phone']);
-    $rows = [
-        'Primită' => local($l['created_at']),
-        'Sursă' => ($l['source'] === 'oferta' ? 'Calculator de preț' : 'Formular de contact') . ' · ' . strtoupper($l['lang']),
-        'Email' => '<a href="mailto:' . h($l['email']) . '">' . h($l['email']) . '</a>',
-        'Telefon' => $l['phone'] ? '<a href="tel:' . h($l['phone']) . '">' . h($l['phone']) . '</a>' : '—',
-        'Servicii' => h($l['services']) ?: '—',
-        'Buget' => h($l['budget']) ?: '—',
-        'Proiect' => h($l['project']) ?: '—',
-        'Estimare' => h($l['estimate']) ?: '—',
-    ];
+    if (!$l) go('./?p=leads');
+    if (!$l['seen_at']) db()->prepare('UPDATE leads SET seen_at = ? WHERE id = ?')->execute([now(), $id]);
+    $prev = db()->prepare('SELECT MIN(id) FROM leads WHERE id > ?'); $prev->execute([$id]); $prev = $prev->fetchColumn();
+    $next = db()->prepare('SELECT MAX(id) FROM leads WHERE id < ?'); $next->execute([$id]); $next = $next->fetchColumn();
+    $acts = db()->prepare('SELECT * FROM activity WHERE lead_id = ? ORDER BY id DESC'); $acts->execute([$id]); $acts = $acts->fetchAll();
+    $digits = preg_replace('/\D+/', '', $l['phone']);
+    $value = lead_value($l);
+    $overdue = $l['follow_up'] && $l['follow_up'] <= today() && in_array($l['status'], OPEN_STATUSES, true);
+    $info = array_filter([
+        'Email' => $l['email'] ? '<a href="mailto:' . h($l['email']) . '">' . h($l['email']) . '</a> <button class="copy js-copy" type="button" data-copy="' . h($l['email']) . '" aria-label="Copiază emailul">' . icon('copy', 15) . '</button>' : null,
+        'Telefon' => $l['phone'] ? '<a href="tel:' . h($l['phone']) . '">' . h($l['phone']) . '</a> <button class="copy js-copy" type="button" data-copy="' . h($l['phone']) . '" aria-label="Copiază telefonul">' . icon('copy', 15) . '</button>' : null,
+        'Servicii' => $l['services'] ? h($l['services']) : null,
+        'Buget' => $l['budget'] ? h($l['budget']) : null,
+        'Proiect' => $l['project'] ? h($l['project']) : null,
+        'Estimare' => $l['estimate'] ? h($l['estimate']) : null,
+        'Sursă' => h(SOURCES[$l['source']] ?? $l['source']) . ' · ' . strtoupper(h($l['lang'])),
+        'Primită' => h(local($l['created_at'])) . ' <span class="muted">(' . h(ago($l['created_at'])) . ')</span>',
+    ]);
+    $actIcon = ['created' => 'bolt', 'status' => 'board', 'value' => 'euro', 'follow' => 'calendar', 'notes' => 'list', 'note' => 'list'];
     ob_start(); ?>
-    <?= head_bar() ?>
-    <main class="wrap">
-        <a class="back" href="./">← Toate cererile</a>
-        <?php if (isset($_GET['saved'])): ?><div class="flash">Salvat.</div><?php endif; ?>
-        <h1>#<?= (int) $l['id'] ?> · <?= h($l['name']) ?> <span class="badge s-<?= h($l['status']) ?>"><?= h(STATUSES[$l['status']] ?? $l['status']) ?></span></h1>
-        <div class="grid">
+    <div class="lead-head">
+        <a class="back" href="./?p=leads"><?= icon('chev-l', 18) ?>Cereri</a>
+        <div class="pn">
+            <?php if ($prev): ?><a class="icon-btn" href="?id=<?= (int) $prev ?>" aria-label="Cererea mai nouă"><?= icon('chev-l') ?></a><?php endif; ?>
+            <?php if ($next): ?><a class="icon-btn" href="?id=<?= (int) $next ?>" aria-label="Cererea mai veche"><?= icon('chev-r') ?></a><?php endif; ?>
+        </div>
+    </div>
+    <?php if (isset($_GET['saved'])): ?><div class="flash">Modificările au fost salvate.</div><?php endif; ?>
+    <section class="hero card">
+        <?= avatar($l['name']) ?>
+        <div class="hero-main">
+            <span class="kicker">Cererea #<?= (int) $l['id'] ?> · <?= h(SOURCES[$l['source']] ?? '') ?></span>
+            <h2><?= h($l['name']) ?></h2>
+            <div class="hero-tags"><?= badge($l['status']) ?><?php if ($value): ?><span class="chip"><?= icon('euro', 14) ?><?= eur($value) ?></span><?php endif; ?><?php if ($l['follow_up']): ?><span class="chip<?= $overdue ? ' warn' : '' ?>"><?= icon('calendar', 14) ?>Revino <?= h(date('d.m', strtotime($l['follow_up']))) ?></span><?php endif; ?></div>
+        </div>
+        <div class="quick">
+            <?php if ($l['email']): ?><a class="btn" href="mailto:<?= h($l['email']) ?>?subject=<?= rawurlencode('webshft: cererea ta') ?>"><?= icon('mail', 18) ?>Email</a><?php endif; ?>
+            <?php if ($digits): ?>
+                <a class="btn ghost" href="tel:<?= h($l['phone']) ?>"><?= icon('phone', 18) ?>Sună</a>
+                <a class="btn ghost" href="https://wa.me/<?= h($digits) ?>" target="_blank" rel="noopener"><?= icon('wa', 18) ?>WhatsApp</a>
+            <?php endif; ?>
+        </div>
+    </section>
+    <div class="grid2">
+        <div class="stack">
             <section class="card">
-                <h2>Cerere</h2>
-                <dl><?php foreach ($rows as $k => $v): ?><dt><?= h($k) ?></dt><dd><?= $v ?></dd><?php endforeach; ?></dl>
-                <?php if ($l['details']): ?><h2 style="margin-top:20px">Configurație</h2><pre><?= h($l['details']) ?></pre><?php endif; ?>
-                <?php if ($l['message']): ?><h2 style="margin-top:20px">Mesaj</h2><pre><?= h($l['message']) ?></pre><?php endif; ?>
-                <div class="quick">
-                    <a class="btn" href="mailto:<?= h($l['email']) ?>?subject=<?= rawurlencode('webshft: cererea ta') ?>">Răspunde pe email</a>
-                    <?php if ($phoneDigits): ?>
-                        <a class="btn ghost" href="tel:<?= h($l['phone']) ?>">Sună</a>
-                        <a class="btn ghost" href="https://wa.me/<?= h($phoneDigits) ?>" target="_blank" rel="noopener">WhatsApp</a>
-                    <?php endif; ?>
-                </div>
+                <h3 class="card-h">Detalii</h3>
+                <dl class="dl"><?php foreach ($info as $k => $v): ?><dt><?= h($k) ?></dt><dd><?= $v ?></dd><?php endforeach; ?></dl>
+                <?php if ($l['details']): ?><h3 class="card-h mt">Configurația din calculator</h3><pre><?= h($l['details']) ?></pre><?php endif; ?>
+                <?php if ($l['message']): ?><h3 class="card-h mt">Mesaj</h3><pre><?= h($l['message']) ?></pre><?php endif; ?>
             </section>
-            <section class="stack">
-                <form class="card stack" method="post">
-                    <h2>Status și notițe</h2>
-                    <input type="hidden" name="action" value="save"><input type="hidden" name="csrf" value="<?= h(csrf()) ?>"><input type="hidden" name="id" value="<?= (int) $l['id'] ?>">
-                    <label><span>Status</span><select name="status">
-                        <?php foreach (STATUSES as $k => $v): ?><option value="<?= h($k) ?>" <?= $k === $l['status'] ? 'selected' : '' ?>><?= h($v) ?></option><?php endforeach; ?>
-                    </select></label>
-                    <label><span>Notițe (doar pentru tine)</span><textarea name="notes" rows="8"><?= h($l['notes']) ?></textarea></label>
-                    <button class="btn">Salvează</button>
-                    <p class="sub">Ultima modificare: <?= h(local($l['updated_at'])) ?></p>
+            <section class="card" id="istoric">
+                <h3 class="card-h">Istoric</h3>
+                <form class="note-form" method="post">
+                    <input type="hidden" name="action" value="note"><input type="hidden" name="csrf" value="<?= h(csrf()) ?>"><input type="hidden" name="id" value="<?= (int) $l['id'] ?>">
+                    <input name="text" placeholder="Adaugă o notă: am sunat, am trimis oferta…" required maxlength="2000">
+                    <button class="btn btn-sm">Adaugă</button>
                 </form>
-                <form method="post" onsubmit="return confirm('Ștergi definitiv cererea #<?= (int) $l['id'] ?>?')">
-                    <input type="hidden" name="action" value="delete"><input type="hidden" name="csrf" value="<?= h(csrf()) ?>"><input type="hidden" name="id" value="<?= (int) $l['id'] ?>">
-                    <button class="btn danger">Șterge cererea</button>
-                </form>
+                <ol class="timeline">
+                    <?php foreach ($acts as $a): ?>
+                        <li class="t-<?= h($a['kind']) ?>"><span class="t-ic"><?= icon($actIcon[$a['kind']] ?? 'list', 15) ?></span><div><p><?= nl2br(h($a['text'])) ?></p><time><?= h(local($a['at'])) ?> · <?= h(ago($a['at'])) ?></time></div></li>
+                    <?php endforeach; ?>
+                    <?php if (!$acts): ?><li><span class="t-ic"><?= icon('bolt', 15) ?></span><div><p>Cerere primită</p><time><?= h(local($l['created_at'])) ?></time></div></li><?php endif; ?>
+                </ol>
             </section>
         </div>
-    </main>
-    <?php layout('#' . $l['id'] . ' ' . $l['name'], ob_get_clean());
+        <div class="stack">
+            <form class="card stack sticky" method="post">
+                <h3 class="card-h">Gestionează</h3>
+                <input type="hidden" name="action" value="save"><input type="hidden" name="csrf" value="<?= h(csrf()) ?>"><input type="hidden" name="id" value="<?= (int) $l['id'] ?>">
+                <div class="seg" role="radiogroup" aria-label="Status">
+                    <?php foreach (STATUSES as $k => $v): ?><label class="seg-o s-<?= h($k) ?>"><input type="radio" name="status" value="<?= h($k) ?>" <?= $k === $l['status'] ? 'checked' : '' ?>><span><i></i><?= h($v) ?></span></label><?php endforeach; ?>
+                </div>
+                <div class="row2">
+                    <label class="fl"><span>Valoare (€)</span><input name="deal_value" inputmode="numeric" value="<?= h((string) ($l['deal_value'] ?? '')) ?>" placeholder="<?= $l['estimate'] ? h((string) euros($l['estimate'])) : 'ex. 1500' ?>"></label>
+                    <label class="fl"><span>Revino pe</span><input type="date" name="follow_up" value="<?= h((string) ($l['follow_up'] ?? '')) ?>"></label>
+                </div>
+                <div class="quick-dates">
+                    <?php foreach (['Mâine' => '+1 day', 'Peste 3 zile' => '+3 days', 'Săpt. viitoare' => '+7 days'] as $lbl => $mod): ?>
+                        <button type="button" class="chip-btn js-date" data-date="<?= h((new DateTimeImmutable('now', new DateTimeZone(TZ)))->modify($mod)->format('Y-m-d')) ?>"><?= h($lbl) ?></button>
+                    <?php endforeach; ?>
+                </div>
+                <label class="fl"><span>Notițe (doar pentru tine)</span><textarea name="notes" rows="6"><?= h($l['notes']) ?></textarea></label>
+                <button class="btn btn-lg">Salvează</button>
+                <p class="muted small">Ultima modificare: <?= h(local($l['updated_at'])) ?></p>
+            </form>
+            <form method="post" class="js-confirm" data-confirm="Ștergi definitiv cererea #<?= (int) $l['id'] ?>?">
+                <input type="hidden" name="action" value="delete"><input type="hidden" name="csrf" value="<?= h(csrf()) ?>"><input type="hidden" name="id" value="<?= (int) $l['id'] ?>">
+                <button class="btn danger btn-sm"><?= icon('trash', 16) ?>Șterge cererea</button>
+            </form>
+        </div>
+    </div>
+    <?php layout('#' . $l['id'] . ' ' . $l['name'], 'leads', ob_get_clean(), 'Cerere #' . (int) $l['id']);
+}
+
+// ---------- adăugare manuală ----------
+if ($page === 'new') {
+    ob_start(); ?>
+    <p class="lead-txt">Pentru clienții care te sună sau îți scriu pe WhatsApp, ca toate cererile să fie într-un singur loc.</p>
+    <?php if (isset($_GET['err'])): ?><div class="flash err">Scrie măcar numele clientului.</div><?php endif; ?>
+    <form class="card stack form-new" method="post">
+        <input type="hidden" name="action" value="create"><input type="hidden" name="csrf" value="<?= h(csrf()) ?>">
+        <div class="row2">
+            <label class="fl"><span>Nume *</span><input name="name" required maxlength="120" autofocus></label>
+            <label class="fl"><span>Telefon</span><input name="phone" type="tel" maxlength="40"></label>
+        </div>
+        <div class="row2">
+            <label class="fl"><span>Email</span><input name="email" type="email" maxlength="190"></label>
+            <label class="fl"><span>Ce vrea</span><input name="project" maxlength="160" placeholder="ex. Magazin online"></label>
+        </div>
+        <div class="row2">
+            <label class="fl"><span>Valoare (€)</span><input name="deal_value" inputmode="numeric" placeholder="ex. 1500"></label>
+            <label class="fl"><span>Revino pe</span><input type="date" name="follow_up"></label>
+        </div>
+        <div class="seg" role="radiogroup" aria-label="Status">
+            <?php foreach (STATUSES as $k => $v): ?><label class="seg-o s-<?= h($k) ?>"><input type="radio" name="status" value="<?= h($k) ?>" <?= $k === 'contactat' ? 'checked' : '' ?>><span><i></i><?= h($v) ?></span></label><?php endforeach; ?>
+        </div>
+        <label class="fl"><span>Detalii</span><textarea name="message" rows="5"></textarea></label>
+        <button class="btn btn-lg"><?= icon('plus', 18) ?>Adaugă cererea</button>
+    </form>
+    <?php layout('Adaugă cerere', 'new', ob_get_clean());
+}
+
+// ---------- pipeline (Kanban) ----------
+if ($page === 'board') {
+    $cols = array_fill_keys(array_keys(STATUSES), []);
+    foreach (db()->query('SELECT * FROM leads ORDER BY id DESC LIMIT 400') as $l) $cols[$l['status']][] = $l;
+    ob_start(); ?>
+    <p class="lead-txt hide-m">Trage cardurile dintr-o coloană în alta ca să schimbi statusul.</p>
+    <div class="board">
+        <?php foreach ($cols as $st => $items): $sum = array_sum(array_map('lead_value', $items)); ?>
+            <section class="col s-<?= h($st) ?>" data-status="<?= h($st) ?>">
+                <header><span class="dot"></span><b><?= h(STATUSES[$st]) ?></b><span class="col-n"><?= count($items) ?></span><span class="col-sum"><?= $sum ? eur($sum) : '' ?></span></header>
+                <div class="col-body">
+                    <?php foreach ($items as $l): $v = lead_value($l); ?>
+                        <article class="kcard<?= !$l['seen_at'] ? ' unseen' : '' ?>" draggable="true" data-id="<?= (int) $l['id'] ?>">
+                            <a class="k-link" href="?id=<?= (int) $l['id'] ?>"><?= avatar($l['name']) ?><span class="mi-t"><b><?= h($l['name']) ?></b><small><?= h($l['project'] ?: $l['services'] ?: SOURCES[$l['source']] ?? '') ?></small></span></a>
+                            <div class="k-foot"><span><?= $v ? eur($v) : '' ?></span><span class="muted"><?= h(ago($l['created_at'])) ?></span></div>
+                            <select class="k-move js-status" data-id="<?= (int) $l['id'] ?>" aria-label="Mută în">
+                                <?php foreach (STATUSES as $k => $lbl): ?><option value="<?= h($k) ?>" <?= $k === $st ? 'selected' : '' ?>><?= h($lbl) ?></option><?php endforeach; ?>
+                            </select>
+                        </article>
+                    <?php endforeach; ?>
+                    <?php if (!$items): ?><p class="col-empty">Gol</p><?php endif; ?>
+                </div>
+            </section>
+        <?php endforeach; ?>
+    </div>
+    <?php layout('Pipeline', 'board', ob_get_clean());
 }
 
 // ---------- lista ----------
-$st = array_key_exists($_GET['s'] ?? '', STATUSES) ? $_GET['s'] : '';
-$search = clip($_GET['q'] ?? '', 100);
-$counts = array_fill_keys(array_keys(STATUSES), 0);
-foreach (db()->query('SELECT status, COUNT(*) n FROM leads GROUP BY status') as $r) $counts[$r['status']] = (int) $r['n'];
-$total = array_sum($counts);
-
-$where = [];
-$args = [];
-if ($st) { $where[] = 'status = ?'; $args[] = $st; }
-if ($search !== '') {
-    $where[] = '(name LIKE ? OR email LIKE ? OR phone LIKE ? OR message LIKE ? OR project LIKE ?)';
-    array_push($args, ...array_fill(0, 5, '%' . $search . '%'));
-}
-$q = db()->prepare('SELECT id, created_at, source, name, email, phone, services, project, estimate, budget, status FROM leads'
-    . ($where ? ' WHERE ' . implode(' AND ', $where) : '') . ' ORDER BY id DESC LIMIT 500');
-$q->execute($args);
-$leads = $q->fetchAll();
-$link = fn (string $s) => './?' . http_build_query(array_filter(['s' => $s, 'q' => $search]));
-
-ob_start(); ?>
-<?= head_bar() ?>
-<main class="wrap">
+if ($page === 'leads') {
+    $st = array_key_exists($_GET['s'] ?? '', STATUSES) ? $_GET['s'] : '';
+    $search = clip($_GET['q'] ?? '', 100);
+    $src = array_key_exists($_GET['src'] ?? '', SOURCES) ? $_GET['src'] : '';
+    $counts = array_fill_keys(array_keys(STATUSES), 0);
+    foreach (db()->query('SELECT status, COUNT(*) n FROM leads GROUP BY status') as $r) $counts[$r['status']] = (int) $r['n'];
+    $total = array_sum($counts);
+    $where = [];
+    $args = [];
+    if ($st) { $where[] = 'status = ?'; $args[] = $st; }
+    if ($src) { $where[] = 'source = ?'; $args[] = $src; }
+    if ($search !== '') {
+        $where[] = '(name LIKE ? OR email LIKE ? OR phone LIKE ? OR message LIKE ? OR project LIKE ? OR services LIKE ? OR notes LIKE ?)';
+        array_push($args, ...array_fill(0, 7, '%' . $search . '%'));
+    }
+    $q = db()->prepare('SELECT * FROM leads' . ($where ? ' WHERE ' . implode(' AND ', $where) : '') . ' ORDER BY id DESC LIMIT 500');
+    $q->execute($args);
+    $leads = $q->fetchAll();
+    $link = fn (array $over) => './?' . http_build_query(array_filter(array_merge(['p' => 'leads', 's' => $st, 'q' => $search, 'src' => $src], $over)));
+    ob_start(); ?>
     <?php if (isset($_GET['deleted'])): ?><div class="flash">Cererea a fost ștearsă.</div><?php endif; ?>
-    <h1>Cereri</h1>
     <nav class="tabs">
-        <a href="<?= h($link('')) ?>" class="<?= $st === '' ? 'on' : '' ?>">Toate<b><?= $total ?></b></a>
-        <?php foreach (STATUSES as $k => $v): ?><a href="<?= h($link($k)) ?>" class="<?= $st === $k ? 'on' : '' ?>"><?= h($v) ?><b><?= $counts[$k] ?></b></a><?php endforeach; ?>
+        <a href="<?= h($link(['s' => ''])) ?>" class="<?= $st === '' ? 'on' : '' ?>">Toate<b><?= $total ?></b></a>
+        <?php foreach (STATUSES as $k => $v): ?><a href="<?= h($link(['s' => $k])) ?>" class="s-<?= h($k) ?><?= $st === $k ? ' on' : '' ?>"><i></i><?= h($v) ?><b><?= $counts[$k] ?></b></a><?php endforeach; ?>
     </nav>
-    <form class="bar" method="get">
-        <?php if ($st): ?><input type="hidden" name="s" value="<?= h($st) ?>"><?php endif; ?>
-        <input name="q" value="<?= h($search) ?>" placeholder="Caută după nume, email, telefon, mesaj…">
-        <button class="btn ghost">Caută</button>
+    <form class="filters" method="get">
+        <input type="hidden" name="p" value="leads"><?php if ($st): ?><input type="hidden" name="s" value="<?= h($st) ?>"><?php endif; ?>
+        <label class="search"><?= icon('search', 18) ?><input name="q" value="<?= h($search) ?>" placeholder="Nume, email, telefon, mesaj, notițe…"></label>
+        <select name="src" class="js-autosubmit" aria-label="Sursă"><option value="">Toate sursele</option><?php foreach (SOURCES as $k => $v): ?><option value="<?= h($k) ?>" <?= $src === $k ? 'selected' : '' ?>><?= h($v) ?></option><?php endforeach; ?></select>
     </form>
     <?php if (!$leads): ?>
-        <div class="empty"><?= $total ? 'Nicio cerere pentru filtrul ales.' : 'Încă nu ai cereri. Când cineva completează un formular pe site, apare aici.' ?></div>
+        <div class="empty card"><div class="empty-ic"><?= icon('bolt', 28) ?></div><h3><?= $total ? 'Nimic pentru filtrul ales' : 'Încă nu ai cereri' ?></h3><p class="muted"><?= $total ? 'Încearcă alt status sau altă căutare.' : 'Când cineva completează un formular pe site, apare aici și primești email.' ?></p><a class="btn ghost btn-sm" href="./?p=new"><?= icon('plus', 16) ?>Adaugă manual</a></div>
     <?php else: ?>
-    <table>
-        <thead><tr><th>Data</th><th>Client</th><th class="hide-m">Ce vrea</th><th class="hide-m">Estimare / buget</th><th>Status</th></tr></thead>
-        <tbody>
-        <?php foreach ($leads as $l): ?>
-            <tr onclick="location.href='?id=<?= (int) $l['id'] ?>'">
-                <td class="sub"><?= h(local($l['created_at'])) ?><br>#<?= (int) $l['id'] ?></td>
-                <td><a class="name" href="?id=<?= (int) $l['id'] ?>"><?= h($l['name']) ?></a><div class="sub"><?= h($l['email']) ?><?= $l['phone'] ? ' · ' . h($l['phone']) : '' ?></div></td>
-                <td class="hide-m"><?= h($l['project'] ?: $l['services']) ?: '—' ?><div class="sub"><?= $l['source'] === 'oferta' ? 'Calculator' : 'Contact' ?></div></td>
-                <td class="hide-m"><?= h($l['estimate'] ?: $l['budget']) ?: '—' ?></td>
-                <td><span class="badge s-<?= h($l['status']) ?>"><?= h(STATUSES[$l['status']] ?? $l['status']) ?></span></td>
-            </tr>
-        <?php endforeach; ?>
-        </tbody>
-    </table>
+        <div class="rows">
+            <?php foreach ($leads as $l): $v = lead_value($l); $od = $l['follow_up'] && $l['follow_up'] <= today() && in_array($l['status'], OPEN_STATUSES, true); ?>
+                <article class="row<?= !$l['seen_at'] ? ' unseen' : '' ?>">
+                    <a class="row-link" href="?id=<?= (int) $l['id'] ?>" aria-label="Deschide cererea de la <?= h($l['name']) ?>"></a>
+                    <?= avatar($l['name']) ?>
+                    <div class="r-who"><b><?= h($l['name']) ?></b><small><?= h($l['email'] ?: $l['phone']) ?></small></div>
+                    <div class="r-what"><span><?= h($l['project'] ?: $l['services']) ?: '—' ?></span><small><?= h(SOURCES[$l['source']] ?? '') ?></small></div>
+                    <div class="r-val"><?= $v ? eur($v) : '<span class="muted">—</span>' ?><?php if ($l['follow_up']): ?><small class="<?= $od ? 'warn' : '' ?>"><?= icon('calendar', 13) ?><?= h(date('d.m', strtotime($l['follow_up']))) ?></small><?php endif; ?></div>
+                    <div class="r-st"><select class="pill-select s-<?= h($l['status']) ?> js-status" data-id="<?= (int) $l['id'] ?>" aria-label="Status"><?php foreach (STATUSES as $k => $lbl): ?><option value="<?= h($k) ?>" <?= $k === $l['status'] ? 'selected' : '' ?>><?= h($lbl) ?></option><?php endforeach; ?></select></div>
+                    <time class="r-time"><?= h(ago($l['created_at'])) ?></time>
+                </article>
+            <?php endforeach; ?>
+        </div>
     <?php endif; ?>
-</main>
-<?php layout('Cereri', ob_get_clean());
+    <?php layout('Cereri', 'leads', ob_get_clean());
+}
+
+// ---------- panou (pagina principală) ----------
+$all = db()->query('SELECT * FROM leads ORDER BY id DESC')->fetchAll();
+$tz = new DateTimeZone(TZ);
+$nowL = new DateTimeImmutable('now', $tz);
+$monthStart = $nowL->modify('first day of this month')->setTime(0, 0);
+$prevStart = $monthStart->modify('-1 month');
+$yearStart = $nowL->setDate((int) $nowL->format('Y'), 1, 1)->setTime(0, 0);
+$thisMonth = $prevMonth = $won = $lost = $wonValue = $pipeline = 0;
+$days = [];
+for ($i = 29; $i >= 0; $i--) $days[$nowL->modify("-$i days")->format('Y-m-d')] = 0;
+$bySource = array_fill_keys(array_keys(SOURCES), 0);
+$byLang = ['ro' => 0, 'en' => 0];
+$due = [];
+foreach ($all as $l) {
+    $c = (new DateTimeImmutable($l['created_at'], new DateTimeZone('UTC')))->setTimezone($tz);
+    if ($c >= $monthStart) $thisMonth++;
+    elseif ($c >= $prevStart) $prevMonth++;
+    $d = $c->format('Y-m-d');
+    if (isset($days[$d])) $days[$d]++;
+    $bySource[$l['source']] = ($bySource[$l['source']] ?? 0) + 1;
+    $byLang[$l['lang']] = ($byLang[$l['lang']] ?? 0) + 1;
+    if ($l['status'] === 'castigat') { $won++; if ($c >= $yearStart) $wonValue += lead_value($l); }
+    if ($l['status'] === 'pierdut') $lost++;
+    if (in_array($l['status'], OPEN_STATUSES, true)) {
+        $pipeline += lead_value($l);
+        if ($l['follow_up'] && $l['follow_up'] <= today()) $due[] = $l;
+    }
+}
+$new = count(array_filter($all, fn ($l) => $l['status'] === 'nou'));
+$rate = $won + $lost ? round($won * 100 / ($won + $lost)) : null;
+$delta = $thisMonth - $prevMonth;
+$maxDay = max(1, ...array_values($days));
+$total = count($all);
+$hour = (int) $nowL->format('G');
+$hello = $hour < 12 ? 'Bună dimineața' : ($hour < 18 ? 'Bună ziua' : 'Bună seara');
+$luni = ['ianuarie', 'februarie', 'martie', 'aprilie', 'mai', 'iunie', 'iulie', 'august', 'septembrie', 'octombrie', 'noiembrie', 'decembrie'];
+$zile = ['duminică', 'luni', 'marți', 'miercuri', 'joi', 'vineri', 'sâmbătă'];
+$dateTxt = $zile[(int) $nowL->format('w')] . ', ' . $nowL->format('j') . ' ' . $luni[(int) $nowL->format('n') - 1];
+ob_start(); ?>
+<section class="welcome">
+    <div>
+        <span class="kicker"><?= h(ucfirst($dateTxt)) ?></span>
+        <h2><?= h($hello) ?>, <?= h(ucfirst((string) $cfg['admin']['user'])) ?>.</h2>
+        <p class="muted"><?= $new ? "Ai <b class=\"acc\">$new " . ($new === 1 ? 'cerere nouă' : 'cereri noi') . '</b> de văzut.' : 'Nicio cerere nouă. Totul e la zi.' ?><?= $due ? ' ' . count($due) . ' ' . (count($due) === 1 ? 'client așteaptă' : 'clienți așteaptă') . ' să revii.' : '' ?></p>
+    </div>
+    <a class="btn" href="./?p=leads<?= $new ? '&s=nou' : '' ?>"><?= $new ? 'Vezi cererile noi' : 'Toate cererile' ?><?= icon('chev-r', 18) ?></a>
+</section>
+
+<section class="kpis">
+    <a class="kpi k-acc" href="./?p=leads&s=nou"><span class="k-ic"><?= icon('bolt') ?></span><small>Cereri noi</small><b><?= $new ?></b><em>așteaptă răspuns</em></a>
+    <div class="kpi"><span class="k-ic"><?= icon('calendar') ?></span><small>Luna aceasta</small><b><?= $thisMonth ?></b><em class="<?= $delta > 0 ? 'up' : ($delta < 0 ? 'down' : '') ?>"><?= $delta > 0 ? "+$delta" : $delta ?> față de luna trecută</em></div>
+    <a class="kpi" href="./?p=board"><span class="k-ic"><?= icon('euro') ?></span><small>Valoare în lucru</small><b><?= eur($pipeline) ?></b><em>cereri deschise</em></a>
+    <div class="kpi"><span class="k-ic"><?= icon('trophy') ?></span><small>Câștigat <?= h($nowL->format('Y')) ?></small><b><?= eur($wonValue) ?></b><em><?= $rate === null ? 'rata de conversie apare după primele închideri' : "rata de conversie $rate%" ?></em></div>
+</section>
+
+<div class="grid2 dash">
+    <section class="card chart-card">
+        <div class="card-top"><h3 class="card-h">Cereri în ultimele 30 de zile</h3><span class="muted small"><?= array_sum($days) ?> în total</span></div>
+        <div class="chart" role="img" aria-label="Grafic cu cererile pe zile">
+            <?php foreach ($days as $d => $n): ?>
+                <div class="bar<?= $n ? '' : ' zero' ?>" style="--v:<?= round($n / $maxDay, 3) ?>" title="<?= h(date('d.m', strtotime($d))) ?>: <?= $n ?>"><span><?= $n ?: '' ?></span></div>
+            <?php endforeach; ?>
+        </div>
+        <div class="chart-x"><span><?= h(date('d.m', strtotime(array_key_first($days)))) ?></span><span>azi</span></div>
+        <div class="splits">
+            <?php foreach ($bySource as $k => $n): if (!$n && $k === 'manual') continue; ?>
+                <div><small><?= h(SOURCES[$k]) ?></small><div class="meter"><i style="width:<?= $total ? round($n * 100 / $total) : 0 ?>%"></i></div><b><?= $n ?></b></div>
+            <?php endforeach; ?>
+            <div><small>Din site-ul în engleză</small><div class="meter"><i style="width:<?= $total ? round($byLang['en'] * 100 / $total) : 0 ?>%"></i></div><b><?= $byLang['en'] ?></b></div>
+        </div>
+    </section>
+    <div class="stack">
+        <section class="card">
+            <div class="card-top"><h3 class="card-h">De urmărit azi</h3><?php if ($due): ?><span class="count warn-bg"><?= count($due) ?></span><?php endif; ?></div>
+            <?php if (!$due): ?><p class="muted small">Nimic programat. Setează „Revino pe” la o cerere și apare aici în ziua respectivă.</p><?php endif; ?>
+            <ul class="mini">
+                <?php foreach (array_slice($due, 0, 6) as $l): ?>
+                    <li><a href="?id=<?= (int) $l['id'] ?>"><?= avatar($l['name']) ?><span class="mi-t"><b><?= h($l['name']) ?></b><small class="warn"><?= icon('calendar', 13) ?><?= h(date('d.m', strtotime($l['follow_up']))) ?></small></span><?= badge($l['status']) ?></a></li>
+                <?php endforeach; ?>
+            </ul>
+        </section>
+        <section class="card">
+            <div class="card-top"><h3 class="card-h">Ultimele cereri</h3><a class="small link" href="./?p=leads">Toate</a></div>
+            <?php if (!$all): ?><p class="muted small">Încă nimic. Trimite un test din formularul de pe site.</p><?php endif; ?>
+            <ul class="mini">
+                <?php foreach (array_slice($all, 0, 5) as $l): ?>
+                    <li class="<?= !$l['seen_at'] ? 'unseen' : '' ?>"><a href="?id=<?= (int) $l['id'] ?>"><?= avatar($l['name']) ?><span class="mi-t"><b><?= h($l['name']) ?></b><small><?= h(ago($l['created_at'])) ?> · <?= h($l['project'] ?: $l['services'] ?: SOURCES[$l['source']] ?? '') ?></small></span><?= badge($l['status']) ?></a></li>
+                <?php endforeach; ?>
+            </ul>
+        </section>
+    </div>
+</div>
+<?php layout('Panou', 'home', ob_get_clean());
