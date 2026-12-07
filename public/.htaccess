@@ -14,6 +14,9 @@
   RewriteCond %{HTTP_HOST} ^webshft\.online$ [NC]
   RewriteRule ^(.*)$ https://webshft.online/$1 [R=301,L]
 
+  # Roboții care caută WordPress (wp-login, wp-admin, xmlrpc...) primesc direct 403. Site-ul nu e WordPress.
+  RewriteRule (^|/)(wp-login\.php|wp-admin|wp-content|wp-includes|xmlrpc\.php|wp-config) - [F,L,NC]
+
   # Serverul MCP: POST /mcp (fără slash la final, fără redirect, ca cererea POST să nu se piardă)
   RewriteRule ^mcp/?$ /mcp/index.php [L]
 
@@ -59,7 +62,7 @@ AddCharset utf-8 .xml .html
     Header set Cache-Control "public, max-age=31536000, immutable"
   </FilesMatch>
   # imaginile din /proiecte și /crm nu au hash: o săptămână, ca o captură înlocuită să apară repede
-  <FilesMatch "\.(webp|png|jpg|svg)$">
+  <FilesMatch "\.(webp|png|jpg|svg|ico)$">
     Header set Cache-Control "public, max-age=604800"
   </FilesMatch>
   <FilesMatch "\.(html|txt|xml)$">
@@ -88,6 +91,7 @@ AddType "application/json; charset=utf-8" .json
   ExpiresByType image/png "access plus 1 week"
   ExpiresByType image/svg+xml "access plus 1 week"
   ExpiresByType image/x-icon "access plus 1 week"
+  ExpiresByType image/vnd.microsoft.icon "access plus 1 week"
   ExpiresByType font/woff2 "access plus 1 year"
   ExpiresByType text/css "access plus 1 year"
   ExpiresByType application/javascript "access plus 1 year"
