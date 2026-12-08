@@ -39,6 +39,24 @@ export const PRICE_VALUES = {
 // Mentenanța lunară, „de la”
 export const MAINTENANCE_VALUE = 39
 
+// Aceleași prețuri în dolari (pentru clienții din SUA), rotunjite. Calculatorul de preț le arată
+// când vizitatorul alege USD. Le schimbi aici, separat de cele în euro.
+export const PRICE_VALUES_USD = {
+  landing: 350,
+  prezentare: 570,
+  business: 1490,
+  magazin: 1390,
+  crm: 930,
+  aplicatie: 2090,
+}
+export const MAINTENANCE_VALUE_USD = 45
+
+// Monedele din calculatorul de preț: EUR implicit pe română, USD pe engleză
+export const CURRENCIES = {
+  EUR: { symbol: '€', prices: PRICE_VALUES, maintenance: MAINTENANCE_VALUE },
+  USD: { symbol: '$', prices: PRICE_VALUES_USD, maintenance: MAINTENANCE_VALUE_USD },
+}
+
 // 1200 -> '1.200' (ro) sau '1,200' (en)
 export const formatNumber = (n, lang) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, lang === 'en' ? ',' : '.')
 

@@ -40,6 +40,11 @@ $lead = [
 if ($lead['name'] === '' || !filter_var($lead['email'], FILTER_VALIDATE_EMAIL)) {
     out(422, ['ok' => false, 'error' => 'invalid']);
 }
+// la calculatorul de preț telefonul e obligatoriu (7–15 cifre)
+$phoneDigits = strlen(preg_replace('/\D/', '', $lead['phone']));
+if ($lead['source'] === 'oferta' && ($phoneDigits < 7 || $phoneDigits > 15)) {
+    out(422, ['ok' => false, 'error' => 'invalid']);
+}
 
 try {
     if (too_many('lead', 5, 3600)) out(429, ['ok' => false, 'error' => 'rate']);
