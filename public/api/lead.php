@@ -1,5 +1,6 @@
 <?php
-// POST /api/lead.php: primește cererile din formularul de contact și din calculatorul de preț,
+// POST /api/lead.php: primește cererile din formularul de contact, calculatorul de preț,
+// formularul de proiect în pași (inquiry) și auditul gratuit (audit),
 // le salvează în baza de date și trimite o notificare pe email.
 declare(strict_types=1);
 require __DIR__ . '/lib/app.php';
@@ -23,8 +24,12 @@ if (!is_array($in)) out(400, ['ok' => false, 'error' => 'json']);
 // capcană pentru roboți: câmpul ascuns „website” trebuie să rămână gol
 if (!empty($in['website'])) out(200, ['ok' => true]);
 
+// formularele noi trimit și cât timp a stat pagina deschisă: sub 3 secunde e aproape sigur un robot
+$source = in_array($in['source'] ?? '', ['contact', 'oferta', 'inquiry', 'audit'], true) ? $in['source'] : 'contact';
+if (in_array($source, ['inquiry', 'audit'], true) && (int) ($in['elapsed'] ?? 0) < 3000) out(200, ['ok' => true]);
+
 $lead = [
-    'source' => in_array($in['source'] ?? '', ['contact', 'oferta'], true) ? $in['source'] : 'contact',
+    'source' => $source,
     'lang' => ($in['lang'] ?? '') === 'en' ? 'en' : 'ro',
     'name' => clip($in['name'] ?? '', 120),
     'email' => clip($in['email'] ?? '', 190),
@@ -35,6 +40,12 @@ $lead = [
     'estimate' => clip($in['estimate'] ?? '', 60),
     'details' => clip($in['details'] ?? '', 4000),
     'message' => clip($in['message'] ?? '', 5000),
+    'company' => clip($in['company'] ?? '', 160),
+    'country' => clip($in['country'] ?? '', 80),
+    'deadline' => clip($in['deadline'] ?? '', 60),
+    'site_url' => clip($in['site_url'] ?? '', 255),
+    'objective' => clip($in['objective'] ?? '', 160),
+    'consent' => ($in['consent'] ?? false) === true,
 ];
 
 if ($lead['name'] === '' || !filter_var($lead['email'], FILTER_VALIDATE_EMAIL)) {
@@ -46,18 +57,32 @@ if ($lead['source'] === 'oferta' && ($phoneDigits < 7 || $phoneDigits > 15)) {
     out(422, ['ok' => false, 'error' => 'invalid']);
 }
 
+// formularul de proiect: tipul, descrierea și acordul GDPR sunt obligatorii; telefonul e opțional, dar valid dacă e dat
+if ($lead['source'] === 'inquiry') {
+    if ($lead['project'] === '' || mb_strlen($lead['message']) < 20 || !$lead['consent']) out(422, ['ok' => false, 'error' => 'invalid']);
+    if ($lead['phone'] !== '' && ($phoneDigits < 7 || $phoneDigits > 15)) out(422, ['ok' => false, 'error' => 'invalid']);
+}
+// auditul: adresă http(s) validă și acordul GDPR
+if ($lead['source'] === 'audit') {
+    $scheme = strtolower((string) parse_url($lead['site_url'], PHP_URL_SCHEME));
+    if (!filter_var($lead['site_url'], FILTER_VALIDATE_URL) || !in_array($scheme, ['http', 'https'], true) || !$lead['consent']) {
+        out(422, ['ok' => false, 'error' => 'invalid']);
+    }
+}
+
 try {
     if (too_many('lead', 5, 3600)) out(429, ['ok' => false, 'error' => 'rate']);
     note_attempt('lead');
 
     $t = now();
-    db()->prepare('INSERT INTO leads (created_at, updated_at, source, lang, name, email, phone, services, budget, project, estimate, details, message, status, notes, ip_hash, user_agent)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
+    db()->prepare('INSERT INTO leads (created_at, updated_at, source, lang, name, email, phone, services, budget, project, estimate, details, message, status, notes, ip_hash, user_agent, company, country, deadline, site_url, objective, consent_at)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
         ->execute([$t, $t, $lead['source'], $lead['lang'], $lead['name'], $lead['email'], $lead['phone'], $lead['services'],
             $lead['budget'], $lead['project'], $lead['estimate'], $lead['details'], $lead['message'], 'nou', '',
-            ip_hash(), clip($_SERVER['HTTP_USER_AGENT'] ?? '', 255)]);
+            ip_hash(), clip($_SERVER['HTTP_USER_AGENT'] ?? '', 255),
+            $lead['company'], $lead['country'], $lead['deadline'], $lead['site_url'], $lead['objective'], $lead['consent'] ? $t : null]);
     $id = (int) db()->lastInsertId();
-    log_activity($id, 'created', $lead['source'] === 'oferta' ? 'Cerere din calculatorul de preț' : 'Cerere din formularul de contact');
+    log_activity($id, 'created', 'Cerere nouă: ' . (SOURCES[$lead['source']] ?? $lead['source']));
 } catch (Throwable $e) {
     error_log('webshft lead: ' . $e->getMessage());
     out(500, ['ok' => false, 'error' => 'server']);
@@ -67,13 +92,18 @@ try {
 $cfg = config();
 if (!empty($cfg['notify'])) {
     $host = $_SERVER['HTTP_HOST'] ?? 'webshft.online';
-    $kind = $lead['source'] === 'oferta' ? 'Calculator de preț' : 'Formular de contact';
+    $kind = SOURCES[$lead['source']] ?? 'Formular';
     $lines = array_filter([
         "Cerere nouă #$id ($kind)",
         '',
         "Nume: {$lead['name']}",
         "Email: {$lead['email']}",
         $lead['phone'] ? "Telefon: {$lead['phone']}" : null,
+        $lead['company'] ? "Firmă: {$lead['company']}" : null,
+        $lead['country'] ? "Țară: {$lead['country']}" : null,
+        $lead['site_url'] ? "Site: {$lead['site_url']}" : null,
+        $lead['objective'] ? "Obiectiv: {$lead['objective']}" : null,
+        $lead['deadline'] ? "Termen: {$lead['deadline']}" : null,
         $lead['services'] ? "Servicii: {$lead['services']}" : null,
         $lead['budget'] ? "Buget: {$lead['budget']}" : null,
         $lead['project'] ? "Proiect: {$lead['project']}" : null,

@@ -110,7 +110,7 @@ if (isset($_GET['export'])) {
     header('Content-Disposition: attachment; filename="webshft-cereri-' . date('Y-m-d') . '.csv"');
     $out = fopen('php://output', 'w');
     fwrite($out, "\xEF\xBB\xBF");
-    $cols = ['id', 'created_at', 'source', 'lang', 'name', 'email', 'phone', 'services', 'budget', 'project', 'estimate', 'deal_value', 'status', 'follow_up', 'details', 'message', 'notes'];
+    $cols = ['id', 'created_at', 'source', 'lang', 'name', 'email', 'phone', 'company', 'country', 'site_url', 'objective', 'services', 'budget', 'project', 'deadline', 'estimate', 'deal_value', 'status', 'follow_up', 'consent_at', 'details', 'message', 'notes'];
     fputcsv($out, $cols);
     foreach (db()->query('SELECT ' . implode(',', $cols) . ' FROM leads ORDER BY id DESC') as $r) {
         $r['created_at'] = local($r['created_at']);
@@ -140,10 +140,16 @@ if ($page === 'lead') {
     $info = array_filter([
         'Email' => $l['email'] ? '<a href="mailto:' . h($l['email']) . '">' . h($l['email']) . '</a> <button class="copy js-copy" type="button" data-copy="' . h($l['email']) . '" aria-label="Copiază emailul">' . icon('copy', 15) . '</button>' : null,
         'Telefon' => $l['phone'] ? '<a href="tel:' . h($l['phone']) . '">' . h($l['phone']) . '</a> <button class="copy js-copy" type="button" data-copy="' . h($l['phone']) . '" aria-label="Copiază telefonul">' . icon('copy', 15) . '</button>' : null,
+        'Firmă' => ($l['company'] ?? '') !== '' ? h($l['company']) : null,
+        'Țară' => ($l['country'] ?? '') !== '' ? h($l['country']) : null,
+        'Site' => ($l['site_url'] ?? '') !== '' ? '<a href="' . h($l['site_url']) . '" target="_blank" rel="noopener noreferrer nofollow">' . h($l['site_url']) . '</a>' : null,
+        'Obiectiv' => ($l['objective'] ?? '') !== '' ? h($l['objective']) : null,
         'Servicii' => $l['services'] ? h($l['services']) : null,
         'Buget' => $l['budget'] ? h($l['budget']) : null,
         'Proiect' => $l['project'] ? h($l['project']) : null,
+        'Termen' => ($l['deadline'] ?? '') !== '' ? h($l['deadline']) : null,
         'Estimare' => $l['estimate'] ? h($l['estimate']) : null,
+        'Acord GDPR' => !empty($l['consent_at']) ? h(local($l['consent_at'])) : null,
         'Sursă' => h(SOURCES[$l['source']] ?? $l['source']) . ' · ' . strtoupper(h($l['lang'])),
         'Primită' => h(local($l['created_at'])) . ' <span class="muted">(' . h(ago($l['created_at'])) . ')</span>',
     ]);
@@ -293,8 +299,8 @@ if ($page === 'leads') {
     if ($st) { $where[] = 'status = ?'; $args[] = $st; }
     if ($src) { $where[] = 'source = ?'; $args[] = $src; }
     if ($search !== '') {
-        $where[] = '(name LIKE ? OR email LIKE ? OR phone LIKE ? OR message LIKE ? OR project LIKE ? OR services LIKE ? OR notes LIKE ?)';
-        array_push($args, ...array_fill(0, 7, '%' . $search . '%'));
+        $where[] = '(name LIKE ? OR email LIKE ? OR phone LIKE ? OR message LIKE ? OR project LIKE ? OR services LIKE ? OR notes LIKE ? OR company LIKE ? OR site_url LIKE ?)';
+        array_push($args, ...array_fill(0, 9, '%' . $search . '%'));
     }
     $q = db()->prepare('SELECT * FROM leads' . ($where ? ' WHERE ' . implode(' AND ', $where) : '') . ' ORDER BY id DESC LIMIT 500');
     $q->execute($args);

@@ -47,8 +47,8 @@ export default function Nav({ page }) {
         transition={{ duration: 0.5, ease }}
       >
         <a href={href('acasa')} className="logo"><LogoMark />web<span>shft</span></a>
-        <nav className="nav-links">
-          {NAV.map((n) => (
+        <nav className="nav-links" aria-label={N.menu}>
+          {NAV.filter((n) => n.desktop !== false).map((n) => (
             <a key={n.href} href={n.href} className={isActive(n.href) ? 'active' : ''} aria-current={isActive(n.href) ? 'page' : undefined}>
               {n.label}
             </a>

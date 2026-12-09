@@ -3,6 +3,7 @@
 import { content } from './src/data.js'
 import { CONTACT } from './src/site.js'
 import { PATHS } from './src/i18n.js'
+import { industries as fullIndustries } from './src/industries.js'
 
 const list = (items) => items.map((i) => `- ${i}`).join('\n')
 const section = (title, body) => `## ${title}\n\n${body}`
@@ -18,7 +19,7 @@ const L = {
     plans: 'Pachete', offerIntro: 'Alegi tipul proiectului, dimensiunea și funcțiile extra, iar calculatorul arată pachetul potrivit și prețul de pornire.',
     about: 'Despre webshft', updated: 'Ultima actualizare', pages: 'Pagini', other: 'This page in English',
     intro: 'Studio de web development: site-uri de prezentare, magazine online, aplicații web și CRM la comandă.',
-    titles: { acasa: 'webshft', servicii: 'Servicii', proiecte: 'Proiecte', crm: 'CRM la comandă', proces: 'Proces', preturi: 'Prețuri', contact: 'Contact', oferta: 'Calculează prețul', despre: 'Despre noi', termeni: 'Termeni și condiții' },
+    titles: { acasa: 'webshft', servicii: 'Servicii', proiecte: 'Proiecte', crm: 'CRM la comandă', proces: 'Proces', preturi: 'Prețuri', contact: 'Contact', oferta: 'Calculează prețul', despre: 'Despre noi', termeni: 'Termeni și condiții', audit: 'Audit gratuit', industrii: 'Industrii' },
   },
   en: {
     services: 'Services', keywords: 'Keywords', projects: 'Projects', process: 'How we work', faq: 'Frequently asked questions',
@@ -30,7 +31,7 @@ const L = {
     plans: 'Packages', offerIntro: 'Pick the project type, size and extra features, and the calculator shows the right package and starting price.',
     about: 'About webshft', updated: 'Last updated', pages: 'Pages', other: 'Această pagină în română',
     intro: 'Web development studio: business websites, online stores, web apps and custom CRMs.',
-    titles: { acasa: 'webshft', servicii: 'Services', proiecte: 'Projects', crm: 'Custom CRM', proces: 'Process', preturi: 'Pricing', contact: 'Contact', oferta: 'Get a price', despre: 'About us', termeni: 'Terms and conditions' },
+    titles: { acasa: 'webshft', servicii: 'Services', proiecte: 'Projects', crm: 'Custom CRM', proces: 'Process', preturi: 'Pricing', contact: 'Contact', oferta: 'Get a price', despre: 'About us', termeni: 'Terms and conditions', audit: 'Free audit', industrii: 'Industries' },
   },
 }
 
@@ -58,7 +59,27 @@ function builders(lang, site) {
   const terms = () => `_${l.updated}: ${c.TERMS.updated}_\n\n` + c.TERMS.sections
     .map((s) => section(s.title, [...(s.text ?? []), ...(s.list ? [list(s.list)] : [])].join('\n\n'))).join('\n\n')
 
+  const G = c.G
+  const IND = fullIndustries(lang)
+  const audit = () => section(G.audit.label, `${G.audit.title.join(' ')}\n\n${G.audit.lead}\n\n`
+    + list(G.audit.checks.map(([t, d]) => `**${t}**: ${d}`)) + `\n\n${url('audit')}`)
+    + '\n\n' + section(l.faq, G.audit.faq.map((f) => `### ${f.q}\n\n${f.a}`).join('\n\n'))
+  const industries = () => section(G.industries.label, `${G.industries.lead}\n\n`
+    + IND.map((x) => `- [${x.name}](${url(x.key)}): ${x.h1.join(' ')}`).join('\n'))
+  const industry = (x) => () => [
+    `${x.h1.join(' ')}\n\n${x.lead}`,
+    section(G.industries.problems, list(x.problems.map(([t, d]) => `**${t}**: ${d}`))),
+    section(G.industries.solutions, list(x.solutions.map(([t, d]) => `**${t}**: ${d}`))),
+    section(G.industries.recommended, list(x.recommend.map((r) => `**${r.title}** (${l.from} €${c.PRICES[r.offer]}): ${r.desc} ${url('oferta')}?tip=${r.offer}`))),
+    section(G.industries.example, `${x.project}: ${x.projectNote}`),
+    section(l.faq, x.faq.map((f) => `### ${f.q}\n\n${f.a}`).join('\n\n')),
+    contact(),
+  ]
+
   return {
+    ...Object.fromEntries(IND.map((x) => [x.key, industry(x)])),
+    audit: () => [audit(), contact()],
+    industrii: () => [industries(), process()],
     acasa: () => [services(), projects(3), prices(), contact()],
     servicii: () => [services(), process()],
     proiecte: () => [projects()],
@@ -80,5 +101,6 @@ export function pageMarkdown(key, site, lang = 'ro') {
     ...Object.keys(l.titles).map((k) => `[${k === 'acasa' ? (lang === 'ro' ? 'Acasă' : 'Home') : l.titles[k]}](${site}${PATHS[k][lang]})`),
     `[${l.other}](${site}${PATHS[key][other]})`,
   ]))
-  return [`# ${l.titles[key]}`, key === 'acasa' && `> ${l.intro}`, ...body, nav].filter(Boolean).join('\n\n') + '\n'
+  const title = l.titles[key] ?? content(lang).INDUSTRIES.find((x) => x.key === key)?.name
+  return [`# ${title}`, key === 'acasa' && `> ${l.intro}`, ...body, nav].filter(Boolean).join('\n\n') + '\n'
 }

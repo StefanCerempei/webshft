@@ -66,3 +66,35 @@ export function prices(lang) {
 
 // Scorurile Google PageSpeed (mobil) ale site-ului, afișate sub statistici. Actualizează-le după un test nou.
 export const PAGESPEED = { scores: [99, 100, 100, 100], url: 'https://pagespeed.web.dev/analysis/https-webshft-online/r1nfxsqnauvx993zyprdjj?form_factor=mobile' }
+
+// Apelul gratuit de 20 de minute. Pune aici linkul public de programare (Calendly, Cal.com, Google Calendar
+// appointment schedule...) și pe site apare butonul „Alege o oră”. Gol = nu arătăm ore inventate: vizitatorul
+// cere apelul pe WhatsApp sau prin formular, iar tu îl suni.
+export const BOOKING_URL = ''
+
+// Calculatorul rapid de cost (pagina principală, Prețuri, paginile de industrie). Intervale orientative în euro,
+// fără TVA: [minim, maxim, săptămâni]. Minimul pornește de la prețurile de mai sus. Le schimbi aici.
+export const ESTIMATE = {
+  // cursul folosit când vizitatorul alege USD (rotunjit la zeci)
+  usdRate: 1.16,
+  types: {
+    website: { range: [PRICE_VALUES.prezentare, 1500], weeks: '2–4' },
+    ecommerce: { range: [PRICE_VALUES.magazin, 3000], weeks: '4–8', includes: ['payments'] },
+    webapp: { range: [PRICE_VALUES.aplicatie, 6000], weeks: '6–12', includes: ['admin'] },
+    crm: { range: [PRICE_VALUES.crm, 3000], weeks: '4–8', includes: ['admin'] },
+    booking: { range: [PRICE_VALUES.business, 3500], weeks: '4–8', includes: ['booking'] },
+    redesign: { range: [400, 1500], weeks: '2–4' },
+  },
+  // funcții extra: cât adaugă la minim și la maxim
+  features: {
+    seo: [150, 400],
+    multilingual: [150, 450],
+    admin: [250, 700],
+    payments: [200, 500],
+    booking: [250, 700],
+    api: [200, 800],
+    automation: [200, 900],
+  },
+  // bugetele din formular, în moneda aleasă: [de la, până la]
+  budgets: [[0, 500], [500, 1000], [1000, 2500], [2500, 5000], [5000, Infinity]],
+}

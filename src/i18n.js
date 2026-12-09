@@ -13,6 +13,16 @@ export const PATHS = {
   oferta: { ro: '/oferta/', en: '/en/quote/' },
   despre: { ro: '/despre/', en: '/en/about/' },
   termeni: { ro: '/termeni/', en: '/en/terms/' },
+  audit: { ro: '/audit-gratuit/', en: '/en/free-audit/' },
+  industrii: { ro: '/industrii/', en: '/en/industries/' },
+  // paginile de industrie (textele în src/content/industries-ro.js / industries-en.js)
+  'ind-car-rental': { ro: '/industrii/inchirieri-auto/', en: '/en/industries/car-rental/' },
+  'ind-construction': { ro: '/industrii/constructii/', en: '/en/industries/construction/' },
+  'ind-furniture': { ro: '/industrii/producatori-mobila/', en: '/en/industries/furniture-manufacturers/' },
+  'ind-restaurants': { ro: '/industrii/restaurante/', en: '/en/industries/restaurants-hospitality/' },
+  'ind-beauty': { ro: '/industrii/saloane-infrumusetare/', en: '/en/industries/beauty-salons/' },
+  'ind-real-estate': { ro: '/industrii/imobiliare/', en: '/en/industries/real-estate/' },
+  'ind-clinics': { ro: '/industrii/clinici-medicale/', en: '/en/industries/medical-clinics/' },
 }
 
 export const langFromPath = (path) => (/^\/en(\/|$)/.test(path) ? 'en' : 'ro')

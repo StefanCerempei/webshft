@@ -82,6 +82,13 @@ function migrate(PDO $pdo): void
         'deal_value' => 'INT NULL',
         'follow_up' => 'DATE NULL',
         'seen_at' => 'DATETIME NULL',
+        // formularul de proiect în pași și auditul gratuit
+        'company' => "VARCHAR(160) NOT NULL DEFAULT ''",
+        'country' => "VARCHAR(80) NOT NULL DEFAULT ''",
+        'deadline' => "VARCHAR(60) NOT NULL DEFAULT ''",
+        'site_url' => "VARCHAR(255) NOT NULL DEFAULT ''",
+        'objective' => "VARCHAR(160) NOT NULL DEFAULT ''",
+        'consent_at' => 'DATETIME NULL',
     ]);
 }
 
@@ -146,7 +153,7 @@ function h(?string $s): string
     return htmlspecialchars((string) $s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
 
-const SOURCES = ['contact' => 'Formular de contact', 'oferta' => 'Calculator de preț', 'manual' => 'Adăugată manual'];
+const SOURCES = ['contact' => 'Formular de contact', 'oferta' => 'Calculator de preț', 'inquiry' => 'Formular de proiect', 'audit' => 'Audit gratuit', 'manual' => 'Adăugată manual'];
 
 const STATUSES = [
     'nou' => 'Nou',

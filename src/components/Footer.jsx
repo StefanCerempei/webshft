@@ -1,4 +1,4 @@
-import { ABOUT_HREF, CONTACT, LEGAL, NAV, OFFER, OFFER_HREF, T, TERMS_HREF, WA_HREF, href } from '../data.js'
+import { ABOUT_HREF, CONTACT, INDUSTRIES, LEGAL, NAV, OFFER, OFFER_HREF, T, TERMS_HREF, WA_HREF, href } from '../data.js'
 import LogoMark from './LogoMark.jsx'
 import LangSwitch from './LangSwitch.jsx'
 import { Arrow } from './Hero.jsx'
@@ -20,6 +20,10 @@ export default function Footer({ page }) {
         <div>
           <span className="mono muted">{F.services}</span>
           {OFFER.types.map((t) => <a key={t.id} href={`${OFFER_HREF}?tip=${t.id}`}>{t.title}</a>)}
+        </div>
+        <div>
+          <span className="mono muted">{F.industries}</span>
+          {INDUSTRIES.map((i) => <a key={i.key} href={href(i.key)}>{i.name}</a>)}
         </div>
         <div>
           <span className="mono muted">{F.nav}</span>

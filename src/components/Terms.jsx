@@ -20,7 +20,7 @@ export default function Terms() {
       <h1>{T.terms.title}</h1>
       <p className="mono">{T.terms.updated}: {TERMS.updated}</p>
       {TERMS.sections.map((s) => (
-        <div key={s.title}>
+        <div key={s.title} id={s.id}>
           <h2>{s.title}</h2>
           {s.text?.map((t) => <p key={t}><Linked text={t} /></p>)}
           {s.list && <ul>{s.list.map((t) => <li key={t}><Linked text={t} /></li>)}</ul>}

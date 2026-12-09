@@ -13,15 +13,17 @@
 - [Servicii](https://webshft.online/servicii/): site-uri de prezentare, magazine online, aplicații web și CRM, landing pages, SEO și performanță, mentenanță și hosting
 - [Proiecte](https://webshft.online/proiecte/): RELOQ (aplicație web + CRM), Boston Movers, AME Renovation, Acupuncturist, Top Climat, Stigmat (site pentru un volum de poezii)
 - [CRM la comandă](https://webshft.online/crm/): CRM făcut pe procesul afacerii, cu exemple reale
-- [Proces](https://webshft.online/proces/): descoperire, design, dezvoltare, lansare, plus întrebări frecvente
+- [Proces](https://webshft.online/proces/): descoperire și cerințe, planificare și design, dezvoltare și testare, lansare și suport, plus întrebări frecvente
 - [Prețuri](https://webshft.online/preturi/): pachetele Start (de la €490), Business (de la €1.290) și Pro (de la €1.200)
 - [Calculează prețul](https://webshft.online/oferta/): calculator de preț pe tip de proiect; linkuri cu preselecție, de exemplu /oferta/?tip=magazin (landing, prezentare, magazin, crm, aplicatie)
 - [Contact](https://webshft.online/contact/): formular de contact și email
 - [Despre noi](https://webshft.online/despre/): cine suntem și cum lucrăm
+- [Audit gratuit](https://webshft.online/audit-gratuit/): analiză manuală gratuită a unui site existent (viteză, mobil, SEO, conversie)
+- [Industrii](https://webshft.online/industrii/): soluții pentru închirieri auto, construcții, producători de mobilă, restaurante, saloane de înfrumusețare, imobiliare și clinici medicale
 
 ## English
 
-- [Home](https://webshft.online/en/), [Services](https://webshft.online/en/services/), [Projects](https://webshft.online/en/projects/), [CRM](https://webshft.online/en/crm/), [Process](https://webshft.online/en/process/), [Pricing](https://webshft.online/en/pricing/), [Get a price](https://webshft.online/en/quote/), [Contact](https://webshft.online/en/contact/), [About](https://webshft.online/en/about/), [Terms](https://webshft.online/en/terms/)
+- [Home](https://webshft.online/en/), [Services](https://webshft.online/en/services/), [Projects](https://webshft.online/en/projects/), [CRM](https://webshft.online/en/crm/), [Process](https://webshft.online/en/process/), [Pricing](https://webshft.online/en/pricing/), [Get a price](https://webshft.online/en/quote/), [Contact](https://webshft.online/en/contact/), [Free audit](https://webshft.online/en/free-audit/), [Industries](https://webshft.online/en/industries/), [About](https://webshft.online/en/about/), [Terms](https://webshft.online/en/terms/)
 
 ## Pentru agenți
 
