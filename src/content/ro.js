@@ -179,7 +179,7 @@ export default function ro({ P, M, CONTACT, href }) {
       separate: 'CRM separat', separateDesc: 'Pentru afacerea pe care o ai deja, legat de site-ul tău.',
       combo: 'Site / aplicație web + CRM', comboDesc: 'Totul de la zero: ce văd clienții și ce folosește echipa.',
       shots: 'Capturi', live: 'în folosință', seeMore: 'Ce poate face un CRM pentru tine', usedBy: 'Deja în folosință la', want: 'Vreau un CRM',
-      project: 'Despre proiect', modules: 'Module', results: 'Ce rezolvă', stack: 'Tehnologii folosite', open: 'Deschide RELOQ',
+      project: 'Despre proiect', modules: 'Module', results: 'Ce rezolvă', stack: 'Tehnologii folosite', open: 'Deschide RELOQ', more: 'Module și tehnologii', less: 'Ascunde detaliile',
     },
     services: { label: 'Servicii', title: ['Tot ce-ți trebuie', 'ca să ieși în față.'], seeMore: 'Detalii despre servicii și cum lucrăm' },
     process: { label: 'Proces', title: ['Simplu.', 'Transparent.', 'Fără surprize.'], lead: 'Știi tot timpul în ce etapă suntem, ce urmează și cât costă.' },

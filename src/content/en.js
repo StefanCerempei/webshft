@@ -170,7 +170,7 @@ export default function en({ P, M, CONTACT, href }) {
       separate: 'Standalone CRM', separateDesc: 'For the business you already run, connected to your website.',
       combo: 'Website / web app + CRM', comboDesc: 'Everything from scratch: what customers see and what your team uses.',
       shots: 'Screenshots', live: 'in daily use', seeMore: 'What a CRM can do for you', usedBy: 'Already in use at', want: 'I want a CRM',
-      project: 'About the project', modules: 'Modules', results: 'What it solves', stack: 'Tech stack', open: 'Open RELOQ',
+      project: 'About the project', modules: 'Modules', results: 'What it solves', stack: 'Tech stack', open: 'Open RELOQ', more: 'Modules and tech stack', less: 'Hide details',
     },
     services: { label: 'Services', title: ['Everything you need', 'to stand out.'], seeMore: 'More about our services and how we work' },
     process: { label: 'Process', title: ['Simple.', 'Transparent.', 'No surprises.'], lead: 'You always know what stage we’re at, what comes next and what it costs.' },

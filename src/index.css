@@ -1060,3 +1060,12 @@ legend { font-family: var(--mono); font-size: 0.75rem; text-transform: uppercase
   .burger { display: block; }
   .nav-right { margin-left: auto; margin-right: 10px; }
 }
+
+/* CRM: pe telefon, modulele și tehnologiile se deschid la cerere */
+.crm-more-row { display: none !important; }
+@media (max-width: 700px) {
+  .crm-more-row { display: block !important; grid-column: 1 / -1; padding: 0 !important; }
+  .crm-more { width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 18px 24px; font-weight: 600; color: var(--accent); }
+  .crm-more span { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--line); color: var(--text); font-size: 1.1rem; }
+  .crm-project:not(.open) .crm-project-side, .crm-project:not(.open) .crm-stack { display: none; }
+}
