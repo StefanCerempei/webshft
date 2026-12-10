@@ -5,10 +5,8 @@ export default function en({ P, M, CONTACT, href }) {
     { href: href('servicii'), label: 'Services' },
     { href: href('proiecte'), label: 'Work' },
     { href: href('crm'), label: 'CRM' },
-    { href: href('industrii'), label: 'Industries' },
-    { href: href('proces'), label: 'Process', desktop: false },
+    { href: href('proces'), label: 'Process' },
     { href: href('preturi'), label: 'Pricing' },
-    { href: href('audit'), label: 'Free audit' },
     { href: href('contact'), label: 'Contact' },
   ]
 
@@ -22,12 +20,12 @@ export default function en({ P, M, CONTACT, href }) {
   ]
 
   const PROJECTS = [
-    { title: 'RELOQ', desc: 'Moving booking platform with a route on the map and an instant price, plus its own CRM for managing orders and customers.', url: 'https://app.reloqmove.com/', image: '/proiecte/reloq.webp', tech: ['React', 'Node.js', 'Stripe', 'MySQL'], speed: { scores: [100, 100, 100, 100], url: 'https://pagespeed.web.dev/analysis/https-app-reloqmove-com/fxmcg0uu2hilgdlfc7hgty?form_factor=mobile' }, type: 'Web app + CRM', place: 'USA', cat: ['app', 'crm'], industry: 'Moving & logistics', problem: 'Customers needed an instant price for their move, and the team needed one place for phone and online orders, drivers, payments and revenue.', features: ['Route on the map + instant price', 'Stripe, Apple Pay, Google Pay', 'Dispatch CRM: orders, schedule, drivers', 'Revenue by day, vehicle and driver', 'PDF invoices and automated emails'], status: 'Live, in daily use' },
-    { title: 'Boston Movers', desc: 'Local moving website built as a genuinely useful resource: permit guides, neighborhood tips and quote requests.', url: 'https://callbostonmovers.com/', image: '/proiecte/boston-movers.webp', speed: { scores: [98, 98, 100, 100], url: 'https://pagespeed.web.dev/analysis/https-callbostonmovers-com/gtfu6jkbape4w8ahe6tate?form_factor=mobile' }, type: 'Website + SEO', place: 'USA', cat: ['web'], industry: 'Moving services', problem: 'A local mover needed to be found on Google and to turn visitors into quote requests.', features: ['Permit guides', 'Neighborhood tips', 'Quote request form', 'Technical SEO'] },
-    { title: 'AME Renovation', desc: 'Website for turnkey interior renovations, in 4 languages (FR / EN / RO / RU), with a budget simulator.', url: 'https://ame-renovation.com/en', image: '/proiecte/ame-renovation.webp', highlights: [['4 languages', 'FR · EN · RO · RU'], ['97/100', 'mobile speed, Google PageSpeed'], ['Simulator', 'renovation budget tool']], type: 'Multilingual website', place: 'France', cat: ['web'], industry: 'Construction & renovation', problem: 'Reach clients who speak four different languages and give them a budget idea before the first call.', features: ['4 languages: FR, EN, RO, RU', 'Renovation budget simulator', 'Services and project presentation', 'Quote requests'] },
-    { title: 'Acupuncturist', desc: 'Website for an acupuncture practice: services, media features, patient reviews and online booking.', url: 'https://acupuncturist.md/', image: '/proiecte/acupuncturist.webp', type: 'Clinic + booking', place: 'Moldova', cat: ['web'], industry: 'Healthcare', problem: 'Patients needed to understand the treatments and book an appointment online.', features: ['Services', 'Media features', 'Patient reviews', 'Online booking'] },
-    { title: 'Top Climat', desc: 'Air conditioner store with product filters, installation and service, plus a CRM for managing orders and customers.', url: 'https://topclimat.md/', image: '/proiecte/topclimat.webp', type: 'Online store + CRM', place: 'Moldova', cat: ['shop', 'crm'], industry: 'HVAC retail', problem: 'Sell air conditioners online with installation and service, and manage orders and customers in one place.', features: ['Product filters', 'Installation and service', 'CRM for orders and customers'] },
-    { title: 'Stigmat', desc: 'Website for “Stigmat”, a poetry collection by Lungu Adelina: book presentation and online ordering, in a delicate design that matches the poetry.', url: 'https://stigmat.shop/', image: '/proiecte/stigmat.webp', type: 'Book website + orders', place: 'Moldova', cat: ['web', 'shop'], industry: 'Publishing', problem: 'Present a poetry collection and let readers order it online.', features: ['Book presentation', 'Online ordering', 'Custom design'] },
+    { title: 'RELOQ', desc: 'Moving booking platform with a route on the map and an instant price, plus its own CRM for managing orders and customers.', url: 'https://app.reloqmove.com/', image: '/proiecte/reloq.webp', tech: ['React', 'Node.js', 'Stripe', 'MySQL'], speed: { scores: [100, 100, 100, 100], url: 'https://pagespeed.web.dev/analysis/https-app-reloqmove-com/fxmcg0uu2hilgdlfc7hgty?form_factor=mobile' }, type: 'Web app + CRM', place: 'USA' },
+    { title: 'Boston Movers', desc: 'Local moving website built as a genuinely useful resource: permit guides, neighborhood tips and quote requests.', url: 'https://callbostonmovers.com/', image: '/proiecte/boston-movers.webp', speed: { scores: [98, 98, 100, 100], url: 'https://pagespeed.web.dev/analysis/https-callbostonmovers-com/gtfu6jkbape4w8ahe6tate?form_factor=mobile' }, type: 'Website + SEO', place: 'USA' },
+    { title: 'AME Renovation', desc: 'Website for turnkey interior renovations, in 4 languages (FR / EN / RO / RU), with a budget simulator.', url: 'https://ame-renovation.com/en', image: '/proiecte/ame-renovation.webp', highlights: [['4 languages', 'FR · EN · RO · RU'], ['97/100', 'mobile speed, Google PageSpeed'], ['Simulator', 'renovation budget tool']], type: 'Multilingual website', place: 'France' },
+    { title: 'Acupuncturist', desc: 'Website for an acupuncture practice: services, media features, patient reviews and online booking.', url: 'https://acupuncturist.md/', image: '/proiecte/acupuncturist.webp', type: 'Clinic + booking', place: 'Moldova' },
+    { title: 'Top Climat', desc: 'Air conditioner store with product filters, installation and service, plus a CRM for managing orders and customers.', url: 'https://topclimat.md/', image: '/proiecte/topclimat.webp', type: 'Online store + CRM', place: 'Moldova' },
+    { title: 'Stigmat', desc: 'Website for “Stigmat”, a poetry collection by Lungu Adelina: book presentation and online ordering, in a delicate design that matches the poetry.', url: 'https://stigmat.shop/', image: '/proiecte/stigmat.webp', type: 'Book website + orders', place: 'Moldova' },
   ]
 
   const CRM = {
@@ -68,10 +66,10 @@ export default function en({ P, M, CONTACT, href }) {
   }
 
   const PROCESS = [
-    { title: 'Discovery & Requirements', desc: 'We talk through your goals, audience and competition, and agree on what the project must do. You get a clear proposal with a timeline and a budget.' },
-    { title: 'Planning & Design', desc: 'We plan the structure and the user flows, then design the interface. We iterate together until it looks and works exactly right.' },
-    { title: 'Development & Testing', desc: 'Clean, fast and secure code, tested on phones and desktops. You follow the progress live on a staging link, every step of the way.' },
-    { title: 'Launch & Support', desc: 'We put it live, set up analytics and stay with you for updates, backups and improvements.' },
+    { title: 'Discovery', desc: 'We talk through your goals, audience and competition. You get a clear proposal with a timeline and a budget.' },
+    { title: 'Design', desc: 'We create the structure and visual identity, and iterate together until it looks exactly right.' },
+    { title: 'Development', desc: 'Clean, fast and secure code. You follow the progress live on a staging link, every step of the way.' },
+    { title: 'Launch & growth', desc: 'We put the site live, set up analytics and stay with you to keep improving it.' },
   ]
 
   const PLANS = [
@@ -130,7 +128,7 @@ export default function en({ P, M, CONTACT, href }) {
   }
 
   const TERMS = {
-    updated: 'December 9, 2026',
+    updated: 'December 1, 2026',
     sections: [
       { title: 'About this website', text: ['webshft.online presents the services of the webshft studio: business websites, online stores, web apps and custom CRMs. By using the website, you agree to the terms below.'] },
       { title: 'Prices and quotes', list: [
@@ -139,9 +137,8 @@ export default function en({ P, M, CONTACT, href }) {
         'The final price, delivery time and payment terms are set in the written quote you receive after a call, and for accepted projects, in the contract.',
         `Monthly maintenance starts at €${M} and is optional.`,
       ] },
-      { id: 'date', title: 'The data you send us', text: [
-        'When you send a form on this website (contact, project request, price calculator or free audit), the details you enter (name, email, phone if given, business name, country, website address and project details) are stored in our own database, on our web hosting, and we receive an email notification. We use them only to reply, prepare the quote or the audit, and follow up on your request. We do not sell them or share them with third parties for marketing.',
-        `We keep a request for as long as it is useful for the discussion and the project, and you can ask us at any time to see, correct or delete your data by writing to ${CONTACT.email}. To limit spam, we store only a one-way fingerprint of your IP address, not the address itself.`,
+      { title: 'The data you send us', text: [
+        'The contact form does not store any data on the website: it opens your email app with the message filled in, and you decide whether to send it. We use the data in the messages we receive (name, email, project details) only to reply and prepare the quote.',
         'Fonts are hosted on our own server, so your browser does not connect to third-party servers (such as Google Fonts) when you open the page.',
       ] },
       { title: 'Portfolio projects', text: ['The projects shown were built by webshft for its clients. The names, logos and screenshots belong to those clients and are shown as examples of our work. Links lead to external websites whose content we are not responsible for.'] },
@@ -153,24 +150,17 @@ export default function en({ P, M, CONTACT, href }) {
   const T = {
     lang: { name: 'English', switchTo: 'Schimbă în română', label: 'Language' },
     nav: { offer: 'Get a price', talk: 'Let’s talk', open: 'Open menu', close: 'Close menu', menu: 'Menu', home: 'Home', offerHint: 'Ballpark price in 1 minute' },
-    hero: {
-      pill: 'Available for new projects', t1: 'Digital solutions that turn ', t2: 'visitors', t3: ' into ', t4: 'customers.',
-      lead: 'We build high-performing websites, eCommerce platforms and custom CRM systems that help businesses grow, automate operations and generate more opportunities.',
-      offer: 'Get a free consultation', work: 'View our projects', price: 'Get a price',
-      // only verifiable facts: projects in the portfolio, countries of those projects, a public PageSpeed report, the reply promise
-      trust: [['6', 'live projects in our portfolio'], ['3', 'countries: USA, France, Moldova'], ['100', 'Google PageSpeed score, RELOQ (mobile)'], ['2', 'custom CRMs in use by clients']],
-      site: 'RELOQ booking website built by webshft', crm: 'RELOQ Dispatch CRM built by webshft: revenue report', live: 'Live project', crmLabel: 'Custom CRM',
-    },
+    hero: { pill: 'Available for new projects', t1: 'We make the ', t2: 'shift', t3: ' to a web that ', t4: 'sells.', lead: 'Business websites, online stores and web apps that are fast, memorable and built to turn visitors into customers.', offer: 'Get a price', work: 'See our work' },
     stats: [['<1s', 'target load time'], ['95+', 'Lighthouse score'], ['100%', 'custom code, no templates'], ['24h', 'reply to every request']],
     speed: { label: 'Tested with Google PageSpeed · mobile', note: 'This site’s own score. We build client sites the same way.', live: 'See the full report', metrics: ['Performance', 'Accessibility', 'Best practices', 'SEO'] },
-    work: { glance: 'At a glance', speed: 'Google PageSpeed · mobile', label: 'Selected projects', title: ['Recent work'], open: 'Open', shot: 'Screenshot of', all: () => 'See more projects', more: (n) => `+${n} more projects`, filters: [['all', 'All'], ['web', 'Websites'], ['shop', 'eCommerce'], ['crm', 'CRM'], ['app', 'Web applications']], filterLabel: 'Filter projects', problem: 'Problem solved', features: 'Key features', industry: 'Industry', tech: 'Tech', status: 'Status', none: 'No projects in this category yet.' },
+    work: { glance: 'At a glance', speed: 'Google PageSpeed · mobile', label: 'Selected projects', title: ['Recent work'], open: 'Open', shot: 'Screenshot of', all: () => 'See more projects', more: (n) => `+${n} more projects` },
     crm: {
       label: 'Custom CRM', title: ['A CRM built', 'around your business.'],
       lead: 'You don’t bend to a generic program. We build the CRM around the way you work: customers, orders, team and reports, all in one place.',
       separate: 'Standalone CRM', separateDesc: 'For the business you already run, connected to your website.',
       combo: 'Website / web app + CRM', comboDesc: 'Everything from scratch: what customers see and what your team uses.',
       shots: 'Screenshots', live: 'in daily use', seeMore: 'What a CRM can do for you', usedBy: 'Already in use at', want: 'I want a CRM',
-      project: 'About the project', modules: 'Modules', results: 'What it solves', stack: 'Tech stack', open: 'Open RELOQ', more: 'Modules and tech stack', less: 'Hide details',
+      project: 'About the project', modules: 'Modules', results: 'What it solves', stack: 'Tech stack', open: 'Open RELOQ',
     },
     services: { label: 'Services', title: ['Everything you need', 'to stand out.'], seeMore: 'More about our services and how we work' },
     process: { label: 'Process', title: ['Simple.', 'Transparent.', 'No surprises.'], lead: 'You always know what stage we’re at, what comes next and what it costs.' },
@@ -190,14 +180,14 @@ export default function en({ P, M, CONTACT, href }) {
       types: ['Business website', 'Online store', 'Web app', 'CRM', 'Redesign', 'SEO / Maintenance'],
       budgets: ['< €500', '€500–1,500', '€1,500–3,000', '€3,000+'],
       need: 'What do you need?', budget: 'Estimated budget', name: 'Name', email: 'Email', about: 'About the project', send: 'Send message',
-      err: 'Please enter your name and a valid email.', thanks: 'Thank you! We got your request and will reply within 24 hours.', sending: 'Sending…', rate: 'You have already sent several requests. Please email us or message us on WhatsApp.', fallback: 'We couldn’t send the request. Your email app is opening.',
+      err: 'Please enter your name, a valid email and your phone number.', thanks: 'Thank you! We got your request and will reply within 24 hours.', sending: 'Sending…', rate: 'You have already sent several requests. Please email us or message us on WhatsApp.', fallback: 'We couldn’t send the request. Your email app is opening.',
       subject: (name) => `New project – ${name}`,
       body: { name: 'Name', email: 'Email', services: 'Services', budget: 'Budget' },
       tool: 'Send a quote request to webshft. Opens the user’s email app with the message filled in; the user decides whether to send it.',
       toolName: 'Name of the person requesting the quote', toolEmail: 'Email address webshft should reply to', toolMsg: 'Project description: type of website or app, features, timeline, budget',
     },
     wa: { label: 'Message us on WhatsApp', short: 'WhatsApp', msg: 'Hi! I saw the webshft website and I’d like a website. ' },
-    footer: { industries: 'Industries', audit: 'Free audit', tagline: 'Web development studio. Business websites, online stores, web apps and custom CRMs, built from scratch.', services: 'Services', reply: 'Reply within 24 hours', where: 'Romania · working with clients worldwide', company: 'Company', cui: 'Tax ID', reg: 'Trade Reg. No.', rights: 'All rights reserved.', nav: 'Navigation', contact: 'Contact', social: 'Social', offer: 'Get a price', about: 'About us', terms: 'Terms and conditions', top: '↑ Back to top' },
+    footer: { tagline: 'Web development studio. Business websites, online stores, web apps and custom CRMs, built from scratch.', services: 'Services', reply: 'Reply within 24 hours', where: 'Romania · working with clients worldwide', company: 'Company', cui: 'Tax ID', reg: 'Trade Reg. No.', rights: 'All rights reserved.', nav: 'Navigation', contact: 'Contact', social: 'Social', offer: 'Get a price', about: 'About us', terms: 'Terms and conditions', top: '↑ Back to top' },
     about: { label: 'About us', title: 'About webshft' },
     terms: { label: 'Legal', title: 'Terms and conditions', updated: 'Last updated' },
     offer: {

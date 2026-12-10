@@ -36,10 +36,8 @@ function CrmShowcase() {
 // Detalii despre proiectul din captură: ce e, ce am construit, modulele și ce rezolvă
 function CrmProject() {
   const { name, url, about, facts, modules, results, stack } = CRM.showcase
-  // pe telefon, modulele și tehnologiile stau ascunse până le deschide vizitatorul
-  const [more, setMore] = useState(false)
   return (
-    <div className={`crm-project ${more ? 'open' : ''}`}>
+    <div className="crm-project">
       <div className="crm-project-main">
         <span className="mono muted">{C.project}</span>
         <h3>{name}</h3>
@@ -54,7 +52,7 @@ function CrmProject() {
         </dl>
         <a href={url} target="_blank" rel="noreferrer" className="btn btn-ghost">{C.open} <Arrow /></a>
       </div>
-      <div className="crm-project-side" id="crm-details">
+      <div className="crm-project-side">
         <span className="mono muted">{C.modules} · {modules.length}</span>
         <ul className="crm-modules">{modules.map((m) => <li key={m}>{m}</li>)}</ul>
         <span className="mono muted">{C.results}</span>
@@ -70,11 +68,6 @@ function CrmProject() {
             </div>
           ))}
         </dl>
-      </div>
-      <div className="crm-more-row">
-        <button type="button" className="crm-more" aria-expanded={more} aria-controls="crm-details" onClick={() => setMore(!more)}>
-          {more ? C.less : C.more} <span aria-hidden="true">{more ? '−' : '+'}</span>
-        </button>
       </div>
     </div>
   )

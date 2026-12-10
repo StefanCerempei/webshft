@@ -7,7 +7,6 @@ import { content } from './src/data.js'
 import { AREA_SERVED, CONTACT, LEGAL, PRICE_VALUES } from './src/site.js'
 import { LANG_REDIRECT_SCRIPT, LANGS, PATHS } from './src/i18n.js'
 import { pageMarkdown } from './markdown.js'
-import { industries } from './src/industries.js'
 import { heroHtml } from './src/hero-html.js'
 import { minifySync } from 'rolldown/utils'
 
@@ -34,13 +33,6 @@ export const SEO_PAGES = {
   oferta: { type: 'WebPage', priority: '0.8', ro: { crumb: 'Calculează prețul', h1: 'Calculează prețul site-ului' }, en: { crumb: 'Get a price', h1: 'Calculate the price of your website' } },
   despre: { type: 'AboutPage', priority: '0.7', ro: { crumb: 'Despre noi', h1: 'Despre webshft' }, en: { crumb: 'About us', h1: 'About webshft' } },
   termeni: { type: 'WebPage', priority: '0.3', ro: { crumb: 'Termeni și condiții', h1: 'Termeni și condiții' }, en: { crumb: 'Terms and conditions', h1: 'Terms and conditions' } },
-  audit: { type: 'WebPage', priority: '0.7', ro: { crumb: 'Audit gratuit', h1: 'Audit gratuit de site' }, en: { crumb: 'Free audit', h1: 'Free website audit' } },
-  industrii: { type: 'CollectionPage', priority: '0.7', ro: { crumb: 'Industrii', h1: 'Soluții web pe industrii' }, en: { crumb: 'Industries', h1: 'Web solutions by industry' } },
-  // paginile de industrie: numele și titlul vin din src/content/growth-*.js
-  ...Object.fromEntries(industries('ro').map((x, i) => {
-    const e = industries('en')[i]
-    return [x.key, { type: 'WebPage', priority: '0.7', parent: 'industrii', industry: true, ro: { crumb: x.name, h1: x.h1.join(' ') }, en: { crumb: e.name, h1: e.h1.join(' ') } }]
-  })),
 }
 
 const L = {
@@ -147,8 +139,7 @@ function graph(key, lang, title, description) {
       '@id': `${url}#breadcrumb`,
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: SEO_PAGES.acasa[lang].crumb, item: abs('acasa', lang) },
-        ...(p.parent ? [{ '@type': 'ListItem', position: 2, name: SEO_PAGES[p.parent][lang].crumb, item: abs(p.parent, lang) }] : []),
-        { '@type': 'ListItem', position: p.parent ? 3 : 2, name: p[lang].crumb, item: url },
+        { '@type': 'ListItem', position: 2, name: p[lang].crumb, item: url },
       ],
     })
   }
@@ -188,33 +179,6 @@ function graph(key, lang, title, description) {
     }
   }
 
-  if (key === 'industrii') {
-    page.mainEntity = {
-      '@type': 'ItemList',
-      itemListElement: industries(lang).map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x.name, url: abs(x.key, lang) })),
-    }
-  }
-
-  // pagina unei industrii: serviciul recomandat + întrebările ei (FAQPage propriu, întrebări diferite de cele generale)
-  if (p.industry) {
-    const x = industries(lang).find((i) => i.key === key)
-    page.mainEntity = {
-      '@type': 'Service',
-      name: x.title.replace(/\s*\|\s*webshft$/, ''),
-      description,
-      serviceType: x.recommend.map((r) => r.title),
-      audience: { '@type': 'BusinessAudience', name: x.name },
-      provider: { '@id': ORG },
-      areaServed: AREA_SERVED.map((a) => ({ '@type': 'Country', name: a })),
-      offers: x.recommend.map((r) => ({ '@type': 'Offer', name: r.title, priceSpecification: { ...priceFrom(PRICE_VALUES[r.offer]), minPrice: PRICE_VALUES[r.offer] }, url: `${abs('oferta', lang)}?tip=${r.offer}` })),
-    }
-    nodes.push({
-      '@type': 'FAQPage',
-      '@id': `${url}#faq`,
-      mainEntity: x.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
-    })
-  }
-
   // Întrebările frecvente apar pe mai multe pagini; FAQPage îl marcăm o singură dată, pe pagina Proces
   if (key === 'proces') {
     nodes.push({
@@ -231,7 +195,7 @@ function graph(key, lang, title, description) {
 // React îl înlocuiește la pornire; roboții care nu rulează JavaScript îl văd.
 const REL = { despre: 'about', termeni: 'terms-of-service', contact: 'contact' }
 function staticContent(key, lang, description, withH1 = true) {
-  const links = Object.entries(SEO_PAGES).filter(([, p]) => !p.industry || key === 'industrii')
+  const links = Object.entries(SEO_PAGES)
     .map(([k, p]) => `<li><a href="${PATHS[k][lang]}"${REL[k] ? ` rel="${REL[k]}"` : ''}>${esc(p[lang].crumb)}</a></li>`).join('')
   const other = LANGS.find((x) => x !== lang)
   return `<div class="sr-only">${withH1 ? `<h1>${esc(SEO_PAGES[key][lang].h1)}</h1>` : ''}<p>${description}</p>`
@@ -335,7 +299,6 @@ export function seo() {
         `<link rel="about" href="${PATHS.despre[lang]}" />`,
         `<link rel="terms-of-service" href="${PATHS.termeni[lang]}" />`,
         `<meta property="og:type" content="website" />`,
-        `<meta name="robots" content="index, follow, max-image-preview:large" />`,
         `<meta property="og:site_name" content="${NAME}" />`,
         `<meta property="og:locale" content="${L[lang].locale}" />`,
         `<meta property="og:locale:alternate" content="${L[other].locale}" />`,

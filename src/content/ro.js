@@ -6,10 +6,8 @@ export default function ro({ P, M, CONTACT, href }) {
     { href: href('servicii'), label: 'Servicii' },
     { href: href('proiecte'), label: 'Proiecte' },
     { href: href('crm'), label: 'CRM' },
-    { href: href('industrii'), label: 'Industrii' },
-    { href: href('proces'), label: 'Proces', desktop: false },
+    { href: href('proces'), label: 'Proces' },
     { href: href('preturi'), label: 'Prețuri' },
-    { href: href('audit'), label: 'Audit gratuit' },
     { href: href('contact'), label: 'Contact' },
   ]
 
@@ -24,12 +22,12 @@ export default function ro({ P, M, CONTACT, href }) {
 
   // Proiecte reale. Capturile sunt în `public/proiecte/` (1200×900)
   const PROJECTS = [
-    { title: 'RELOQ', desc: 'Platformă de rezervare a mutărilor, cu rută pe hartă și preț calculat instant, plus CRM propriu pentru gestionarea comenzilor și a clienților.', url: 'https://app.reloqmove.com/', image: '/proiecte/reloq.webp', tech: ['React', 'Node.js', 'Stripe', 'MySQL'], speed: { scores: [100, 100, 100, 100], url: 'https://pagespeed.web.dev/analysis/https-app-reloqmove-com/fxmcg0uu2hilgdlfc7hgty?form_factor=mobile' }, type: 'Aplicație web + CRM', place: 'SUA', cat: ['app', 'crm'], industry: 'Mutări și logistică', problem: 'Clienții aveau nevoie de un preț instant pentru mutare, iar echipa de un singur loc pentru comenzile de la telefon și online, șoferi, plăți și încasări.', features: ['Rută pe hartă + preț instant', 'Stripe, Apple Pay, Google Pay', 'CRM de dispecerat: comenzi, program, șoferi', 'Încasări pe zi, vehicul și șofer', 'Facturi PDF și emailuri automate'], status: 'Live, folosit zilnic' },
-    { title: 'Boston Movers', desc: 'Site de mutări locale construit ca resursă utilă: ghiduri de permise, sfaturi pe cartiere și cereri de ofertă.', url: 'https://callbostonmovers.com/', image: '/proiecte/boston-movers.webp', speed: { scores: [98, 98, 100, 100], url: 'https://pagespeed.web.dev/analysis/https-callbostonmovers-com/gtfu6jkbape4w8ahe6tate?form_factor=mobile' }, type: 'Prezentare + SEO', place: 'SUA', cat: ['web'], industry: 'Servicii de mutări', problem: 'O firmă locală de mutări trebuia să fie găsită în Google și să transforme vizitatorii în cereri de ofertă.', features: ['Ghiduri de permise', 'Sfaturi pe cartiere', 'Formular de cerere ofertă', 'SEO tehnic'] },
-    { title: 'AME Renovation', desc: 'Site pentru renovări interioare la cheie, în 4 limbi (FR / EN / RO / RU), cu simulator de buget.', url: 'https://ame-renovation.com/en', image: '/proiecte/ame-renovation.webp', highlights: [['4 limbi', 'FR · EN · RO · RU'], ['97/100', 'viteză pe mobil, Google PageSpeed'], ['Simulator', 'de buget pentru renovare']], type: 'Prezentare multilingv', place: 'Franța', cat: ['web'], industry: 'Construcții și renovări', problem: 'Să ajungă la clienți care vorbesc patru limbi diferite și să le dea o idee de buget înainte de primul apel.', features: ['4 limbi: FR, EN, RO, RU', 'Simulator de buget pentru renovare', 'Prezentarea serviciilor și lucrărilor', 'Cereri de ofertă'] },
-    { title: 'Acupuncturist', desc: 'Site pentru cabinet de acupunctură: servicii, apariții media, recenzii pacienți și programare online.', url: 'https://acupuncturist.md/', image: '/proiecte/acupuncturist.webp', type: 'Clinică + programări', place: 'Moldova', cat: ['web'], industry: 'Sănătate', problem: 'Pacienții trebuiau să înțeleagă tratamentele și să se poată programa online.', features: ['Servicii', 'Apariții media', 'Recenzii pacienți', 'Programare online'] },
-    { title: 'Top Climat', desc: 'Magazin de aparate de aer condiționat, cu filtrare a produselor, instalare și service, plus CRM pentru gestionarea comenzilor și a clienților.', url: 'https://topclimat.md/', image: '/proiecte/topclimat.webp', type: 'Magazin online + CRM', place: 'Moldova', cat: ['shop', 'crm'], industry: 'Climatizare (retail)', problem: 'Vânzarea online a aparatelor de aer condiționat cu instalare și service, plus comenzi și clienți gestionați într-un loc.', features: ['Filtre de produse', 'Instalare și service', 'CRM pentru comenzi și clienți'] },
-    { title: 'Stigmat', desc: 'Site pentru volumul de poezii „Stigmat” al autoarei Lungu Adelina: prezentarea cărții și comandă online, într-un design delicat, pe măsura poeziei.', url: 'https://stigmat.shop/', image: '/proiecte/stigmat.webp', type: 'Site de carte + comenzi', place: 'Moldova', cat: ['web', 'shop'], industry: 'Editorial', problem: 'Prezentarea unui volum de poezii și comanda lui online.', features: ['Prezentarea cărții', 'Comandă online', 'Design personalizat'] },
+    { title: 'RELOQ', desc: 'Platformă de rezervare a mutărilor, cu rută pe hartă și preț calculat instant, plus CRM propriu pentru gestionarea comenzilor și a clienților.', url: 'https://app.reloqmove.com/', image: '/proiecte/reloq.webp', tech: ['React', 'Node.js', 'Stripe', 'MySQL'], speed: { scores: [100, 100, 100, 100], url: 'https://pagespeed.web.dev/analysis/https-app-reloqmove-com/fxmcg0uu2hilgdlfc7hgty?form_factor=mobile' }, type: 'Aplicație web + CRM', place: 'SUA' },
+    { title: 'Boston Movers', desc: 'Site de mutări locale construit ca resursă utilă: ghiduri de permise, sfaturi pe cartiere și cereri de ofertă.', url: 'https://callbostonmovers.com/', image: '/proiecte/boston-movers.webp', speed: { scores: [98, 98, 100, 100], url: 'https://pagespeed.web.dev/analysis/https-callbostonmovers-com/gtfu6jkbape4w8ahe6tate?form_factor=mobile' }, type: 'Prezentare + SEO', place: 'SUA' },
+    { title: 'AME Renovation', desc: 'Site pentru renovări interioare la cheie, în 4 limbi (FR / EN / RO / RU), cu simulator de buget.', url: 'https://ame-renovation.com/en', image: '/proiecte/ame-renovation.webp', highlights: [['4 limbi', 'FR · EN · RO · RU'], ['97/100', 'viteză pe mobil, Google PageSpeed'], ['Simulator', 'de buget pentru renovare']], type: 'Prezentare multilingv', place: 'Franța' },
+    { title: 'Acupuncturist', desc: 'Site pentru cabinet de acupunctură: servicii, apariții media, recenzii pacienți și programare online.', url: 'https://acupuncturist.md/', image: '/proiecte/acupuncturist.webp', type: 'Clinică + programări', place: 'Moldova' },
+    { title: 'Top Climat', desc: 'Magazin de aparate de aer condiționat, cu filtrare a produselor, instalare și service, plus CRM pentru gestionarea comenzilor și a clienților.', url: 'https://topclimat.md/', image: '/proiecte/topclimat.webp', type: 'Magazin online + CRM', place: 'Moldova' },
+    { title: 'Stigmat', desc: 'Site pentru volumul de poezii „Stigmat” al autoarei Lungu Adelina: prezentarea cărții și comandă online, într-un design delicat, pe măsura poeziei.', url: 'https://stigmat.shop/', image: '/proiecte/stigmat.webp', type: 'Site de carte + comenzi', place: 'Moldova' },
   ]
 
   // Secțiunea CRM. Capturile stau în `public/crm/` (date personale ascunse)
@@ -71,10 +69,10 @@ export default function ro({ P, M, CONTACT, href }) {
   }
 
   const PROCESS = [
-    { title: 'Descoperire și cerințe', desc: 'Discutăm obiectivele, publicul și concurența și stabilim ce trebuie să facă proiectul. Primești o propunere clară, cu termen și buget.' },
-    { title: 'Planificare și design', desc: 'Planificăm structura și fluxurile utilizatorilor, apoi creăm designul. Iterăm împreună până când arată și funcționează exact cum trebuie.' },
-    { title: 'Dezvoltare și testare', desc: 'Cod curat, rapid și sigur, testat pe telefon și desktop. Vezi progresul live pe un link de test, la fiecare pas.' },
-    { title: 'Lansare și suport', desc: 'Punem proiectul online, configurăm analytics și rămânem alături pentru actualizări, backup-uri și îmbunătățiri.' },
+    { title: 'Descoperire', desc: 'Discutăm obiectivele, publicul și concurența. Primești o propunere clară, cu termen și buget.' },
+    { title: 'Design', desc: 'Creăm structura și identitatea vizuală. Iterăm împreună până când arată exact cum trebuie.' },
+    { title: 'Dezvoltare', desc: 'Cod curat, rapid și sigur. Vezi progresul live pe un link de test, la fiecare pas.' },
+    { title: 'Lansare & creștere', desc: 'Punem site-ul online, configurăm analytics și rămânem alături pentru optimizare.' },
   ]
 
   const PLANS = [
@@ -138,7 +136,7 @@ export default function ro({ P, M, CONTACT, href }) {
 
   // Pagina /termeni/. Text simplu, fără clauze juridice inventate: descrie cum funcționează site-ul.
   const TERMS = {
-    updated: '9 decembrie 2026',
+    updated: '1 decembrie 2026',
     sections: [
       { title: 'Despre site', text: ['Site-ul webshft.online prezintă serviciile studioului webshft: site-uri de prezentare, magazine online, aplicații web și CRM la comandă. Folosind site-ul, ești de acord cu termenii de mai jos.'] },
       { title: 'Prețuri și oferte', list: [
@@ -147,9 +145,8 @@ export default function ro({ P, M, CONTACT, href }) {
         'Prețul final, termenul de livrare și modul de plată se stabilesc în oferta scrisă pe care o primești după o discuție, iar pentru proiectele acceptate, în contract.',
         `Mentenanța lunară pornește de la €${M} și este opțională.`,
       ] },
-      { id: 'date', title: 'Datele pe care ni le trimiți', text: [
-        'Când trimiți un formular de pe site (contact, cerere de proiect, calculator de preț sau audit gratuit), datele completate (nume, email, telefon dacă l-ai dat, numele firmei, țara, adresa site-ului și detaliile proiectului) se salvează în baza noastră de date, pe găzduirea site-ului, și primim o notificare pe email. Le folosim doar ca să îți răspundem, să pregătim oferta sau auditul și să revenim la cererea ta. Nu le vindem și nu le dăm altora pentru marketing.',
-        `Păstrăm o cerere cât timp e utilă pentru discuție și proiect, iar oricând ne poți cere să vezi, să corectezi sau să ștergi datele, scriindu-ne la ${CONTACT.email}. Ca să limităm spamul, păstrăm doar o amprentă ireversibilă a adresei IP, nu adresa în sine.`,
+      { title: 'Datele pe care ni le trimiți', text: [
+        'Formularul de contact nu salvează date pe site: deschide aplicația ta de email cu mesajul completat, iar tu decizi dacă îl trimiți. Datele din mesajele primite (nume, email, detaliile proiectului) le folosim doar ca să îți răspundem și să pregătim oferta.',
         'Fonturile sunt găzduite pe serverul nostru, deci browserul tău nu se conectează la servere terțe (de exemplu Google Fonts) când deschizi pagina.',
       ] },
       { title: 'Proiecte din portofoliu', text: ['Proiectele prezentate sunt realizate de webshft pentru clienții lor. Numele, siglele și capturile aparțin clienților respectivi și sunt afișate ca exemple de lucru. Linkurile duc la site-uri externe, pentru conținutul cărora nu răspundem.'] },
@@ -162,24 +159,17 @@ export default function ro({ P, M, CONTACT, href }) {
   const T = {
     lang: { name: 'Română', switchTo: 'Switch to English', label: 'Limba' },
     nav: { offer: 'Calculează prețul', talk: 'Hai să vorbim', open: 'Deschide meniul', close: 'Închide meniul', menu: 'Meniu', home: 'Acasă', offerHint: 'Preț orientativ în 1 minut' },
-    hero: {
-      pill: 'Disponibil pentru proiecte noi', t1: 'Soluții digitale care transformă ', t2: 'vizitatorii', t3: ' în ', t4: 'clienți.',
-      lead: 'Construim site-uri performante, magazine online și CRM-uri la comandă care ajută firmele să crească, să-și automatizeze operațiunile și să primească mai multe cereri.',
-      offer: 'Cere o consultanță gratuită', work: 'Vezi proiectele', price: 'Calculează prețul',
-      // doar fapte verificabile: proiectele din portofoliu, țările lor, un raport PageSpeed public, promisiunea de răspuns
-      trust: [['6', 'proiecte live în portofoliu'], ['3', 'țări: SUA, Franța, Moldova'], ['100', 'scor Google PageSpeed, RELOQ (mobil)'], ['2', 'CRM-uri la comandă folosite de clienți']],
-      site: 'Site-ul de rezervări RELOQ, făcut de webshft', crm: 'CRM-ul RELOQ Dispatch, făcut de webshft: raport de încasări', live: 'Proiect live', crmLabel: 'CRM la comandă',
-    },
+    hero: { pill: 'Disponibil pentru proiecte noi', t1: 'Facem ', t2: 'shift-ul', t3: ' către un web care ', t4: 'vinde.', lead: 'Site-uri de prezentare, magazine online și aplicații web — rapide, memorabile și construite să transforme vizitatorii în clienți.', offer: 'Calculează prețul', work: 'Vezi proiectele' },
     stats: [['<1s', 'timp de încărcare țintă'], ['95+', 'scor Lighthouse'], ['100%', 'cod custom, fără șabloane'], ['24h', 'răspuns la orice cerere']],
     speed: { label: 'Testat cu Google PageSpeed · mobil', note: 'Scorul acestui site. Așa construim și site-urile clienților.', live: 'Vezi raportul complet', metrics: ['Performanță', 'Accesibilitate', 'Bune practici', 'SEO'] },
-    work: { glance: 'Pe scurt', speed: 'Google PageSpeed · mobil', label: 'Proiecte selectate', title: ['Lucrări recente'], open: 'Deschide', shot: 'Captură', all: () => 'Vezi mai multe proiecte', more: (n) => `Încă ${n} proiecte`, filters: [['all', 'Toate'], ['web', 'Site-uri'], ['shop', 'Magazine online'], ['crm', 'CRM'], ['app', 'Aplicații web']], filterLabel: 'Filtrează proiectele', problem: 'Ce am rezolvat', features: 'Funcții principale', industry: 'Domeniu', tech: 'Tehnologii', status: 'Status', none: 'Încă nu avem proiecte în această categorie.' },
+    work: { glance: 'Pe scurt', speed: 'Google PageSpeed · mobil', label: 'Proiecte selectate', title: ['Lucrări recente'], open: 'Deschide', shot: 'Captură', all: () => 'Vezi mai multe proiecte', more: (n) => `Încă ${n} proiecte` },
     crm: {
       label: 'CRM la comandă', title: ['Un CRM făcut pe', 'măsura afacerii tale.'],
       lead: 'Nu te adaptezi tu la un program generic. Construim CRM-ul în jurul felului în care lucrezi: clienți, comenzi, echipă și rapoarte, într-un singur loc.',
       separate: 'CRM separat', separateDesc: 'Pentru afacerea pe care o ai deja, legat de site-ul tău.',
       combo: 'Site / aplicație web + CRM', comboDesc: 'Totul de la zero: ce văd clienții și ce folosește echipa.',
       shots: 'Capturi', live: 'în folosință', seeMore: 'Ce poate face un CRM pentru tine', usedBy: 'Deja în folosință la', want: 'Vreau un CRM',
-      project: 'Despre proiect', modules: 'Module', results: 'Ce rezolvă', stack: 'Tehnologii folosite', open: 'Deschide RELOQ', more: 'Module și tehnologii', less: 'Ascunde detaliile',
+      project: 'Despre proiect', modules: 'Module', results: 'Ce rezolvă', stack: 'Tehnologii folosite', open: 'Deschide RELOQ',
     },
     services: { label: 'Servicii', title: ['Tot ce-ți trebuie', 'ca să ieși în față.'], seeMore: 'Detalii despre servicii și cum lucrăm' },
     process: { label: 'Proces', title: ['Simplu.', 'Transparent.', 'Fără surprize.'], lead: 'Știi tot timpul în ce etapă suntem, ce urmează și cât costă.' },
@@ -199,14 +189,14 @@ export default function ro({ P, M, CONTACT, href }) {
       types: ['Site de prezentare', 'Magazin online', 'Aplicație web', 'CRM', 'Redesign', 'SEO / Mentenanță'],
       budgets: ['< €500', '€500–1.500', '€1.500–3.000', '€3.000+'],
       need: 'De ce ai nevoie?', budget: 'Buget estimat', name: 'Nume', email: 'Email', about: 'Despre proiect', send: 'Trimite mesajul',
-      err: 'Completează numele și un email valid.', thanks: 'Mulțumim! Am primit cererea și îți răspundem în maximum 24 de ore.', sending: 'Se trimite…', rate: 'Ai trimis deja mai multe cereri. Scrie-ne direct pe email sau WhatsApp.', fallback: 'Nu am putut trimite cererea. Se deschide aplicația de email.',
+      err: 'Completează numele, un email valid și numărul de telefon.', thanks: 'Mulțumim! Am primit cererea și îți răspundem în maximum 24 de ore.', sending: 'Se trimite…', rate: 'Ai trimis deja mai multe cereri. Scrie-ne direct pe email sau WhatsApp.', fallback: 'Nu am putut trimite cererea. Se deschide aplicația de email.',
       subject: (name) => `Proiect nou – ${name}`,
       body: { name: 'Nume', email: 'Email', services: 'Servicii', budget: 'Buget' },
       tool: 'Trimite o cerere de ofertă către webshft. Deschide aplicația de email a utilizatorului cu mesajul completat, utilizatorul decide dacă îl trimite.',
       toolName: 'Numele persoanei care cere oferta', toolEmail: 'Adresa de email la care webshft răspunde', toolMsg: 'Descrierea proiectului: ce tip de site sau aplicație, funcții, termen, buget',
     },
     wa: { label: 'Scrie-ne pe WhatsApp', short: 'WhatsApp', msg: 'Salut! Am văzut site-ul webshft și aș vrea un site. ' },
-    footer: { industries: 'Industrii', audit: 'Audit gratuit', tagline: 'Studio de web development. Site-uri de prezentare, magazine online, aplicații web și CRM-uri la comandă, construite de la zero.', services: 'Servicii', reply: 'Răspuns în maximum 24 de ore', where: 'România · lucrăm cu clienți din toată lumea', company: 'Firmă', cui: 'CUI', reg: 'Nr. Reg. Com.', rights: 'Toate drepturile rezervate.', nav: 'Navigare', contact: 'Contact', social: 'Social', offer: 'Calculează prețul', about: 'Despre noi', terms: 'Termeni și condiții', top: '↑ Înapoi sus' },
+    footer: { tagline: 'Studio de web development. Site-uri de prezentare, magazine online, aplicații web și CRM-uri la comandă, construite de la zero.', services: 'Servicii', reply: 'Răspuns în maximum 24 de ore', where: 'România · lucrăm cu clienți din toată lumea', company: 'Firmă', cui: 'CUI', reg: 'Nr. Reg. Com.', rights: 'Toate drepturile rezervate.', nav: 'Navigare', contact: 'Contact', social: 'Social', offer: 'Calculează prețul', about: 'Despre noi', terms: 'Termeni și condiții', top: '↑ Înapoi sus' },
     about: { label: 'Despre noi', title: 'Despre webshft' },
     terms: { label: 'Legal', title: 'Termeni și condiții', updated: 'Ultima actualizare' },
     offer: {
