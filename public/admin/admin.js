@@ -85,7 +85,7 @@
       if (!r.ok) return
       const d = await r.json()
       document.title = (d.new ? `(${d.new}) ` : '') + baseTitle
-      $$('.nav-a .count, .mm-a .count').forEach((c) => { c.textContent = d.new })
+      $$('.js-new').forEach((c) => { c.textContent = d.new })
       if (d.count > 0) {
         maxId = d.max
         const who = d.names.join(', ')
@@ -185,12 +185,149 @@
     })
   })
 
+  // ---------- formulare cu secțiuni condiționate: data-when="nume=val1,val2" ----------
+  // secțiunile ascunse au câmpurile dezactivate, ca să nu fie trimise sau validate
+  $$('form').forEach((form) => {
+    const parts = $$('[data-when]', form)
+    if (!parts.length) return
+    const apply = () => {
+      parts.forEach((el) => {
+        const [name, vals] = el.dataset.when.split('=')
+        const cur = form.querySelector(`input[name="${name}"]:checked`)?.value
+        const on = vals.split(',').includes(cur)
+        el.hidden = !on
+      })
+      parts.forEach((el) => {
+        const off = el.hidden || !!el.parentElement.closest('[data-when][hidden]')
+        $$('input, select, textarea', el).forEach((i) => { i.disabled = off })
+      })
+    }
+    form.addEventListener('change', apply)
+    apply()
+  })
+
+  // ---------- alegerea unui client existent: căutare în listă ----------
+  $$('.js-picker-q').forEach((q) => {
+    const list = q.closest('.picker').querySelector('.js-picker')
+    const none = $('.pick-none', list)
+    const filter = () => {
+      const t = q.value.trim().toLowerCase()
+      let n = 0
+      $$('.pick', list).forEach((p) => {
+        const hit = !t || p.dataset.q.includes(t) || p.querySelector('input').checked
+        p.hidden = !hit
+        if (hit) n++
+      })
+      if (none) none.hidden = n > 0
+    }
+    q.addEventListener('input', filter)
+    q.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter') return
+      e.preventDefault()
+      const first = $$('.pick', list).find((p) => !p.hidden)
+      if (first) { first.querySelector('input').checked = true; first.querySelector('input').dispatchEvent(new Event('change', { bubbles: true })) }
+    })
+    const sel = $('.pick input:checked', list)
+    if (sel) sel.closest('.pick').scrollIntoView({ block: 'nearest' })
+  })
+
+  // ---------- conversie valutară pe loc (EUR / RON / MDL / USD) ----------
+  const nf = (n, dec) => n.toLocaleString('ro-RO', { minimumFractionDigits: dec, maximumFractionDigits: dec })
+  const fmt = (n, c) => {
+    const dec = Math.abs(n - Math.round(n)) < 0.005 ? 0 : 2
+    const s = nf(n, dec)
+    return c === 'EUR' ? `€${s}` : c === 'USD' ? `$${s}` : c === 'RON' ? `${s} lei` : `${s} ${c}`
+  }
+  const num = (v) => {
+    let s = String(v || '').replace(/[^\d.,]/g, '')
+    if (s.includes(',') && s.includes('.')) s = s.lastIndexOf(',') > s.lastIndexOf('.') ? s.replace(/\./g, '').replace(',', '.') : s.replace(/,/g, '')
+    else s = s.replace(',', '.')
+    return parseFloat(s) || 0
+  }
+  const rateCache = {}
+  $$('.js-fx').forEach((box) => {
+    const form = box.closest('form')
+    const el = (name) => form.elements[name]
+    let rates = JSON.parse(box.dataset.rates || '{}')
+    let day = box.dataset.day
+    let src = box.dataset.src
+    const manual = $('.js-fx-manual', box)
+    const rateWrap = $('.js-fx-rate', box)
+    const rateIn = rateWrap?.querySelector('input')
+    const curLbl = $('.js-fx-cur', box)
+    const note = $('.js-fx-note', box)
+    const currency = () => form.querySelector(`input[name="${box.dataset.cur}"]:checked`)?.value || 'EUR'
+    const render = () => {
+      const c = currency()
+      const amount = num(el(box.dataset.amount)?.value)
+      const own = manual?.checked && num(rateIn?.value) > 0 && c !== 'EUR'
+      const r = { ...rates }
+      if (own) r[c] = 1 / num(rateIn.value)
+      const eur = amount * (r[c] || 0)
+      $$('.fx-c', box).forEach((cell) => {
+        const k = cell.dataset.c
+        cell.classList.toggle('on', k === c)
+        cell.querySelector('b').textContent = amount ? fmt(k === c ? amount : eur / (r[k] || 1), k) : '—'
+      })
+      if (curLbl) curLbl.textContent = c
+      if (rateIn && !rateIn.value && rates[c]) rateIn.placeholder = `ex. ${nf(1 / rates[c], 4)}`
+      if (note) {
+        const base = c === 'EUR' ? `1 EUR = ${nf(1 / (rates.RON || 1), 4)} lei` : `1 EUR = ${nf(1 / (r[c] || 1), 4)} ${c}`
+        note.textContent = own ? `Curs propriu: ${base}` : `Curs ${src === 'BNR' ? 'BNR' : 'aproximativ'} din ${day.split('-').reverse().join('.')}: ${base}`
+      }
+      box.classList.toggle('fx-eur', c === 'EUR')
+    }
+    const load = async () => {
+      const d = el(box.dataset.date)?.value
+      if (!d) return
+      try {
+        rateCache[d] ??= fetch(`api.php?a=rates&date=${encodeURIComponent(d)}`, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : Promise.reject(new Error('rates'))))
+        const j = await rateCache[d]
+        rates = j.rates
+        day = j.day
+        src = j.source
+        render()
+      } catch { delete rateCache[d] }
+    }
+    manual?.addEventListener('change', () => { rateWrap.hidden = !manual.checked; if (manual.checked) rateIn.focus(); render() })
+    form.addEventListener('input', (e) => { if (e.target.name !== box.dataset.date) render() })
+    form.addEventListener('change', (e) => { if (e.target.name === box.dataset.date) load(); else render() })
+    render()
+  })
+
+  // data încasării urmează data comenzii, până o schimbi de mână
+  $$('.js-follow-date').forEach((el) => {
+    const src = el.form.elements[el.dataset.follow]
+    let touched = false
+    el.addEventListener('input', () => { touched = true })
+    src?.addEventListener('change', () => { if (!touched) el.value = src.value })
+  })
+
+  // ---------- taskuri: bifare fără reîncărcarea paginii ----------
+  $$('.js-task').forEach((b) => b.closest('form').addEventListener('submit', async (e) => {
+    e.preventDefault()
+    const li = b.closest('.task')
+    const done = !li.classList.contains('done')
+    li.classList.toggle('done', done)
+    b.setAttribute('aria-pressed', String(done))
+    try {
+      const r = await fetch('api.php?a=task', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-CSRF': csrf }, body: JSON.stringify({ id: Number(b.dataset.id), done }) })
+      if (!r.ok) throw new Error('task')
+      const d = await r.json()
+      $$('.nav-a[href="./?p=tasks"] .count, .mm-a[href="./?p=tasks"] .count').forEach((c) => { c.textContent = d.due; c.hidden = !d.due })
+      if (done) toast('<span class="t-dot"></span><span>Task bifat</span>', 1600)
+    } catch {
+      li.classList.toggle('done', !done)
+      toast('<span>Nu s-a putut salva. Reîncarcă pagina.</span>')
+    }
+  }))
+
   // ---------- diverse ----------
   $$('.js-copy').forEach((b) => b.addEventListener('click', async () => {
     try { await navigator.clipboard.writeText(b.dataset.copy); toast('<span class="t-dot"></span><span>Copiat</span>', 1600) } catch { /* fără clipboard */ }
   }))
   $$('.js-date').forEach((b) => b.addEventListener('click', () => {
-    const input = b.closest('form').querySelector('input[name="follow_up"]')
+    const input = b.closest('form').querySelector(`input[name="${b.dataset.target || 'follow_up'}"]`)
     if (input) input.value = b.dataset.date
   }))
   $$('.js-confirm').forEach((f) => f.addEventListener('submit', (e) => { if (!confirm(f.dataset.confirm)) e.preventDefault() }))

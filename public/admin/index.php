@@ -123,6 +123,9 @@ if (isset($_GET['export'])) {
 $page = $_GET['p'] ?? 'home';
 if (isset($_GET['id'])) $page = 'lead';
 
+// taskuri, clienți, comenzi, venituri (acțiuni + pagini)
+require __DIR__ . '/pages.php';
+
 // ---------- detaliu cerere ----------
 if ($page === 'lead') {
     $id = (int) $_GET['id'];
@@ -153,6 +156,7 @@ if ($page === 'lead') {
         'Sursă' => h(SOURCES[$l['source']] ?? $l['source']) . ' · ' . strtoupper(h($l['lang'])),
         'Primită' => h(local($l['created_at'])) . ' <span class="muted">(' . h(ago($l['created_at'])) . ')</span>',
     ]);
+    $linked = !empty($l['client_id']) ? client((int) $l['client_id']) : null;
     $actIcon = ['created' => 'bolt', 'status' => 'board', 'value' => 'euro', 'follow' => 'calendar', 'notes' => 'list', 'note' => 'list'];
     ob_start(); ?>
     <div class="lead-head">
@@ -171,7 +175,9 @@ if ($page === 'lead') {
             <div class="hero-tags"><?= badge($l['status']) ?><?php if ($value): ?><span class="chip"><?= icon('euro', 14) ?><?= eur($value) ?></span><?php endif; ?><?php if ($l['follow_up']): ?><span class="chip<?= $overdue ? ' warn' : '' ?>"><?= icon('calendar', 14) ?>Revino <?= h(date('d.m', strtotime($l['follow_up']))) ?></span><?php endif; ?></div>
         </div>
         <div class="quick">
-            <?php if ($l['email']): ?><a class="btn" href="mailto:<?= h($l['email']) ?>?subject=<?= rawurlencode('webshft: cererea ta') ?>"><?= icon('mail', 18) ?>Email</a><?php endif; ?>
+            <a class="btn" href="./?p=order_new&lead=<?= (int) $l['id'] ?>"><?= icon('receipt', 18) ?>Creează comandă</a>
+            <?php if ($linked): ?><a class="btn ghost" href="./?p=client&c=<?= (int) $linked['id'] ?>"><?= icon('users', 18) ?><?= h($linked['name']) ?></a><?php endif; ?>
+            <?php if ($l['email']): ?><a class="btn ghost" href="mailto:<?= h($l['email']) ?>?subject=<?= rawurlencode('webshft: cererea ta') ?>"><?= icon('mail', 18) ?>Email</a><?php endif; ?>
             <?php if ($digits): ?>
                 <a class="btn ghost" href="tel:<?= h($l['phone']) ?>"><?= icon('phone', 18) ?>Sună</a>
                 <a class="btn ghost" href="https://wa.me/<?= h($digits) ?>" target="_blank" rel="noopener"><?= icon('wa', 18) ?>WhatsApp</a>
@@ -221,6 +227,12 @@ if ($page === 'lead') {
                 <button class="btn btn-lg">Salvează</button>
                 <p class="muted small">Ultima modificare: <?= h(local($l['updated_at'])) ?></p>
             </form>
+            <section class="card">
+                <h3 class="card-h">Taskuri</h3>
+                <?= task_quick_form(['lead_id' => $l['id']] + ($linked ? ['client_id' => $linked['id']] : []), './?id=' . (int) $l['id'], false) ?>
+                <?php $lt = db()->prepare('SELECT * FROM tasks WHERE lead_id = ? ORDER BY CASE WHEN done_at IS NULL THEN 0 ELSE 1 END, due_date, id DESC'); $lt->execute([$l['id']]); $lt = $lt->fetchAll(); ?>
+                <?php if ($lt): ?><ul class="tasks"><?php foreach ($lt as $t) echo task_item($t, $linked ? [(int) $linked['id'] => $linked['name']] : [], './?id=' . (int) $l['id']); ?></ul><?php endif; ?>
+            </section>
             <form method="post" class="js-confirm" data-confirm="Ștergi definitiv cererea #<?= (int) $l['id'] ?>?">
                 <input type="hidden" name="action" value="delete"><input type="hidden" name="csrf" value="<?= h(csrf()) ?>"><input type="hidden" name="id" value="<?= (int) $l['id'] ?>">
                 <button class="btn danger btn-sm"><?= icon('trash', 16) ?>Șterge cererea</button>
@@ -334,7 +346,7 @@ if ($page === 'leads') {
             <?php endforeach; ?>
         </div>
     <?php endif; ?>
-    <?php layout('Cereri', 'leads', ob_get_clean());
+    <?php layout('Leads', 'leads', ob_get_clean());
 }
 
 // ---------- panou (pagina principală) ----------
@@ -374,6 +386,22 @@ $hour = (int) $nowL->format('G');
 $hello = $hour < 12 ? 'Bună dimineața' : ($hour < 18 ? 'Bună ziua' : 'Bună seara');
 $luni = ['ianuarie', 'februarie', 'martie', 'aprilie', 'mai', 'iunie', 'iulie', 'august', 'septembrie', 'octombrie', 'noiembrie', 'decembrie'];
 $zile = ['duminică', 'luni', 'marți', 'miercuri', 'joi', 'vineri', 'sâmbătă'];
+// bani și taskuri pentru panou
+$ordersAll = enrich_orders(db()->query('SELECT * FROM orders')->fetchAll());
+$mStart = $monthStart->format('Y-m-d');
+$pStart = $prevStart->format('Y-m-d');
+$cashMonth = $cashPrevMonth = 0.0;
+foreach (db()->query('SELECT paid_on, amount_eur FROM payments') as $p) {
+    if ($p['paid_on'] >= $mStart) $cashMonth += (float) $p['amount_eur'];
+    elseif ($p['paid_on'] >= $pStart) $cashPrevMonth += (float) $p['amount_eur'];
+}
+$dueMoney = array_sum(array_column($ordersAll, 'due_eur'));
+$active = count(array_filter($ordersAll, fn ($o) => in_array($o['status'], ['nou', 'in_lucru'], true)));
+$tq = db()->prepare('SELECT * FROM tasks WHERE done_at IS NULL AND (due_date IS NULL OR due_date <= ?) ORDER BY CASE WHEN due_date IS NULL THEN 1 ELSE 0 END, due_date, priority DESC, id DESC');
+$tq->execute([today()]);
+$tasksNow = array_values(array_filter($tq->fetchAll(), fn ($t) => $t['due_date'] !== null || $t['priority']));
+$clientNames = [];
+foreach (db()->query('SELECT id, name FROM clients') as $c) $clientNames[(int) $c['id']] = $c['name'];
 $dateTxt = $zile[(int) $nowL->format('w')] . ', ' . $nowL->format('j') . ' ' . $luni[(int) $nowL->format('n') - 1];
 ob_start(); ?>
 <section class="welcome">
@@ -390,6 +418,13 @@ ob_start(); ?>
     <div class="kpi"><span class="k-ic"><?= icon('calendar') ?></span><small>Luna aceasta</small><b><?= $thisMonth ?></b><em class="<?= $delta > 0 ? 'up' : ($delta < 0 ? 'down' : '') ?>"><?= $delta > 0 ? "+$delta" : $delta ?> față de luna trecută</em></div>
     <a class="kpi" href="./?p=board"><span class="k-ic"><?= icon('euro') ?></span><small>Valoare în lucru</small><b><?= eur($pipeline) ?></b><em>cereri deschise</em></a>
     <div class="kpi"><span class="k-ic"><?= icon('trophy') ?></span><small>Câștigat <?= h($nowL->format('Y')) ?></small><b><?= eur($wonValue) ?></b><em><?= $rate === null ? 'rata de conversie apare după primele închideri' : "rata de conversie $rate%" ?></em></div>
+</section>
+
+<section class="kpis money-kpis">
+    <a class="kpi" href="./?p=revenue&per=month"><span class="k-ic"><?= icon('chart') ?></span><small>Încasat luna aceasta</small><b><?= money($cashMonth, BASE, 0) ?></b><em class="<?= $cashMonth >= $cashPrevMonth ? ($cashMonth > 0 ? 'up' : '') : 'down' ?>">luna trecută <?= money($cashPrevMonth, BASE, 0) ?></em></a>
+    <a class="kpi" href="./?p=orders&pay=neplatit"><span class="k-ic"><?= icon('clock') ?></span><small>De încasat</small><b><?= money($dueMoney, BASE, 0) ?></b><em>din comenzi</em></a>
+    <a class="kpi" href="./?p=orders&s=in_lucru"><span class="k-ic"><?= icon('receipt') ?></span><small>Comenzi active</small><b><?= $active ?></b><em>noi și în lucru</em></a>
+    <a class="kpi<?= $tasksNow ? ' k-acc' : '' ?>" href="./?p=tasks"><span class="k-ic"><?= icon('check') ?></span><small>Taskuri azi</small><b><?= count($tasksNow) ?></b><em><?= ($od = count(array_filter($tasksNow, fn ($t) => $t['due_date'] && $t['due_date'] < today()))) ? "$od restante" : 'cu termen azi sau importante' ?></em></a>
 </section>
 
 <div class="grid2 dash">
@@ -409,6 +444,12 @@ ob_start(); ?>
         </div>
     </section>
     <div class="stack">
+        <section class="card">
+            <div class="card-top"><h3 class="card-h">Taskuri</h3><a class="small link" href="./?p=tasks">Toate</a></div>
+            <?php if (!$tasksNow): ?><p class="muted small">Nimic pentru azi. Adaugă taskuri cu termen din pagina Taskuri.</p><?php else: ?>
+                <ul class="tasks"><?php foreach (array_slice($tasksNow, 0, 6) as $t) echo task_item($t, $clientNames, './'); ?></ul>
+            <?php endif; ?>
+        </section>
         <section class="card">
             <div class="card-top"><h3 class="card-h">De urmărit azi</h3><?php if ($due): ?><span class="count warn-bg"><?= count($due) ?></span><?php endif; ?></div>
             <?php if (!$due): ?><p class="muted small">Nimic programat. Setează „Revino pe” la o cerere și apare aici în ziua respectivă.</p><?php endif; ?>

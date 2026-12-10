@@ -2,8 +2,11 @@
 // API intern al CRM-ului (doar pentru admin autentificat):
 //   GET  api.php?a=poll&since=ID  → câte cereri noi au venit după ID (pentru notificarea din pagină)
 //   POST api.php?a=status          → schimbă statusul unei cereri (lista și pipeline-ul), cu header X-CSRF
+//   GET  api.php?a=rates&date=Y-m-d → cursurile (EUR pentru 1 unitate) din ziua respectivă, pentru conversia din formulare
+//   POST api.php?a=task            → bifează / debifează un task, cu header X-CSRF
 declare(strict_types=1);
 require __DIR__ . '/lib.php';
+require __DIR__ . '/biz.php';
 
 header('Content-Type: application/json; charset=utf-8');
 
@@ -41,6 +44,23 @@ if ($a === 'status' && $_SERVER['REQUEST_METHOD'] === 'POST') {
         log_activity($id, 'status', STATUSES[$old] . ' → ' . STATUSES[$status]);
     }
     reply(200, ['ok' => true, 'label' => STATUSES[$status], 'new' => new_count()]);
+}
+
+if ($a === 'rates') {
+    $day = valid_date($_GET['date'] ?? null) ?? today();
+    if ($day > today()) $day = today();
+    reply(200, ['ok' => true] + fx_table($day));
+}
+
+if ($a === 'task' && $_SERVER['REQUEST_METHOD'] === 'POST') {
+    check_csrf();
+    $in = json_decode(file_get_contents('php://input') ?: '', true) ?: [];
+    $id = (int) ($in['id'] ?? 0);
+    $done = !empty($in['done']);
+    $q = db()->prepare('UPDATE tasks SET done_at = ?, updated_at = ? WHERE id = ?');
+    $q->execute([$done ? now() : null, now(), $id]);
+    if (!$q->rowCount()) reply(404, ['ok' => false]);
+    reply(200, ['ok' => true, 'done' => $done, 'due' => open_tasks_due()]);
 }
 
 reply(400, ['ok' => false]);

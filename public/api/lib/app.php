@@ -77,6 +77,67 @@ function migrate(PDO $pdo): void
         kind VARCHAR(20) NOT NULL,
         text TEXT
     )$tail");
+    // CRM extins: clienți, comenzi, încasări, taskuri și cursuri valutare (BNR)
+    $pdo->exec("CREATE TABLE IF NOT EXISTS clients (
+        id $id,
+        created_at DATETIME NOT NULL,
+        updated_at DATETIME NOT NULL,
+        name VARCHAR(120) NOT NULL,
+        company VARCHAR(160) NOT NULL DEFAULT '',
+        email VARCHAR(190) NOT NULL DEFAULT '',
+        phone VARCHAR(40) NOT NULL DEFAULT '',
+        country VARCHAR(80) NOT NULL DEFAULT '',
+        notes TEXT,
+        lead_id INT NULL
+    )$tail");
+    $pdo->exec("CREATE TABLE IF NOT EXISTS orders (
+        id $id,
+        created_at DATETIME NOT NULL,
+        updated_at DATETIME NOT NULL,
+        client_id INT NOT NULL,
+        lead_id INT NULL,
+        title VARCHAR(160) NOT NULL,
+        details TEXT,
+        order_date DATE NOT NULL,
+        due_date DATE NULL,
+        amount DECIMAL(12,2) NOT NULL DEFAULT 0,
+        currency CHAR(3) NOT NULL DEFAULT 'EUR',
+        rate_eur DECIMAL(14,6) NOT NULL DEFAULT 1,
+        amount_eur DECIMAL(12,2) NOT NULL DEFAULT 0,
+        status VARCHAR(20) NOT NULL DEFAULT 'in_lucru'
+    )$tail");
+    $pdo->exec("CREATE TABLE IF NOT EXISTS payments (
+        id $id,
+        created_at DATETIME NOT NULL,
+        order_id INT NOT NULL,
+        client_id INT NOT NULL,
+        paid_on DATE NOT NULL,
+        amount DECIMAL(12,2) NOT NULL,
+        currency CHAR(3) NOT NULL DEFAULT 'EUR',
+        rate_eur DECIMAL(14,6) NOT NULL DEFAULT 1,
+        amount_eur DECIMAL(12,2) NOT NULL,
+        method VARCHAR(20) NOT NULL DEFAULT 'transfer',
+        note VARCHAR(255) NOT NULL DEFAULT ''
+    )$tail");
+    $pdo->exec("CREATE TABLE IF NOT EXISTS tasks (
+        id $id,
+        created_at DATETIME NOT NULL,
+        updated_at DATETIME NOT NULL,
+        title VARCHAR(200) NOT NULL,
+        notes TEXT,
+        due_date DATE NULL,
+        priority INT NOT NULL DEFAULT 0,
+        done_at DATETIME NULL,
+        client_id INT NULL,
+        order_id INT NULL,
+        lead_id INT NULL
+    )$tail");
+    $pdo->exec("CREATE TABLE IF NOT EXISTS fx_rates (
+        day DATE NOT NULL,
+        currency CHAR(3) NOT NULL,
+        ron DECIMAL(14,6) NOT NULL,
+        PRIMARY KEY (day, currency)
+    )$tail");
     // coloane adăugate după prima versiune (se adaugă singure în tabelele existente)
     add_columns($pdo, 'leads', [
         'deal_value' => 'INT NULL',
@@ -89,6 +150,7 @@ function migrate(PDO $pdo): void
         'site_url' => "VARCHAR(255) NOT NULL DEFAULT ''",
         'objective' => "VARCHAR(160) NOT NULL DEFAULT ''",
         'consent_at' => 'DATETIME NULL',
+        'client_id' => 'INT NULL',
     ]);
 }
 

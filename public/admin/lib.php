@@ -108,6 +108,10 @@ function icon(string $n, int $s = 20): string
         'euro' => '<path d="M18 7a7 7 0 1 0 0 10M4 10h10M4 14h10"/>',
         'trophy' => '<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8"/>',
         'clock' => '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+        'check' => '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+        'users' => '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.3a6.5 6.5 0 0 1 3.5 5.7"/>',
+        'receipt' => '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6M9 16h3"/>',
+        'chart' => '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
     ][$n] ?? '';
     return '<svg class="i" width="' . $s . '" height="' . $s . '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' . $p . '</svg>';
 }
@@ -140,20 +144,25 @@ function layout(string $title, string $active, string $body, string $heading = '
 {
     $new = new_count();
     $maxId = (int) db()->query('SELECT COALESCE(MAX(id), 0) FROM leads')->fetchColumn();
+    $tasks = function_exists('open_tasks_due') ? open_tasks_due() : 0;
     $nav = [
         'home' => ['./', 'Panou', 'home'],
-        'leads' => ['./?p=leads', 'Cereri', 'list'],
+        'tasks' => ['./?p=tasks', 'Taskuri', 'check'],
+        'leads' => ['./?p=leads', 'Leads', 'list'],
         'board' => ['./?p=board', 'Pipeline', 'board'],
-        'new' => ['./?p=new', 'Adaugă cerere', 'plus'],
+        'clients' => ['./?p=clients', 'Clienți', 'users'],
+        'orders' => ['./?p=orders', 'Comenzi', 'receipt'],
+        'revenue' => ['./?p=revenue', 'Venituri', 'chart'],
+        'new' => ['./?p=new', 'Adaugă lead', 'plus'],
     ];
     $links = '';
     $big = '';
     $n = 0;
     foreach ($nav as $k => [$href, $label, $ic]) {
         $on = $k === $active ? ' on' : '';
-        $count = $k === 'leads' && $new ? '<b class="count">' . $new . '</b>' : '';
+        $count = $k === 'leads' && $new ? '<b class="count js-new">' . $new . '</b>' : ($k === 'tasks' && $tasks ? '<b class="count warn-bg">' . $tasks . '</b>' : '');
         $links .= '<a class="nav-a' . $on . '" href="' . $href . '">' . icon($ic) . '<span>' . $label . '</span>' . $count . '</a>';
-        $big .= '<a class="mm-a' . $on . '" href="' . $href . '"><small>0' . (++$n) . '</small>' . $label . $count . '</a>';
+        $big .= '<a class="mm-a' . $on . '" href="' . $href . '"><small>' . str_pad((string) (++$n), 2, '0', STR_PAD_LEFT) . '</small>' . $label . $count . '</a>';
     }
     $title = ($new ? "($new) " : '') . $title;
     ?><!doctype html>
@@ -193,9 +202,10 @@ function layout(string $title, string $active, string $body, string $heading = '
         <a class="brand brand-m" href="./"><img src="/favicon.svg" width="28" height="28" alt=""><span>web<i>shft</i></span></a>
         <h1 class="top-title"><?= $heading ?: h(preg_replace('/^\(\d+\) /', '', $title)) ?></h1>
         <div class="top-actions">
-            <form class="top-search" action="./" method="get"><input type="hidden" name="p" value="leads"><?= icon('search', 18) ?><input name="q" placeholder="Caută clienți…" aria-label="Caută"></form>
+            <form class="top-search" action="./" method="get"><input type="hidden" name="p" value="leads"><?= icon('search', 18) ?><input name="q" placeholder="Caută în leads…" aria-label="Caută"></form>
             <button class="icon-btn js-refresh" type="button" aria-label="Reîmprospătează"><?= icon('refresh') ?></button>
-            <a class="btn btn-sm hide-m" href="./?p=new"><?= icon('plus', 18) ?>Cerere</a>
+            <a class="btn ghost btn-sm hide-m" href="./?p=new"><?= icon('plus', 18) ?>Lead</a>
+            <a class="btn btn-sm hide-m" href="./?p=order_new"><?= icon('receipt', 18) ?>Comandă nouă</a>
             <button class="icon-btn burger js-menu" type="button" aria-label="Meniu" aria-expanded="false"><?= icon('menu', 22) ?></button>
         </div>
     </header>

@@ -1,5 +1,5 @@
-# lib.php e doar inclus de index.php și api.php
-<Files "lib.php">
+# lib.php, fx.php, biz.php și pages.php sunt doar incluse de index.php și api.php
+<FilesMatch "^(lib|fx|biz|pages)\.php$">
   Require all denied
-</Files>
+</FilesMatch>
 AddType application/manifest+json .webmanifest
