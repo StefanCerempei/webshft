@@ -160,6 +160,7 @@ export default function en({ P, M, CONTACT, href }) {
     speed: { label: 'Tested with Google PageSpeed · mobile', note: 'This site’s own score. We build client sites the same way.', live: 'See the full report', metrics: ['Performance', 'Accessibility', 'Best practices', 'SEO'] },
     work: { glance: 'At a glance', speed: 'Google PageSpeed · mobile', label: 'Selected projects', title: ['Recent work'], open: 'Open', shot: 'Screenshot of', all: () => 'See more projects', more: (n) => `+${n} more projects` },
     crm: {
+      more: 'See project details', less: 'Show less',
       label: 'Custom CRM', title: ['A CRM built', 'around your business.'],
       lead: 'You don’t bend to a generic program. We build the CRM around the way you work: customers, orders, team and reports, all in one place.',
       separate: 'Standalone CRM', separateDesc: 'For the business you already run, connected to your website.',

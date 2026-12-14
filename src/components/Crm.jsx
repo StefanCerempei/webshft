@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { m } from 'motion/react'
 import { CRM, PRICES, T, href } from '../data.js'
 
 const C = T.crm
@@ -36,8 +37,11 @@ function CrmShowcase() {
 // Detalii despre proiectul din captură: ce e, ce am construit, modulele și ce rezolvă
 function CrmProject() {
   const { name, url, about, facts, modules, results, stack } = CRM.showcase
+  const [open, setOpen] = useState(false)
   return (
-    <div className="crm-project">
+    <div className={`crm-project-wrap ${open ? 'open' : ''}`}>
+    <m.div className="crm-project" id="crm-project" initial={false} animate={{ height: open ? 'auto' : 300 }}
+      transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}>
       <div className="crm-project-main">
         <span className="mono muted">{C.project}</span>
         <h3>{name}</h3>
@@ -69,6 +73,10 @@ function CrmProject() {
           ))}
         </dl>
       </div>
+    </m.div>
+    <button type="button" className="crm-project-toggle" aria-expanded={open} aria-controls="crm-project" onClick={() => setOpen(!open)}>
+      {open ? C.less : C.more} <i aria-hidden="true">↓</i>
+    </button>
     </div>
   )
 }
