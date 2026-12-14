@@ -909,8 +909,8 @@ legend { font-family: var(--mono); font-size: 0.75rem; text-transform: uppercase
 
 @media (max-width: 1000px) {
   .pg { grid-template-columns: 1fr; grid-template-areas: 'stage' 'controls'; }
-  .pg-stage { top: 0; z-index: 5; margin-inline: calc(var(--pad) * -1); padding: 10px var(--pad) 8px; background: linear-gradient(var(--bg) 88%, transparent); }
-  .pg-view { height: 36vh; min-height: 240px; }
+  .pg-stage { position: static; }
+  .pg-view { height: 62vh; min-height: 320px; }
   .pg-frame.mobile { width: min(100%, 300px); border-radius: 30px; padding: 8px; }
   .pg-frame.mobile .pg-view { border-radius: 22px; }
   .pg-notch { display: none; }
