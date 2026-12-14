@@ -1,7 +1,8 @@
-import { ABOUT_HREF, CONTACT, LEGAL, NAV, OFFER, OFFER_HREF, T, TERMS_HREF, WA_HREF, href } from '../data.js'
+import { ABOUT_HREF, CONTACT, GOOGLE_REVIEWS, LEGAL, NAV, OFFER, OFFER_HREF, T, TERMS_HREF, WA_HREF, href } from '../data.js'
 import LogoMark from './LogoMark.jsx'
 import LangSwitch from './LangSwitch.jsx'
 import { Arrow } from './Hero.jsx'
+import { GoogleG } from './Reviews.jsx'
 import { scrollTo } from '../utils.js'
 
 const YEAR = new Date().getFullYear()
@@ -16,6 +17,11 @@ export default function Footer({ page }) {
           <p>{F.tagline}</p>
           <span className="pill"><i className="pulse" />{T.hero.pill}</span>
           <a href={OFFER_HREF} className="btn btn-accent">{F.offer} <Arrow /></a>
+          {GOOGLE_REVIEWS.writeUrl && (
+            <a href={GOOGLE_REVIEWS.writeUrl} target="_blank" rel="noopener noreferrer" className="footer-rate">
+              <GoogleG size={16} /> {T.reviews.rate} <span className="stars-mini" aria-hidden="true">★★★★★</span>
+            </a>
+          )}
         </div>
         <div>
           <span className="mono muted">{F.services}</span>
@@ -25,6 +31,7 @@ export default function Footer({ page }) {
           <span className="mono muted">{F.nav}</span>
           {NAV.map((n) => <a key={n.href} href={n.href}>{n.label}</a>)}
           <a href={ABOUT_HREF} rel="about">{F.about}</a>
+          <a href={`${href('acasa')}#recenzii`}>{F.reviews}</a>
         </div>
         <div>
           <span className="mono muted">{F.contact}</span>

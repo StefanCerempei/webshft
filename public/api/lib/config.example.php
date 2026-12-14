@@ -16,6 +16,13 @@ return [
     'notify' => 'cerempei.pfa@gmail.com',
     // expeditorul notificării; e bine să fie o adresă de pe domeniu
     'mail_from' => 'no-reply@webshft.online',
+    // Recenziile Google de pe site (opțional). Cheia: Google Cloud Console → APIs & Services → activezi
+    // „Places API (New)” → Credentials → Create API key (restricționeaz-o la Places API (New)).
+    // Place ID-ul profilului: https://developers.google.com/maps/documentation/places/web-service/place-id
+    'google' => [
+        'places_key' => '',
+        'place_id' => '',
+    ],
     // un șir lung, aleator (folosit la amprenta IP-urilor)
     'secret' => 'SCHIMBA-MA-CU-UN-SIR-LUNG-ALEATOR',
 ];

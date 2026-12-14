@@ -161,6 +161,11 @@ export default function ro({ P, M, CONTACT, href }) {
     nav: { offer: 'Calculează prețul', talk: 'Hai să vorbim', open: 'Deschide meniul', close: 'Închide meniul', menu: 'Meniu', home: 'Acasă', offerHint: 'Preț orientativ în 1 minut' },
     hero: { pill: 'Disponibil pentru proiecte noi', t1: 'Facem ', t2: 'shift-ul', t3: ' către un web care ', t4: 'vinde.', lead: 'Site-uri de prezentare, magazine online și aplicații web — rapide, memorabile și construite să transforme vizitatorii în clienți.', offer: 'Calculează prețul', work: 'Vezi proiectele' },
     stats: [['<1s', 'timp de încărcare țintă'], ['95+', 'scor Lighthouse'], ['100%', 'cod custom, fără șabloane'], ['24h', 'răspuns la orice cerere']],
+    reviews: {
+      label: 'Recenzii Google', title: ['Ce spun clienții'], rate: 'Lasă o recenzie', all: 'Toate recenziile pe Google',
+      count: (n) => `${n} ${n === 1 ? 'recenzie' : 'recenzii'} pe Google`, more: 'Citește tot', less: 'Mai puțin',
+      empty: 'Ai lucrat cu noi? Spune-ne cum a fost: o recenzie pe Google ne ajută enorm.', from: 'Recenzie pe Google',
+    },
     speed: { label: 'Testat cu Google PageSpeed · mobil', note: 'Scorul acestui site. Așa construim și site-urile clienților.', live: 'Vezi raportul complet', metrics: ['Performanță', 'Accesibilitate', 'Bune practici', 'SEO'] },
     work: { glance: 'Pe scurt', speed: 'Google PageSpeed · mobil', label: 'Proiecte selectate', title: ['Lucrări recente'], open: 'Deschide', shot: 'Captură', all: () => 'Vezi mai multe proiecte', more: (n) => `Încă ${n} proiecte` },
     crm: {
@@ -196,7 +201,7 @@ export default function ro({ P, M, CONTACT, href }) {
       toolName: 'Numele persoanei care cere oferta', toolEmail: 'Adresa de email la care webshft răspunde', toolMsg: 'Descrierea proiectului: ce tip de site sau aplicație, funcții, termen, buget',
     },
     wa: { label: 'Scrie-ne pe WhatsApp', short: 'WhatsApp', msg: 'Salut! Am văzut site-ul webshft și aș vrea un site. ' },
-    footer: { tagline: 'Studio de web development. Site-uri de prezentare, magazine online, aplicații web și CRM-uri la comandă, construite de la zero.', services: 'Servicii', reply: 'Răspuns în maximum 24 de ore', where: 'România · lucrăm cu clienți din toată lumea', company: 'Firmă', cui: 'CUI', reg: 'Nr. Reg. Com.', rights: 'Toate drepturile rezervate.', nav: 'Navigare', contact: 'Contact', social: 'Social', offer: 'Calculează prețul', about: 'Despre noi', terms: 'Termeni și condiții', top: '↑ Înapoi sus' },
+    footer: { tagline: 'Studio de web development. Site-uri de prezentare, magazine online, aplicații web și CRM-uri la comandă, construite de la zero.', services: 'Servicii', reply: 'Răspuns în maximum 24 de ore', where: 'România · lucrăm cu clienți din toată lumea', company: 'Firmă', cui: 'CUI', reg: 'Nr. Reg. Com.', rights: 'Toate drepturile rezervate.', nav: 'Navigare', contact: 'Contact', social: 'Social', offer: 'Calculează prețul', about: 'Despre noi', reviews: 'Recenzii', terms: 'Termeni și condiții', top: '↑ Înapoi sus' },
     about: { label: 'Despre noi', title: 'Despre webshft' },
     terms: { label: 'Legal', title: 'Termeni și condiții', updated: 'Ultima actualizare' },
     offer: {
