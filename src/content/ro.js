@@ -169,6 +169,7 @@ export default function ro({ P, M, CONTACT, href }) {
     speed: { label: 'Testat cu Google PageSpeed · mobil', note: 'Scorul acestui site. Așa construim și site-urile clienților.', live: 'Vezi raportul complet', metrics: ['Performanță', 'Accesibilitate', 'Bune practici', 'SEO'] },
     work: { glance: 'Pe scurt', speed: 'Google PageSpeed · mobil', label: 'Proiecte selectate', title: ['Lucrări recente'], open: 'Deschide', shot: 'Captură', all: () => 'Vezi mai multe proiecte', more: (n) => `Încă ${n} proiecte` },
     crm: {
+      more: 'Vezi detaliile proiectului', less: 'Restrânge',
       label: 'CRM la comandă', title: ['Un CRM făcut pe', 'măsura afacerii tale.'],
       lead: 'Nu te adaptezi tu la un program generic. Construim CRM-ul în jurul felului în care lucrezi: clienți, comenzi, echipă și rapoarte, într-un singur loc.',
       separate: 'CRM separat', separateDesc: 'Pentru afacerea pe care o ai deja, legat de site-ul tău.',

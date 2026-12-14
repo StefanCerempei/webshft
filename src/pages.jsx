@@ -16,7 +16,7 @@ import Reviews from './components/Reviews.jsx'
 // `cta: false` ascunde banda de final „Calculează prețul / Hai să vorbim”.
 export const PAGES = {
   // hero-ul paginii principale e static, înaintea aplicației (vezi src/hero-html.js)
-  acasa: { body: () => <><Marquee /><Manifesto /><Work limit={3} /><Crm /><Reviews /><Services /></> },
+  acasa: { body: () => <><Marquee /><Manifesto /><Reviews /><Work limit={3} /><Crm /><Services /></> },
   servicii: { body: () => <><Services page /><Process /></> },
   proiecte: { body: () => <Work page /> },
   crm: { body: () => <Crm page /> },

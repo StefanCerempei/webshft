@@ -294,6 +294,15 @@ main { overflow-x: clip; }
 .crm-screen img { position: absolute; inset: 0; height: 100%; object-fit: cover; object-position: top left; opacity: 0; transition: opacity 0.5s; }
 .crm-screen img.on { opacity: 1; }
 .crm-project { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 1px; margin-top: 16px; background: var(--line); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; }
+.crm-project-wrap { position: relative; margin-top: 16px; }
+.crm-project-wrap .crm-project { margin-top: 0; }
+.crm-project-wrap::after { content: ''; position: absolute; left: 1px; right: 1px; bottom: 1px; height: 160px; border-radius: 0 0 20px 20px; pointer-events: none; background: linear-gradient(to bottom, rgba(10, 10, 10, 0), var(--bg) 78%); transition: opacity 0.5s; }
+.crm-project-wrap.open::after { opacity: 0; }
+.crm-project-toggle { position: absolute; left: 50%; bottom: 22px; translate: -50% 0; z-index: 1; display: inline-flex; align-items: center; gap: 10px; padding: 12px 22px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg-2); font-weight: 600; font-size: 0.92rem; white-space: nowrap; transition: border-color 0.3s, color 0.3s; }
+.crm-project-toggle:hover { border-color: var(--accent); color: var(--accent); }
+.crm-project-toggle i { font-style: normal; transition: transform 0.4s var(--ease); }
+.crm-project-wrap.open .crm-project-toggle { position: static; translate: none; display: flex; margin: 16px auto 0; }
+.crm-project-wrap.open .crm-project-toggle i { transform: rotate(180deg); }
 .crm-project > div { background: var(--bg); padding: clamp(24px, 3vw, 40px); display: grid; gap: 16px; align-content: start; }
 .crm-project .mono { text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.74rem; }
 .crm-project h3 { font-family: var(--display); font-weight: 800; font-size: clamp(1.6rem, 2.6vw, 2.2rem); letter-spacing: -0.02em; line-height: 1.05; }
