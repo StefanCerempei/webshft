@@ -152,6 +152,11 @@ export default function en({ P, M, CONTACT, href }) {
     nav: { offer: 'Get a price', talk: 'Let’s talk', open: 'Open menu', close: 'Close menu', menu: 'Menu', home: 'Home', offerHint: 'Ballpark price in 1 minute' },
     hero: { pill: 'Available for new projects', t1: 'We make the ', t2: 'shift', t3: ' to a web that ', t4: 'sells.', lead: 'Business websites, online stores and web apps that are fast, memorable and built to turn visitors into customers.', offer: 'Get a price', work: 'See our work' },
     stats: [['<1s', 'target load time'], ['95+', 'Lighthouse score'], ['100%', 'custom code, no templates'], ['24h', 'reply to every request']],
+    reviews: {
+      label: 'Google reviews', title: ['What clients say'], rate: 'Leave a review', all: 'All reviews on Google',
+      count: (n) => `${n} ${n === 1 ? 'review' : 'reviews'} on Google`, more: 'Read more', less: 'Show less',
+      empty: 'Worked with us? Tell us how it went: a Google review helps us a lot.', from: 'Review on Google',
+    },
     speed: { label: 'Tested with Google PageSpeed · mobile', note: 'This site’s own score. We build client sites the same way.', live: 'See the full report', metrics: ['Performance', 'Accessibility', 'Best practices', 'SEO'] },
     work: { glance: 'At a glance', speed: 'Google PageSpeed · mobile', label: 'Selected projects', title: ['Recent work'], open: 'Open', shot: 'Screenshot of', all: () => 'See more projects', more: (n) => `+${n} more projects` },
     crm: {
@@ -187,7 +192,7 @@ export default function en({ P, M, CONTACT, href }) {
       toolName: 'Name of the person requesting the quote', toolEmail: 'Email address webshft should reply to', toolMsg: 'Project description: type of website or app, features, timeline, budget',
     },
     wa: { label: 'Message us on WhatsApp', short: 'WhatsApp', msg: 'Hi! I saw the webshft website and I’d like a website. ' },
-    footer: { tagline: 'Web development studio. Business websites, online stores, web apps and custom CRMs, built from scratch.', services: 'Services', reply: 'Reply within 24 hours', where: 'Romania · working with clients worldwide', company: 'Company', cui: 'Tax ID', reg: 'Trade Reg. No.', rights: 'All rights reserved.', nav: 'Navigation', contact: 'Contact', social: 'Social', offer: 'Get a price', about: 'About us', terms: 'Terms and conditions', top: '↑ Back to top' },
+    footer: { tagline: 'Web development studio. Business websites, online stores, web apps and custom CRMs, built from scratch.', services: 'Services', reply: 'Reply within 24 hours', where: 'Romania · working with clients worldwide', company: 'Company', cui: 'Tax ID', reg: 'Trade Reg. No.', rights: 'All rights reserved.', nav: 'Navigation', contact: 'Contact', social: 'Social', offer: 'Get a price', about: 'About us', reviews: 'Reviews', terms: 'Terms and conditions', top: '↑ Back to top' },
     about: { label: 'About us', title: 'About webshft' },
     terms: { label: 'Legal', title: 'Terms and conditions', updated: 'Last updated' },
     offer: {

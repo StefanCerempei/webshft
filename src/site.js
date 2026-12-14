@@ -15,11 +15,24 @@ export const CONTACT = {
 
 // Datele firmei. Completează cui și regCom când primești actele: apar automat în footer și în datele structurate.
 export const LEGAL = {
-  name: 'Cerempei Ștefan PFA',
+  name: 'Cerempei Ștefan',
   cui: '',
   regCom: '',
   // Adresa firmei (din acte). Câmpurile goale nu apar nicăieri; țara e obligatorie pentru datele structurate.
   address: { street: '', city: '', region: '', postalCode: '', country: 'RO' },
+}
+
+// Recenziile Google (profilul Google Business). Completează linkurile din Google Business:
+//   writeUrl: linkul de la „Ask for reviews” / „Cere recenzii” (ex. https://g.page/r/XXXX/review)
+//   mapsUrl:  linkul profilului pe Google Maps, unde se văd toate recenziile
+// Recenziile se iau automat din Google prin /api/reviews.php când în webshft-config.php e cheia Places API
+// (vezi config.example.php). Până atunci (sau dacă Google nu răspunde) apar cele scrise manual în `list`.
+// Fără linkuri și fără recenzii, secțiunea nu apare deloc.
+export const GOOGLE_REVIEWS = {
+  writeUrl: 'https://g.page/r/CWu4H1xlJQX0EBM/review',
+  mapsUrl: 'https://g.page/r/CWu4H1xlJQX0EBM',
+  // Rezervă manuală, copiată din Google: { author, rating (1-5), text, date: 'AAAA-LL', photo (opțional) }
+  list: [],
 }
 
 // Țările în care lucrăm (areaServed în datele structurate)

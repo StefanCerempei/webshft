@@ -10,19 +10,20 @@ import Contact from './components/Contact.jsx'
 import Offer from './components/Offer.jsx'
 import Terms from './components/Terms.jsx'
 import About from './components/About.jsx'
+import Reviews from './components/Reviews.jsx'
 
 // Conținutul fiecărei pagini. Cheia = data-page din index.html-ul paginii.
 // `cta: false` ascunde banda de final „Calculează prețul / Hai să vorbim”.
 export const PAGES = {
   // hero-ul paginii principale e static, înaintea aplicației (vezi src/hero-html.js)
-  acasa: { body: () => <><Marquee /><Manifesto /><Work limit={3} /><Crm /><Services /></> },
+  acasa: { body: () => <><Marquee /><Manifesto /><Work limit={3} /><Crm /><Reviews /><Services /></> },
   servicii: { body: () => <><Services page /><Process /></> },
   proiecte: { body: () => <Work page /> },
   crm: { body: () => <Crm page /> },
   proces: { body: () => <><Process page /><Faq /></> },
   preturi: { body: () => <><Pricing page /><Faq /></> },
-  contact: { body: () => <><Contact page /><Faq /></>, cta: false },
+  contact: { body: () => <><Contact page /><Reviews /><Faq /></>, cta: false },
   oferta: { body: () => <><Offer /><Faq /></>, cta: false },
   termeni: { body: () => <Terms /> },
-  despre: { body: () => <><About /><Manifesto /><Process /></> },
+  despre: { body: () => <><About /><Manifesto /><Reviews /><Process /></> },
 }
