@@ -196,7 +196,7 @@ img { display: block; max-width: 100%; }
 /* ---------- sections ---------- */
 section { position: relative; }
 main { overflow-x: clip; }
-.services, .work, .process, .pricing, .faq { padding-block: clamp(88px, 11vw, 150px); }
+.services, .work, .process, .pricing, .faq { padding-block: clamp(64px, 7vw, 104px); }
 .manifesto { padding-block: clamp(48px, 6vw, 72px); border-bottom: 1px solid var(--line); }
 .sec-head { margin-bottom: clamp(48px, 7vw, 96px); }
 
@@ -269,7 +269,7 @@ main { overflow-x: clip; }
 .work-link:hover .arrow { transform: translate(2px, -2px); }
 
 /* crm */
-.crm { padding-block: clamp(88px, 11vw, 150px); position: relative; }
+.crm { padding-block: clamp(64px, 7vw, 104px); position: relative; }
 .crm::before {
   content: ''; position: absolute; inset: 10% -10% auto; height: 60%; pointer-events: none; z-index: -1;
   background: radial-gradient(ellipse 50% 50% at 50% 30%, rgba(198, 255, 61, 0.08), transparent 70%);
@@ -580,7 +580,10 @@ legend { font-family: var(--mono); font-size: 0.75rem; text-transform: uppercase
 @media (max-width: 600px) { .otypes .otype:last-child { grid-column: auto; } }
 
 /* reviews (Google) */
-.reviews { padding-block: clamp(88px, 11vw, 150px); border-top: 1px solid var(--line); }
+.reviews { padding-block: clamp(56px, 6vw, 88px); }
+.reviews + .work { padding-top: clamp(24px, 3vw, 40px); }
+#crm:not(.page-top) { padding-bottom: clamp(40px, 4vw, 64px); }
+#crm:not(.page-top) + .services { padding-top: clamp(40px, 4vw, 64px); }
 .reviews-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap; margin-bottom: clamp(40px, 6vw, 72px); }
 .reviews-head .h2 { font-size: clamp(2.2rem, 4.2vw, 4rem); }
 .reviews-summary { display: flex; flex-direction: column; align-items: flex-end; gap: 18px; }
