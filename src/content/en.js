@@ -7,6 +7,7 @@ export default function en({ P, M, CONTACT, href }) {
     { href: href('crm'), label: 'CRM' },
     { href: href('proces'), label: 'Process' },
     { href: href('preturi'), label: 'Pricing' },
+    { href: href('playground'), label: 'Playground' },
     { href: href('contact'), label: 'Contact' },
   ]
 
@@ -214,5 +215,69 @@ export default function en({ P, M, CONTACT, href }) {
     },
   }
 
-  return { NAV, SERVICES, PROJECTS, CRM, PROCESS, PLANS, FAQ, MARQUEE, OFFER, ABOUT, TERMS, T }
+  // The /en/playground/ page: visitors build a quick mockup (name, industry, colors, style, sections).
+  // `sections` = which sections are on by default for that industry.
+  const PLAYGROUND = {
+    label: 'Playground', t1: 'See what ', t2: 'your website could look like.',
+    lead: 'Type your business name, pick your industry, colors and style, and the mockup builds itself instantly. Free, no account. If you like it, send it to us and we start from there.',
+    how: ['Type the name and pick your industry', 'Choose colors, style and sections', 'Send us the mockup and get a quote'],
+    aria: 'Mockup builder',
+    s1: 'What is your business called?', namePh: 'E.g. Luna Coffee', name: 'Website name', tagline: 'Tagline (optional)', taglinePh: 'E.g. Specialty coffee downtown',
+    s2: 'What do you do?', s3: 'Colors', custom: 'Other color', mode: 'Background', light: 'Light', dark: 'Dark',
+    s4: 'Style', s5: 'Which sections do you want?', s5hint: 'pick any', hero: 'First section', heroSplit: 'Text + image', heroCenter: 'Centered',
+    styles: [
+      { id: 'modern', label: 'Modern', hint: 'clean, rounded corners' },
+      { id: 'elegant', label: 'Elegant', hint: 'serif font, airy' },
+      { id: 'bold', label: 'Bold', hint: 'big headings, contrast' },
+    ],
+    sectionNames: { servicii: 'Services', despre: 'About us', galerie: 'Gallery', produse: 'Products', preturi: 'Pricing', programare: 'Online booking', recenzii: 'Reviews', contact: 'Contact' },
+    desktop: 'Desktop', mobile: 'Phone', random: 'Surprise me', reset: 'Start over',
+    preview: 'Your mockup', previewNote: 'A rough mockup: we design the final site together, around your brand.',
+    share: 'Copy mockup link', shared: 'Link copied. You can send it to anyone.', shareFail: 'Could not copy the link.',
+    want: 'I like it, I want this website',
+    formTitle: 'Send us the mockup', formLead: 'We get it together with your choices and reply within 24 hours with a proposal and a price.',
+    fname: 'Name', email: 'Email', phone: 'Phone', msg: 'Anything else we should know? (optional)', send: 'Send the mockup',
+    err: 'Please fill in your name, a valid email and your phone number.', thanks: 'Thank you! We got your mockup and will reply within 24 hours.', sending: 'Sending…', rate: 'You have already sent several requests. Email us or message us on WhatsApp.', fallback: 'Could not send. Opening your email app.',
+    subject: (name) => `Playground mockup – ${name}`,
+    project: (name) => `Mockup: ${name}`,
+    sum: { name: 'Name', tagline: 'Tagline', industry: 'Industry', color: 'Color', mode: 'Background', style: 'Style', hero: 'First section', sections: 'Sections', link: 'Mockup link' },
+    teaser: { label: 'Playground', title: 'What would your website look like?', lead: 'Type your business name and instantly see a mockup in your colors and style.', ph: 'Business name', go: 'Build my mockup' },
+    mock: {
+      home: 'Home', about: 'About', contact: 'Contact', reviewsTitle: 'What customers say', galleryTitle: 'Gallery', pricesTitle: 'Pricing', productsTitle: 'Best sellers',
+      bookTitle: 'Book online', bookPick: 'Pick a day and time', bookBtn: 'Confirm booking', contactTitle: "Let's talk", send: 'Send',
+      fname: 'Name', email: 'Email', message: 'Message', add: 'Add to cart', from: 'from', popular: 'Popular', more: 'Learn more',
+      aboutTitle: 'About us', aboutText: (n) => `${n} started with a simple idea: do things well and care about every detail. Today we are a small team with customers who keep coming back.`,
+      stats: [['10+', 'years of experience'], ['2,000+', 'happy customers'], ['4.9★', 'on Google']],
+      days: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'], address: '12 Example Street', rights: 'All rights reserved.',
+      reviews: [['Anna M.', 'Flawless service and genuinely kind people. Highly recommend!'], ['Mike R.', 'Fast, fair and exactly as agreed. Will be back.'], ['Ellen P.', 'The best experience so far. Thank you!']],
+    },
+    industries: [
+      { id: 'restaurant', label: 'Restaurant / café', name: 'Luna Coffee', head: 'Real flavor, every day.', sub: 'Food made from fresh ingredients and specialty coffee, in a place you want to come back to.', cta: 'Book a table', cta2: 'See the menu', nav: ['Menu', 'About', 'Gallery', 'Contact'],
+        services: [['Daily menu', 'New dishes every day, cooked on the spot.'], ['Reservations', 'Your table is ready when you arrive.'], ['Delivery', 'Order online, get it hot at home.']],
+        prices: [['Breakfast', '$9'], ['Daily menu', '$15'], ['Dinner for two', '$55']], products: [['Coffee beans 250 g', '$14'], ['House cake', '$6'], ['Gift card', '$25'], ['Luna mug', '$11']],
+        sections: ['servicii', 'galerie', 'recenzii', 'programare', 'contact'], color: '#c8a24a' },
+      { id: 'beauty', label: 'Salon / beauty', name: 'Aura Studio', head: 'Your beauty, on schedule.', sub: 'Hair, nails and facials, done by people who love what they do.', cta: 'Book now', cta2: 'Our services', nav: ['Services', 'Pricing', 'Gallery', 'Contact'],
+        services: [['Hair', 'Cuts, color and styling for any occasion.'], ['Nails', 'Gel, shellac and nail art.'], ['Skin care', 'Facials tailored to your skin.']],
+        prices: [['Cut + style', '$35'], ['Gel manicure', '$28'], ['Facial', '$50']], products: [['Hydrating serum', '$21'], ['Pro shampoo', '$15'], ['Gift card', '$50'], ['Hair oil', '$18']],
+        sections: ['servicii', 'preturi', 'galerie', 'programare', 'recenzii', 'contact'], color: '#e0457b' },
+      { id: 'clinica', label: 'Clinic / practice', name: 'Vita Clinic', head: 'Real care for your health.', sub: 'Consultations, lab tests and treatments, with doctors who explain everything and booking without phone calls.', cta: 'Book an appointment', cta2: 'Specialties', nav: ['Specialties', 'Doctors', 'Pricing', 'Contact'],
+        services: [['Consultations', 'Family medicine and specialists.'], ['Lab tests', 'Results delivered by email.'], ['Treatments', 'Personal plans, closely followed.']],
+        prices: [['Consultation', '$60'], ['Basic tests', '$45'], ['Annual check-up', '$110']], products: [['Lab package', '$45'], ['Annual plan', '$220'], ['Online consult', '$35'], ['Vaccination', '$30']],
+        sections: ['servicii', 'despre', 'preturi', 'programare', 'recenzii', 'contact'], color: '#2563eb' },
+      { id: 'constructii', label: 'Construction / renovation', name: 'Forma Build', head: 'We build things that last.', sub: 'Turnkey renovations and new builds, with a clear quote, deadlines kept and our own crew.', cta: 'Get a quote', cta2: 'See our work', nav: ['Services', 'Projects', 'About', 'Contact'],
+        services: [['Turnkey renovations', 'From demolition to the last coat of paint.'], ['New builds', 'Homes and commercial spaces, from the ground up.'], ['Design', 'Plans, permits and a detailed quote.']],
+        prices: [['Bathroom remodel', '$3,500'], ['Apartment remodel', '$11,000'], ['House shell', 'on request']], products: [['On-site consult', '$70'], ['Detailed quote', '$120'], ['3D design', '$280'], ['Inspection', '$95']],
+        sections: ['servicii', 'despre', 'galerie', 'recenzii', 'contact'], color: '#ff5c39' },
+      { id: 'magazin', label: 'Online store', name: 'Green House', head: 'Carefully picked, delivered fast.', sub: 'Plants, pots and home accessories. Order today, get it tomorrow.', cta: 'Shop now', cta2: 'Deals', nav: ['Shop', 'Deals', 'About', 'Contact'],
+        services: [['24h delivery', 'By courier, nationwide.'], ['Card payments', 'Or cash on delivery.'], ['14-day returns', 'No questions asked.']],
+        prices: [['Shipping', '$5'], ['Free shipping', 'over $50'], ['Gift wrap', '$2']], products: [['Large Monstera', '$35'], ['Ceramic pot', '$19'], ['Fiddle leaf fig', '$45'], ['Care kit', '$14']],
+        sections: ['produse', 'servicii', 'recenzii', 'contact'], color: '#1f7a4d' },
+      { id: 'servicii', label: 'Service business', name: 'North Consulting', head: 'Clear answers for your business.', sub: 'Consulting, accounting and strategy for companies that want to grow without the headaches.', cta: 'Book a call', cta2: 'Our services', nav: ['Services', 'About', 'Pricing', 'Contact'],
+        services: [['Consulting', 'Straight answers to hard questions.'], ['Accounting', 'Always up to date, no tax surprises.'], ['Strategy', 'A concrete plan for the year ahead.']],
+        prices: [['Start', '$120/mo'], ['Business', '$290/mo'], ['Premium', 'on request']], products: [['Initial audit', '$140'], ['Strategy session', '$95'], ['Monthly plan', '$290'], ['Team training', '$480']],
+        sections: ['servicii', 'despre', 'preturi', 'recenzii', 'contact'], color: '#7b5cff' },
+    ],
+  }
+
+  return { NAV, SERVICES, PROJECTS, CRM, PROCESS, PLANS, FAQ, MARQUEE, OFFER, ABOUT, TERMS, PLAYGROUND, T }
 }

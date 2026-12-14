@@ -85,6 +85,7 @@ Site-ul are mai multe pagini, fiecare cu propriul `index.html` (titlu și descri
 | `/preturi/` | pachetele + FAQ |
 | `/contact/` | formularul de contact + FAQ |
 | `/oferta/` | calculatorul de preț + FAQ |
+| `/playground/` | playground: vizitatorul își face o machetă a site-ului (nume, domeniu, culori, stil, secțiuni) și o trimite în CRM |
 | `/termeni/` | termeni și condiții |
 | `/despre/` | despre noi + cifre + proces |
 

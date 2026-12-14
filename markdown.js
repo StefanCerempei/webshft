@@ -15,10 +15,11 @@ const L = {
     priceNote: 'Prețurile sunt în euro, fără TVA. Oferta finală (preț, termen, plată) se trimite în scris după o discuție scurtă.',
     contact: 'Contact', phone: 'Telefon', form: 'Formular', calc: 'Calculator de preț', reply: 'Răspundem în maximum 24 de ore cu o propunere și o estimare gratuită.',
     crm: 'CRM la comandă', example: 'Exemplu', crmClients: 'Clienți cu CRM', crmFrom: 'Preț de pornire',
+    pgIntro: 'Vizitatorul scrie numele afacerii, alege domeniul, culorile, stilul și secțiunile, iar pagina construiește pe loc o machetă a site-ului. Macheta se poate trimite către webshft pentru o ofertă.', pgDomains: 'Domenii disponibile', pgHow: 'Cum funcționează',
     plans: 'Pachete', offerIntro: 'Alegi tipul proiectului, dimensiunea și funcțiile extra, iar calculatorul arată pachetul potrivit și prețul de pornire.',
     about: 'Despre webshft', updated: 'Ultima actualizare', pages: 'Pagini', other: 'This page in English',
     intro: 'Studio de web development: site-uri de prezentare, magazine online, aplicații web și CRM la comandă.',
-    titles: { acasa: 'webshft', servicii: 'Servicii', proiecte: 'Proiecte', crm: 'CRM la comandă', proces: 'Proces', preturi: 'Prețuri', contact: 'Contact', oferta: 'Calculează prețul', despre: 'Despre noi', termeni: 'Termeni și condiții' },
+    titles: { acasa: 'webshft', servicii: 'Servicii', proiecte: 'Proiecte', crm: 'CRM la comandă', proces: 'Proces', preturi: 'Prețuri', contact: 'Contact', oferta: 'Calculează prețul', playground: 'Playground: machetă gratuită', despre: 'Despre noi', termeni: 'Termeni și condiții' },
   },
   en: {
     services: 'Services', keywords: 'Keywords', projects: 'Projects', process: 'How we work', faq: 'Frequently asked questions',
@@ -27,10 +28,11 @@ const L = {
     priceNote: 'Prices are in euro, excluding VAT. The final offer (price, timeline, payment) is sent in writing after a short call.',
     contact: 'Contact', phone: 'Phone', form: 'Form', calc: 'Price calculator', reply: 'We reply within 24 hours with a proposal and a free estimate.',
     crm: 'Custom CRM', example: 'Example', crmClients: 'Clients with a CRM', crmFrom: 'Starting price',
+    pgIntro: 'Visitors type their business name, pick an industry, colors, style and sections, and the page instantly builds a mockup of the website. The mockup can be sent to webshft for a quote.', pgDomains: 'Available industries', pgHow: 'How it works',
     plans: 'Packages', offerIntro: 'Pick the project type, size and extra features, and the calculator shows the right package and starting price.',
     about: 'About webshft', updated: 'Last updated', pages: 'Pages', other: 'Această pagină în română',
     intro: 'Web development studio: business websites, online stores, web apps and custom CRMs.',
-    titles: { acasa: 'webshft', servicii: 'Services', proiecte: 'Projects', crm: 'Custom CRM', proces: 'Process', preturi: 'Pricing', contact: 'Contact', oferta: 'Get a price', despre: 'About us', termeni: 'Terms and conditions' },
+    titles: { acasa: 'webshft', servicii: 'Services', proiecte: 'Projects', crm: 'Custom CRM', proces: 'Process', preturi: 'Pricing', contact: 'Contact', oferta: 'Get a price', playground: 'Playground: free mockup', despre: 'About us', termeni: 'Terms and conditions' },
   },
 }
 
@@ -54,6 +56,7 @@ function builders(lang, site) {
   const plans = () => section(l.plans, c.PLANS.map((p) => `### ${p.name}: ${l.from} €${p.price}\n\n${p.for}.\n\n${list(p.features)}`).join('\n\n'))
   const offer = () => section(l.calc, `${l.offerIntro}\n\n`
     + c.OFFER.types.map((t) => `- **${t.title}** (${l.from} €${t.price}): ${t.desc} Link: ${url('oferta')}?tip=${t.id}`).join('\n'))
+  const playground = () => section(l.pgHow, `${l.pgIntro}\n\n${l.pgDomains}:\n\n${list(c.PLAYGROUND.industries.map((i) => i.label))}`)
   const about = () => section(l.about, [c.ABOUT.lead, ...c.ABOUT.paragraphs].join('\n\n'))
   const terms = () => `_${l.updated}: ${c.TERMS.updated}_\n\n` + c.TERMS.sections
     .map((s) => section(s.title, [...(s.text ?? []), ...(s.list ? [list(s.list)] : [])].join('\n\n'))).join('\n\n')
@@ -67,6 +70,7 @@ function builders(lang, site) {
     preturi: () => [plans(), prices(), faq()],
     contact: () => [contact(), faq()],
     oferta: () => [offer(), prices(), faq()],
+    playground: () => [playground(), contact()],
     despre: () => [about(), process(), contact()],
     termeni: () => [terms()],
   }

@@ -11,6 +11,7 @@ export const PATHS = {
   preturi: { ro: '/preturi/', en: '/en/pricing/' },
   contact: { ro: '/contact/', en: '/en/contact/' },
   oferta: { ro: '/oferta/', en: '/en/quote/' },
+  playground: { ro: '/playground/', en: '/en/playground/' },
   despre: { ro: '/despre/', en: '/en/about/' },
   termeni: { ro: '/termeni/', en: '/en/terms/' },
 }

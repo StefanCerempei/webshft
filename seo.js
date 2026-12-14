@@ -31,6 +31,7 @@ export const SEO_PAGES = {
   preturi: { type: 'WebPage', priority: '0.9', ro: { crumb: 'Prețuri', h1: 'Prețuri și pachete' }, en: { crumb: 'Pricing', h1: 'Pricing and packages' } },
   contact: { type: 'ContactPage', priority: '0.8', ro: { crumb: 'Contact', h1: 'Contact' }, en: { crumb: 'Contact', h1: 'Contact' } },
   oferta: { type: 'WebPage', priority: '0.8', ro: { crumb: 'Calculează prețul', h1: 'Calculează prețul site-ului' }, en: { crumb: 'Get a price', h1: 'Calculate the price of your website' } },
+  playground: { type: 'WebPage', priority: '0.7', ro: { crumb: 'Playground', h1: 'Creează-ți macheta site-ului' }, en: { crumb: 'Playground', h1: 'Build a mockup of your website' } },
   despre: { type: 'AboutPage', priority: '0.7', ro: { crumb: 'Despre noi', h1: 'Despre webshft' }, en: { crumb: 'About us', h1: 'About webshft' } },
   termeni: { type: 'WebPage', priority: '0.3', ro: { crumb: 'Termeni și condiții', h1: 'Termeni și condiții' }, en: { crumb: 'Terms and conditions', h1: 'Terms and conditions' } },
 }

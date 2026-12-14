@@ -8,6 +8,7 @@ export default function ro({ P, M, CONTACT, href }) {
     { href: href('crm'), label: 'CRM' },
     { href: href('proces'), label: 'Proces' },
     { href: href('preturi'), label: 'Prețuri' },
+    { href: href('playground'), label: 'Playground' },
     { href: href('contact'), label: 'Contact' },
   ]
 
@@ -223,5 +224,69 @@ export default function ro({ P, M, CONTACT, href }) {
     },
   }
 
-  return { NAV, SERVICES, PROJECTS, CRM, PROCESS, PLANS, FAQ, MARQUEE, OFFER, ABOUT, TERMS, T }
+  // Pagina /playground/: vizitatorul își face o machetă (nume, domeniu, culori, stil, secțiuni).
+  // `sections` = ce secțiuni sunt bifate implicit pentru domeniul respectiv.
+  const PLAYGROUND = {
+    label: 'Playground', t1: 'Vezi cum ar arăta ', t2: 'site-ul tău.',
+    lead: 'Scrie numele afacerii, alege domeniul, culorile și stilul, iar macheta se construiește pe loc. Gratuit, fără cont. Dacă îți place, ne-o trimiți și pornim de la ea.',
+    how: ['Scrii numele și alegi domeniul', 'Alegi culorile, stilul și secțiunile', 'Ne trimiți macheta și primești oferta'],
+    aria: 'Configurator de machetă',
+    s1: 'Cum se numește afacerea?', namePh: 'Ex.: Cafeneaua Luna', name: 'Numele site-ului', tagline: 'Slogan (opțional)', taglinePh: 'Ex.: Cafea de specialitate în centrul orașului',
+    s2: 'Cu ce te ocupi?', s3: 'Culori', custom: 'Altă culoare', mode: 'Fundal', light: 'Luminos', dark: 'Întunecat',
+    s4: 'Stil', s5: 'Ce secțiuni vrei?', s5hint: 'alege oricâte', hero: 'Prima secțiune', heroSplit: 'Text + imagine', heroCenter: 'Centrat',
+    styles: [
+      { id: 'modern', label: 'Modern', hint: 'curat, colțuri rotunjite' },
+      { id: 'elegant', label: 'Elegant', hint: 'font serif, aerisit' },
+      { id: 'bold', label: 'Îndrăzneț', hint: 'titluri mari, contrast' },
+    ],
+    sectionNames: { servicii: 'Servicii', despre: 'Despre noi', galerie: 'Galerie', produse: 'Produse', preturi: 'Prețuri', programare: 'Programări online', recenzii: 'Recenzii', contact: 'Contact' },
+    desktop: 'Desktop', mobile: 'Telefon', random: 'Surprinde-mă', reset: 'De la zero',
+    preview: 'Macheta ta', previewNote: 'Machetă orientativă: designul final îl facem împreună, pe brandul tău.',
+    share: 'Copiază linkul machetei', shared: 'Linkul a fost copiat. Îl poți trimite oricui.', shareFail: 'Nu am putut copia linkul.',
+    want: 'Îmi place, vreau site-ul ăsta',
+    formTitle: 'Trimite-ne macheta', formLead: 'O primim împreună cu alegerile tale și revenim în maximum 24 de ore cu o propunere și un preț.',
+    fname: 'Nume', email: 'Email', phone: 'Telefon', msg: 'Ce ar mai trebui să știm? (opțional)', send: 'Trimite macheta',
+    err: 'Completează numele, un email valid și numărul de telefon.', thanks: 'Mulțumim! Am primit macheta și îți răspundem în maximum 24 de ore.', sending: 'Se trimite…', rate: 'Ai trimis deja mai multe cereri. Scrie-ne direct pe email sau WhatsApp.', fallback: 'Nu am putut trimite. Se deschide aplicația de email.',
+    subject: (name) => `Machetă din playground – ${name}`,
+    project: (name) => `Machetă: ${name}`,
+    sum: { name: 'Nume', tagline: 'Slogan', industry: 'Domeniu', color: 'Culoare', mode: 'Fundal', style: 'Stil', hero: 'Prima secțiune', sections: 'Secțiuni', link: 'Link machetă' },
+    teaser: { label: 'Playground', title: 'Cum ar arăta site‑ul tău?', lead: 'Scrie numele afacerii și vezi pe loc o machetă, cu culorile și stilul tău.', ph: 'Numele afacerii', go: 'Creează macheta' },
+    mock: {
+      home: 'Acasă', about: 'Despre', contact: 'Contact', reviewsTitle: 'Ce spun clienții', galleryTitle: 'Galerie', pricesTitle: 'Prețuri', productsTitle: 'Produse populare',
+      bookTitle: 'Programează-te online', bookPick: 'Alege ziua și ora', bookBtn: 'Confirmă programarea', contactTitle: 'Hai să vorbim', send: 'Trimite',
+      fname: 'Nume', email: 'Email', message: 'Mesaj', add: 'Adaugă în coș', from: 'de la', popular: 'Popular', more: 'Află mai mult',
+      aboutTitle: 'Despre noi', aboutText: (n) => `${n} a pornit din dorința de a face lucrurile bine, cu atenție la fiecare detaliu. Astăzi suntem o echipă mică, dar cu clienți care se întorc.`,
+      stats: [['10+', 'ani de experiență'], ['2.000+', 'clienți mulțumiți'], ['4,9★', 'pe Google']],
+      days: ['Lun', 'Mar', 'Mie', 'Joi', 'Vin'], address: 'Str. Exemplului 12', rights: 'Toate drepturile rezervate.',
+      reviews: [['Ana M.', 'Servicii impecabile și oameni foarte amabili. Recomand cu drag!'], ['Mihai R.', 'Rapid, corect și exact cum ne-am înțeles. Revin sigur.'], ['Elena P.', 'Cea mai bună experiență de până acum. Mulțumesc!']],
+    },
+    industries: [
+      { id: 'restaurant', label: 'Restaurant / cafenea', name: 'Cafeneaua Luna', head: 'Gust autentic, în fiecare zi.', sub: 'Mâncare gătită din ingrediente proaspete și cafea de specialitate, într-un loc în care vrei să revii.', cta: 'Rezervă o masă', cta2: 'Vezi meniul', nav: ['Meniu', 'Despre', 'Galerie', 'Contact'],
+        services: [['Meniul zilei', 'Preparate noi în fiecare zi, gătite pe loc.'], ['Rezervări', 'Masa ta e pregătită când ajungi.'], ['Livrare', 'Comanzi online, primești cald acasă.']],
+        prices: [['Mic dejun', '35 lei'], ['Meniul zilei', '65 lei'], ['Cină pentru doi', '240 lei']], products: [['Cafea boabe 250 g', '59 lei'], ['Prăjitura casei', '24 lei'], ['Voucher cadou', '100 lei'], ['Cană Luna', '45 lei']],
+        sections: ['servicii', 'galerie', 'recenzii', 'programare', 'contact'], color: '#c8a24a' },
+      { id: 'beauty', label: 'Salon / beauty', name: 'Studio Aura', head: 'Frumusețea ta, pe programare.', sub: 'Coafură, manichiură și tratamente faciale, făcute de oameni care iubesc ce fac.', cta: 'Programează-te', cta2: 'Vezi serviciile', nav: ['Servicii', 'Prețuri', 'Galerie', 'Contact'],
+        services: [['Coafură', 'Tuns, vopsit și coafat pentru orice ocazie.'], ['Manichiură', 'Gel, semipermanentă și nail art.'], ['Cosmetică', 'Tratamente faciale adaptate tenului tău.']],
+        prices: [['Tuns + coafat', '150 lei'], ['Manichiură semi', '120 lei'], ['Tratament facial', '220 lei']], products: [['Ser hidratant', '89 lei'], ['Șampon profesional', '65 lei'], ['Voucher cadou', '200 lei'], ['Ulei de păr', '75 lei']],
+        sections: ['servicii', 'preturi', 'galerie', 'programare', 'recenzii', 'contact'], color: '#e0457b' },
+      { id: 'clinica', label: 'Clinică / cabinet', name: 'Clinica Vita', head: 'Grijă reală pentru sănătatea ta.', sub: 'Consultații, analize și tratamente, cu medici care îți explică tot și programări fără telefoane.', cta: 'Fă o programare', cta2: 'Specialități', nav: ['Specialități', 'Medici', 'Prețuri', 'Contact'],
+        services: [['Consultații', 'Medicină de familie și specialiști.'], ['Analize', 'Rezultatele le primești pe email.'], ['Tratamente', 'Planuri personalizate, urmărite atent.']],
+        prices: [['Consultație', '250 lei'], ['Analize de bază', '180 lei'], ['Control anual', '450 lei']], products: [['Pachet analize', '180 lei'], ['Abonament anual', '900 lei'], ['Consultație online', '150 lei'], ['Vaccinare', '120 lei']],
+        sections: ['servicii', 'despre', 'preturi', 'programare', 'recenzii', 'contact'], color: '#2563eb' },
+      { id: 'constructii', label: 'Construcții / renovări', name: 'Forma Construct', head: 'Construim lucruri care rezistă.', sub: 'Renovări la cheie și construcții noi, cu deviz clar, termen respectat și echipă proprie.', cta: 'Cere o ofertă', cta2: 'Vezi proiectele', nav: ['Servicii', 'Proiecte', 'Despre', 'Contact'],
+        services: [['Renovări la cheie', 'De la demolare la ultimul strat de vopsea.'], ['Construcții noi', 'Case și spații comerciale, de la fundație.'], ['Proiectare', 'Planuri, autorizații și deviz detaliat.']],
+        prices: [['Renovare baie', '15.000 lei'], ['Renovare apartament', '45.000 lei'], ['Casă la roșu', 'la cerere']], products: [['Consultanță pe șantier', '300 lei'], ['Deviz detaliat', '500 lei'], ['Proiect 3D', '1.200 lei'], ['Verificare tehnică', '400 lei']],
+        sections: ['servicii', 'despre', 'galerie', 'recenzii', 'contact'], color: '#ff5c39' },
+      { id: 'magazin', label: 'Magazin online', name: 'Casa Verde', head: 'Produse alese cu grijă, livrate rapid.', sub: 'Plante, ghivece și accesorii pentru casă. Comanzi azi, primești mâine.', cta: 'Vezi produsele', cta2: 'Oferte', nav: ['Produse', 'Oferte', 'Despre', 'Contact'],
+        services: [['Livrare în 24h', 'Prin curier, oriunde în țară.'], ['Plată cu cardul', 'Sau ramburs, cum preferi.'], ['Retur 14 zile', 'Fără întrebări.']],
+        prices: [['Livrare', '19 lei'], ['Livrare gratuită', 'peste 200 lei'], ['Ambalaj cadou', '10 lei']], products: [['Monstera mare', '149 lei'], ['Ghiveci ceramic', '79 lei'], ['Ficus Lyrata', '189 lei'], ['Set îngrijire', '59 lei']],
+        sections: ['produse', 'servicii', 'recenzii', 'contact'], color: '#1f7a4d' },
+      { id: 'servicii', label: 'Firmă de servicii', name: 'Nord Consulting', head: 'Soluții clare pentru afacerea ta.', sub: 'Consultanță, contabilitate și strategie pentru firme care vor să crească fără bătăi de cap.', cta: 'Programează o discuție', cta2: 'Serviciile noastre', nav: ['Servicii', 'Despre', 'Prețuri', 'Contact'],
+        services: [['Consultanță', 'Răspunsuri clare la întrebările grele.'], ['Contabilitate', 'Totul la zi, fără surprize la ANAF.'], ['Strategie', 'Un plan concret pentru următorul an.']],
+        prices: [['Start', '500 lei/lună'], ['Business', '1.200 lei/lună'], ['Premium', 'la cerere']], products: [['Audit inițial', '600 lei'], ['Ședință strategie', '400 lei'], ['Pachet lunar', '1.200 lei'], ['Training echipă', '2.000 lei']],
+        sections: ['servicii', 'despre', 'preturi', 'recenzii', 'contact'], color: '#7b5cff' },
+    ],
+  }
+
+  return { NAV, SERVICES, PROJECTS, CRM, PROCESS, PLANS, FAQ, MARQUEE, OFFER, ABOUT, TERMS, PLAYGROUND, T }
 }

@@ -24,9 +24,10 @@ const C = content(LANG)
 
 export { CONTACT, LEGAL, GOOGLE_REVIEWS, PAGESPEED, CURRENCIES, formatNumber }
 export const href = C.href
-export const { NAV, SERVICES, PROJECTS, CRM, PROCESS, PLANS, FAQ, MARQUEE, OFFER, ABOUT, TERMS, T, PRICES, MAINTENANCE_FROM } = C
+export const { NAV, SERVICES, PROJECTS, CRM, PROCESS, PLANS, FAQ, MARQUEE, OFFER, ABOUT, TERMS, PLAYGROUND, T, PRICES, MAINTENANCE_FROM } = C
 export const OFFER_HREF = href('oferta')
 export const TERMS_HREF = href('termeni')
 export const ABOUT_HREF = href('despre')
 // WhatsApp cu mesaj precompletat, în limba paginii
 export const WA_HREF = `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(T.wa.msg)}`
+export const PLAYGROUND_HREF = href('playground')
