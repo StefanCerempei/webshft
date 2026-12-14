@@ -215,7 +215,7 @@ function h(?string $s): string
     return htmlspecialchars((string) $s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
 
-const SOURCES = ['contact' => 'Formular de contact', 'oferta' => 'Calculator de preț', 'inquiry' => 'Formular de proiect', 'audit' => 'Audit gratuit', 'manual' => 'Adăugată manual'];
+const SOURCES = ['contact' => 'Formular de contact', 'oferta' => 'Calculator de preț', 'playground' => 'Playground (machetă)', 'inquiry' => 'Formular de proiect', 'audit' => 'Audit gratuit', 'manual' => 'Adăugată manual'];
 
 const STATUSES = [
     'nou' => 'Nou',

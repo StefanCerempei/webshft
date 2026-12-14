@@ -25,7 +25,7 @@ if (!is_array($in)) out(400, ['ok' => false, 'error' => 'json']);
 if (!empty($in['website'])) out(200, ['ok' => true]);
 
 // formularele noi trimit și cât timp a stat pagina deschisă: sub 3 secunde e aproape sigur un robot
-$source = in_array($in['source'] ?? '', ['contact', 'oferta', 'inquiry', 'audit'], true) ? $in['source'] : 'contact';
+$source = in_array($in['source'] ?? '', ['contact', 'oferta', 'playground', 'inquiry', 'audit'], true) ? $in['source'] : 'contact';
 if (in_array($source, ['inquiry', 'audit'], true) && (int) ($in['elapsed'] ?? 0) < 3000) out(200, ['ok' => true]);
 
 $lead = [
@@ -51,9 +51,9 @@ $lead = [
 if ($lead['name'] === '' || !filter_var($lead['email'], FILTER_VALIDATE_EMAIL)) {
     out(422, ['ok' => false, 'error' => 'invalid']);
 }
-// la calculatorul de preț telefonul e obligatoriu (7–15 cifre)
+// la calculatorul de preț și la playground telefonul e obligatoriu (7–15 cifre)
 $phoneDigits = strlen(preg_replace('/\D/', '', $lead['phone']));
-if ($lead['source'] === 'oferta' && ($phoneDigits < 7 || $phoneDigits > 15)) {
+if (in_array($lead['source'], ['oferta', 'playground'], true) && ($phoneDigits < 7 || $phoneDigits > 15)) {
     out(422, ['ok' => false, 'error' => 'invalid']);
 }
 
